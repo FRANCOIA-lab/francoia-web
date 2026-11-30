@@ -62,9 +62,9 @@ footer{background:#F5F5F7}
 </section>
 
 <section class="paso">
-<h2>3. Tus precios</h2>
-<p>Mándanos una foto de tu lista de precios o un audio con tus servicios y horarios. Nosotros dejamos el asistente listo.</p>
-<a class="btn" id="btn-precios" href="https://wa.me/573106272323">Enviar por WhatsApp</a>
+<h2>3. Vuelve a WhatsApp</h2>
+<p>Cuando conectes los dos, te escribimos al chat de Franco IA con 5 preguntas cortas sobre tus servicios, precios y horarios. Puedes responder con fotos o audios.</p>
+<a class="btn" id="btn-precios" href="https://wa.me/573106272323">Volver a WhatsApp</a>
 </section>
 </main>
 <footer><div class="foot"><span>Franco IA · Medellín, Colombia · admin@francoia.com</span><span style="display:flex;gap:20px"><a href="terminos.html">Términos y condiciones</a><a href="politica-datos.html">Política de datos</a></span></div></footer>
@@ -83,7 +83,7 @@ var sesion=leer('fia_sesion')||nuevoId(); guardar('fia_sesion',sesion);
 var negocio=(params.get('n')||leer('fia_negocio')||'').slice(0,80); if(negocio)guardar('fia_negocio',negocio);
 function estado(id,texto,clase){var e=$(id);e.textContent=texto;e.className='estado'+(clase?' '+clase:'');}
 function enviar(datos){datos.sesion=sesion;datos.negocio=negocio;return fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(datos)}).then(function(r){return r.json();});}
-var precios='Hola, ya conecté mi negocio. Te envío mis precios.'+(negocio?' Código: '+negocio:'');
+var precios='Hola, ya conecté mi negocio.'+(negocio?' Código: '+negocio:'');
 $('btn-precios').href='https://wa.me/573106272323?text='+encodeURIComponent(precios);
 if(leer('fia_wa_ok')){estado('estado-wa','WhatsApp conectado.','ok');}
 if(leer('fia_google_ok')){estado('estado-google','Calendario conectado.','ok');}
