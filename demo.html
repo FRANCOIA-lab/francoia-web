@@ -20,7 +20,8 @@
 body{margin:0;background:#FFFFFF}
 a{color:#0A7D38}a:hover{color:#075E2A}
 h1,h2,h3,p{margin:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (max-width:640px){.fia-root h1{font-size:30px!important}.fia-root main p{font-size:16px!important}}
 .fia-logo{display:inline-block;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='11 6 82 82'%3E%3Crect x='11' y='6' width='82' height='82' rx='18' fill='%23000'/%3E%3Cpath d='M31.1 72.8A34 34 0 1 0 24.1 65.5L17 79Z' fill='none' stroke='%2300E84F' stroke-width='6' stroke-linejoin='round'/%3E%3Crect x='30' y='38' width='44' height='24' rx='12' fill='none' stroke='%23fff' stroke-width='4.5'/%3E%3Ccircle cx='52' cy='28' r='4.5' fill='%23fff'/%3E%3Cpath d='M52 32v6' stroke='%23fff' stroke-width='3.5'/%3E%3Ccircle cx='44.4' cy='50' r='4' fill='%2300E84F'/%3E%3Ccircle cx='59.7' cy='50' r='4' fill='%2300E84F'/%3E%3C/svg%3E") center/cover no-repeat}
 
 @keyframes fiaIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -31,7 +32,7 @@ html{scroll-behavior:smooth}
 <link rel="canonical" href="https://francoia.com/demo.html">
 </head>
 <body>
-<div style="font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', sans-serif; color: #1D1D1F; background: #FFFFFF; -webkit-font-smoothing: antialiased; min-height: 100vh">
+<div class="fia-root" style="font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', sans-serif; color: #1D1D1F; background: #FFFFFF; -webkit-font-smoothing: antialiased; min-height: 100vh">
 
 <header style="border-bottom: 1px solid #E8E8ED">
 <div style="max-width: 1024px; margin: 0 auto; padding: 12px 22px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
@@ -43,7 +44,7 @@ html{scroll-behavior:smooth}
 </div>
 </header>
 
-<main style="max-width: 1024px; margin: 0 auto; padding: 64px 22px 96px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
+<main style="max-width: 1024px; margin: 0 auto; padding: 48px 22px 72px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
 
 <div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 32px">
 <div style="display: flex; flex-direction: column; gap: 14px">
@@ -66,7 +67,7 @@ html{scroll-behavior:smooth}
 </div>
 
 <div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 20px">
-<div style="width: 100%; max-width: 390px; height: 640px; border-radius: 36px; background: #1D1D1F; padding: 10px; box-sizing: border-box; box-shadow: 0 30px 60px -30px rgba(0,0,0,0.35)">
+<div id="fia-phone" style="width: 100%; max-width: 390px; height: 640px; max-height: 78vh; border-radius: 36px; background: #1D1D1F; padding: 10px; box-sizing: border-box; box-shadow: 0 30px 60px -30px rgba(0,0,0,0.35)">
 <div style="height: 100%; border-radius: 28px; overflow: hidden; display: flex; flex-direction: column; background: #F5F5F7">
 <div style="background: #FFFFFF; padding: 14px 16px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #E8E8ED">
 <span id="fia-avatar" style="width: 42px; height: 42px; flex: none; border-radius: 50%; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="fia-avatar-icon" d=""></path></svg></span>
@@ -154,6 +155,7 @@ function start(){
     if(m.f==='b'){typing(true);later(function(){if(run!==state.run)return;typing(false);addMsg(m);later(tick,1100);},1000);}
     else{addMsg(m);later(tick,m.f==='s'?600:900);}
   }
+  if(window.innerWidth<900){var ph=$('fia-phone');if(ph&&ph.scrollIntoView)ph.scrollIntoView({behavior:'smooth',block:'center'});}
   later(tick,300);
 }
 $('fia-types').addEventListener('click',function(e){var b=e.target.closest('button[data-id]');if(!b)return;state.type=b.getAttribute('data-id');reset();$('fia-start').textContent='Ver cómo atiende';$('fia-chat').innerHTML='<div style="margin:auto;text-align:center;color:#6E6E73;font-size:15px;line-height:1.5;padding:0 24px">Elige tu tipo de negocio y toca “Ver cómo atiende”.</div>';renderTypes();});
