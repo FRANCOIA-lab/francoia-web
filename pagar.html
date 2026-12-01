@@ -77,8 +77,8 @@ input:focus{outline:none;border-color:#1D1D1F}
 </section>
 
 <section class="paso">
-<h2>¿Prefieres transferir?</h2>
-<p>Envía el valor de tu plan por <strong>Bre-B a la llave @francoia</strong> desde la app de cualquier banco, y mándanos la foto del comprobante por <a href="https://wa.me/573106272323?text=Hola%2C%20te%20env%C3%ADo%20mi%20comprobante%20de%20pago">WhatsApp</a>.</p>
+<h2>Pagos seguros con Wompi</h2>
+<p>Apenas se aprueba el pago, tu asistente se activa automáticamente. ¿Tienes dudas? Escríbenos por <a href="https://wa.me/573106272323?text=Hola%2C%20tengo%20una%20pregunta%20sobre%20mi%20pago">WhatsApp</a>.</p>
 <p class="nota">Los pagos con tarjeta, PSE, Nequi y Bancolombia los procesa Wompi, la pasarela de pagos de Bancolombia. Franco IA nunca ve ni guarda los datos de tu tarjeta.</p>
 </section>
 
@@ -105,7 +105,7 @@ $('form').addEventListener('submit',function(ev){
     $('negocio').textContent=(d.titular?'Hola, '+d.titular+' · ':'')+d.negocio+' · Plan '+d.plan;
     $('monto').textContent=d.valor+' al mes';
     $('detalle').textContent=d.vence?('Tu plan está pago hasta el '+d.vence+'. Este pago suma un mes más.'):'Con este pago se enciende o renueva tu asistente.';
-    if(d.url){ $('pagar').href=d.url; $('pagar').style.display=''; } else { $('pagar').style.display='none'; $('detalle').textContent+=' En este momento el pago en línea no está disponible: usa Bre-B (abajo).'; }
+    if(d.url){ $('pagar').href=d.url; $('pagar').style.display=''; } else { $('pagar').style.display='none'; $('detalle').textContent+=' En este momento el pago en línea no está disponible. Intenta de nuevo en unos minutos o escríbenos por WhatsApp.'; }
     $('plan').className='plan visible';
   }).catch(function(){ $('buscar').disabled=false; $('estado').className='estado error'; $('estado').textContent='No pudimos conectarnos. Intenta de nuevo en un momento.'; });
 });
