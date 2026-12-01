@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Paga tu plan — Franco IA</title>
-<meta name="description" content="Paga la mensualidad de tu asistente de Franco IA con tarjeta, PSE, Nequi o Bancolombia. Pagos seguros con Wompi.">
+<title>Mi cuenta — Franco IA</title>
+<meta name="description" content="Tu cuenta de Franco IA: paga tu plan con Wompi, cambia de plan y revisa tus pagos.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='11 6 82 82'%3E%3Crect x='11' y='6' width='82' height='82' rx='18' fill='%23000'/%3E%3Cpath d='M31.1 72.8A34 34 0 1 0 24.1 65.5L17 79Z' fill='none' stroke='%2300E84F' stroke-width='6' stroke-linejoin='round'/%3E%3Crect x='30' y='38' width='44' height='24' rx='12' fill='none' stroke='%23fff' stroke-width='4.5'/%3E%3Ccircle cx='52' cy='28' r='4.5' fill='%23fff'/%3E%3Cpath d='M52 32v6' stroke='%23fff' stroke-width='3.5'/%3E%3Ccircle cx='44.4' cy='50' r='4' fill='%2300E84F'/%3E%3Ccircle cx='59.7' cy='50' r='4' fill='%2300E84F'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,68 +47,256 @@ input:focus{outline:none;border-color:#1D1D1F}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .chips span{font-size:13px;padding:6px 12px;border-radius:999px;background:#F5F5F7;color:#424245}
 .gracias{margin-top:32px;background:#E8F5EC;border-radius:18px;padding:20px 22px;font-size:16px;color:#0A5C2A;display:none}
+
+.oculto{display:none!important}
+.fila{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.etq{font-size:13px;color:#6E6E73;text-transform:uppercase;letter-spacing:.06em}
+.pill{display:inline-block;font-size:13px;padding:4px 10px;border-radius:999px;background:#E8F5EC;color:#0A5C2A;font-weight:500}
+.pill.gris{background:#F5F5F7;color:#6E6E73}.pill.rojo{background:#FDECEA;color:#B3261E}
+.btn.claro{background:#FFFFFF;color:#1D1D1F;border:1px solid #D2D2D7}
+.btn.verde{background:#0A7D38}
+.btn.peligro{background:#FFFFFF;color:#B3261E;border:1px solid #F2C4C0}
+.enlace{background:none;border:none;color:#6E6E73;font-family:inherit;font-size:14px;text-decoration:underline;cursor:pointer;margin-top:18px}
+.lista{list-style:none;padding:0;margin-top:12px}
+.lista li{margin-top:0;padding:10px 0;border-top:1px solid #E8E8ED;font-size:15px;display:flex;justify-content:space-between;gap:12px}
+.lista li:first-child{border-top:none}
+.compara{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.col{background:#FFFFFF;border-radius:16px;padding:16px;border:1px solid #E8E8ED}
+.col.pro{border:2px solid #0A7D38}
+.col h3{font-size:17px;font-weight:600}.col .precio{font-size:15px;color:#6E6E73;margin-top:2px}
+.col ul{list-style:none;padding:0;margin-top:10px}.col li{font-size:14px;margin-top:6px;color:#424245}
+.col li.no{color:#AEAEB2;text-decoration:line-through}
+.perdida{margin-top:16px;background:#FDECEA;border-radius:16px;padding:18px 20px}
+.perdida h3{font-size:17px;font-weight:600;color:#B3261E}
+.perdida li{font-size:15px;color:#5F1A15;margin-top:8px}
+.destacado{margin-top:14px;font-size:16px;color:#1D1D1F;font-weight:500}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-top:1px solid #E8E8ED}th{color:#6E6E73;font-weight:500}
+@media (max-width:640px){.compara{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header><div class="nav"><a class="brand" href="/"><span class="logo" role="img" aria-label="Logo de Franco IA"></span>FRANCO IA</a><a class="back" href="/">Volver al inicio</a></div></header>
 <main>
-<h1>Paga tu plan.</h1>
-<p>Entra con tu cédula y los 4 últimos números de tu WhatsApp, y te mostramos tu plan con su botón de pago.</p>
-<div class="gracias" id="gracias" role="status">¡Gracias! Apenas Wompi apruebe tu pago, tu plan se renueva solo y te confirmamos por WhatsApp.</div>
+<h1 id="titulo">Mi cuenta.</h1>
+<p id="intro">Inicia sesión con tu número de documento y los 4 últimos números de tu WhatsApp.</p>
+<div class="gracias" id="gracias" role="status">¡Gracias! Apenas Wompi apruebe tu pago, tu plan se actualiza solo y te confirmamos por WhatsApp.</div>
 
-<section class="paso">
-<h2>Tu cuenta</h2>
-<form id="form">
-<label for="dato">Tu número de cédula</label>
-<input id="dato" name="dato" autocomplete="off" inputmode="numeric" placeholder="Ej. 1020304050" required>
+<!-- Iniciar sesión -->
+<section class="paso" id="vEntrar">
+<h2>Iniciar sesión</h2>
+<form id="fEntrar" novalidate>
+<label for="doc">Número de documento</label>
+<input id="doc" autocomplete="username" placeholder="Ej. 1020304050" maxlength="15" required>
 <label for="u4">4 últimos números de tu WhatsApp</label>
-<input id="u4" name="u4" autocomplete="off" inputmode="numeric" maxlength="4" placeholder="Ej. 4567" required>
-<button class="btn" id="buscar" type="submit">Ver mi plan</button>
+<input id="u4" inputmode="numeric" autocomplete="off" placeholder="Ej. 4567" maxlength="4" required>
+<button class="btn" id="bEntrar" type="submit">Iniciar sesión</button>
 </form>
-<p class="estado" id="estado" role="status"></p>
-<div class="plan" id="plan">
-<p class="nota" id="negocio"></p>
-<p class="monto" id="monto"></p>
-<p class="nota" id="detalle"></p>
-<a class="btn" id="pagar" href="#" rel="noopener">Pagar con Wompi</a>
-<p class="nota" style="margin-top:10px">Usa el WhatsApp de tu negocio o el número personal que diste al configurar tu asistente.</p>
+<p class="estado" id="eEntrar" role="status" aria-live="polite"></p>
+<button class="enlace" id="aAdmin" type="button">Acceso administrador</button>
+</section>
+
+<!-- Administrador -->
+<section class="paso oculto" id="vAdmin">
+<h2>Acceso administrador</h2>
+<form id="fAdmin" novalidate>
+<label for="tel">Tu número de WhatsApp</label>
+<input id="tel" inputmode="tel" placeholder="+57 300 000 0000" maxlength="20">
+<button class="btn" type="submit">Enviarme un código</button>
+</form>
+<p class="estado" id="eAdmin" role="status" aria-live="polite"></p>
+<button class="enlace" type="button" data-volver>Volver</button>
+</section>
+
+<!-- Código por WhatsApp -->
+<section class="paso oculto" id="vCodigo">
+<h2>Confirma con tu código</h2>
+<p id="cAviso">Te enviamos un código de 6 números a tu WhatsApp.</p>
+<form id="fCodigo" novalidate>
+<label for="cod">Código</label>
+<input id="cod" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000">
+<button class="btn" type="submit">Confirmar</button>
+</form>
+<p class="estado" id="eCodigo" role="status" aria-live="polite"></p>
+<button class="enlace" type="button" data-cancelarcod>Cancelar</button>
+</section>
+
+<!-- Cuenta del cliente -->
+<div id="vCuenta" class="oculto">
+<section class="paso">
+<div class="fila"><span class="etq" id="cNegocio"></span><span class="pill" id="cEstado"></span></div>
+<div class="monto" id="cPlan"></div>
+<p class="nota" id="cValor"></p>
+<p id="cVence"></p>
+<p class="estado ok" id="cAvisoCuenta" role="status" aria-live="polite"></p>
+<a class="btn verde" id="cPagar" href="#" rel="noopener">Pagar mi plan</a>
+<a class="btn verde oculto" id="cPagarMejora" href="#" rel="noopener">Pagar la diferencia y activar Pro</a>
 <div class="chips"><span>Tarjeta débito o crédito</span><span>PSE</span><span>Nequi</span><span>Bancolombia</span></div>
+<p class="nota" style="margin-top:12px">Pagos seguros con Wompi, la pasarela de pagos de Bancolombia. Franco IA nunca ve ni guarda los datos de tu tarjeta.</p>
+</section>
+
+<section class="paso" id="sPlanes">
+<h2>Tu plan</h2>
+<div class="compara">
+<div class="col" id="colBasico"><h3>Básico</h3><div class="precio" id="pBasico"></div><ul>
+<li>Atiende y agenda en tu mismo número</li><li>Citas en tu Google Calendar</li><li>Menú del dueño: promociones y días cerrados</li>
+<li class="no">Recordatorio de cita a tus clientes</li><li class="no">Varios profesionales</li><li class="no">Reporte del mes</li></ul></div>
+<div class="col pro" id="colPro"><h3>Pro</h3><div class="precio" id="pPro"></div><ul>
+<li>Todo lo del Básico</li><li>Tus clientes reciben un recordatorio el día antes y confirman con un botón</li>
+<li>Varios profesionales, cada uno con su agenda</li><li>Avisos a tus clientes en cualquier momento</li><li>Reporte del mes</li></ul></div>
+</div>
+<div id="bloqueSubir" class="oculto">
+<p class="destacado">Tus clientes reciben un recordatorio el día antes y confirman con un botón.</p>
+<p class="nota" id="txtSubir"></p>
+<button class="btn verde" id="bSubir" type="button">Pasar a Pro hoy</button>
+</div>
+<div id="bloqueBajar" class="oculto">
+<button class="enlace" id="bVerBajar" type="button">Cambiar al Plan Básico</button>
+<div class="perdida oculto" id="perdida">
+<h3>Si pasas a Básico, desde tu próximo periodo pierdes:</h3>
+<ul>
+<li>Los recordatorios de cita: tus clientes dejan de recibir el aviso del día antes y ya no confirman con un botón.</li>
+<li>Tus profesionales: el asistente vuelve a agendar con una sola agenda.</li>
+<li>Los avisos a tus clientes en cualquier momento.</li>
+<li>Tu reporte del mes con citas y clientes.</li>
+</ul>
+<p class="nota" style="color:#5F1A15">Tu configuración queda guardada por si vuelves al Pro.</p>
+<button class="btn" id="bQuedar" type="button">Seguir en Pro</button>
+<button class="btn peligro" id="bBajar" type="button">Sí, pasar a Básico</button>
+</div>
+</div>
+<div id="bloqueCambio" class="oculto">
+<p id="txtCambio"></p>
+<button class="btn claro" id="bMantener" type="button">Dejar mi plan como está</button>
 </div>
 </section>
 
 <section class="paso">
-<h2>Pagos seguros con Wompi</h2>
-<p>Apenas se aprueba el pago, tu asistente se activa automáticamente. ¿Tienes dudas? Escríbenos por <a href="https://wa.me/573106272323?text=Hola%2C%20tengo%20una%20pregunta%20sobre%20mi%20pago">WhatsApp</a>.</p>
-<p class="nota">Los pagos con tarjeta, PSE, Nequi y Bancolombia los procesa Wompi, la pasarela de pagos de Bancolombia. Franco IA nunca ve ni guarda los datos de tu tarjeta.</p>
+<h2>Historial de pagos</h2>
+<p class="nota" id="sinPagos">Aún no hay pagos registrados.</p>
+<table id="tPagos" class="oculto"><thead><tr><th>Fecha</th><th>Concepto</th><th>Valor</th><th>Método</th></tr></thead><tbody></tbody></table>
 </section>
 
-<p class="nota" style="margin-top:32px">¿Aún no tienes Franco IA? <a href="https://wa.me/573106272323?text=Hola%2C%20quiero%20empezar%20con%20Franco%20IA">Empieza por WhatsApp</a> o mira <a href="/#precio">los planes</a>.</p>
+<section class="paso" id="sCancelar">
+<h2>Cancelar mi plan</h2>
+<p class="nota">Tu asistente sigue activo hasta el final del periodo que ya pagaste y no te volvemos a cobrar. Sin multas.</p>
+<button class="btn peligro" id="bCancelar" type="button">Cancelar mi plan</button>
+</section>
+<button class="enlace" id="bSalir" type="button">Cerrar sesión</button>
+</div>
+
+<!-- Panel administrador -->
+<div id="vPanel" class="oculto">
+<section class="paso">
+<h2>Clientes</h2>
+<p class="nota">Vista de solo lectura. Las acciones se hacen desde el 300.</p>
+<table id="tClientes"><thead><tr><th>Negocio</th><th>Plan</th><th>Estado</th><th>Vence</th></tr></thead><tbody></tbody></table>
+</section>
+<button class="enlace" id="bSalirAdmin" type="button">Cerrar sesión</button>
+</div>
 </main>
-<footer><div class="foot"><span>Franco IA · Medellín, Colombia · admin@francoia.com</span><span style="display:flex;gap:20px"><a href="terminos.html">Términos y condiciones</a><a href="politica-datos.html">Política de datos</a></span></div></footer>
+<footer><div class="foot"><span>Franco IA · Medellín, Colombia · admin@francoia.com</span><span><a href="/terminos.html">Términos y condiciones</a> · <a href="/politica-datos.html">Política de datos</a></span></div></footer>
 <script>
 (function(){
-var FN='https://xbtzxugiyhmwgsomlnmh.supabase.co/functions/v1/bot-franco-ia';
+var FN='https://xbtzxugiyhmwgsomlnmh.supabase.co/functions/v1/bot-franco-ia?cuenta=1';
 var $=function(id){return document.getElementById(id)};
+var vistas=['vEntrar','vAdmin','vCodigo','vCuenta','vPanel'];
+var sesion=null, rol=null, refCodigo=null, volverA='vEntrar', adminToken=null;
+function ver(id){vistas.forEach(function(v){$(v).classList.toggle('oculto',v!==id)}); window.scrollTo(0,0)}
+function msg(id,t,tipo){var e=$(id); e.className='estado'+(tipo?' '+tipo:''); e.textContent=t||''}
+function api(datos){return fetch(FN,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(datos)}).then(function(r){return r.json()})}
+function falla(id){return function(){msg(id,'No pudimos conectarnos. Intenta de nuevo en un momento.','error')}}
 if(/[?&]listo=1/.test(location.search)) $('gracias').style.display='block';
-var guardado=null; try{guardado=localStorage.getItem('fia_cuenta')}catch(e){}
-if(guardado) $('dato').value=guardado;
-$('form').addEventListener('submit',function(ev){
-  ev.preventDefault();
-  var v=$('dato').value.replace(/\D/g,''), u=$('u4').value.replace(/\D/g,'');
-  if(v.length<6||u.length!==4){ $('estado').className='estado error'; $('estado').textContent='Escribe tu cédula (sin puntos) y los 4 últimos números de tu WhatsApp.'; return; }
-  $('buscar').disabled=true; $('plan').className='plan'; $('estado').className='estado'; $('estado').textContent='Buscando tu plan…';
-  fetch(FN+'?pago='+encodeURIComponent(v)+'&u4='+encodeURIComponent(u)).then(function(r){return r.json()}).then(function(d){
-    $('buscar').disabled=false;
-    if(!d||!d.ok){ $('estado').className='estado error'; $('estado').textContent=(d&&d.motivo)||'No encontramos esa cuenta. Revisa el dato o escríbenos por WhatsApp.'; return; }
-    try{localStorage.setItem('fia_cuenta',v)}catch(e){}
-    $('estado').textContent='';
-    $('negocio').textContent=(d.titular?'Hola, '+d.titular+' · ':'')+d.negocio+' · Plan '+d.plan;
-    $('monto').textContent=d.valor+' al mes';
-    $('detalle').textContent=d.vence?('Tu plan está pago hasta el '+d.vence+'. Este pago suma un mes más.'):'Con este pago se enciende o renueva tu asistente.';
-    if(d.url){ $('pagar').href=d.url; $('pagar').style.display=''; } else { $('pagar').style.display='none'; $('detalle').textContent+=' En este momento el pago en línea no está disponible. Intenta de nuevo en unos minutos o escríbenos por WhatsApp.'; }
-    $('plan').className='plan visible';
-  }).catch(function(){ $('buscar').disabled=false; $('estado').className='estado error'; $('estado').textContent='No pudimos conectarnos. Intenta de nuevo en un momento.'; });
+try{var g=localStorage.getItem('fia_doc'); if(g) $('doc').value=g}catch(e){}
+try{var s=sessionStorage.getItem('fia_sesion'); if(s){sesion=s; api({accion:'ver',token:s}).then(function(d){ if(d&&d.ok) pintar(d); else {sessionStorage.removeItem('fia_sesion'); sesion=null} }).catch(function(){})}}catch(e){}
+
+$('fEntrar').addEventListener('submit',function(ev){ev.preventDefault();
+  var d=$('doc').value.toUpperCase().replace(/[^0-9A-Z]/g,''), u=$('u4').value.replace(/\D/g,'');
+  if(d.length<5||u.length!==4){msg('eEntrar','Escribe tu número de documento (sin puntos) y los 4 últimos números de tu WhatsApp.','error');return}
+  $('bEntrar').disabled=true; msg('eEntrar','Iniciando sesión…');
+  api({accion:'entrar',documento:d,u4:u}).then(function(r){$('bEntrar').disabled=false;
+    if(!r||!r.ok){msg('eEntrar',(r&&r.motivo)||'Los datos no coinciden.','error');return}
+    try{localStorage.setItem('fia_doc',d)}catch(e){}
+    sesion=r.token; try{sessionStorage.setItem('fia_sesion',sesion)}catch(e){}
+    msg('eEntrar',''); pintar(r);
+  }).catch(function(){$('bEntrar').disabled=false; falla('eEntrar')()});
 });
+
+function pintar(d){
+  rol='cliente'; ver('vCuenta');
+  $('titulo').textContent=d.titular?('Hola, '+d.titular+'.'):'Mi cuenta.'; $('intro').textContent=d.negocio;
+  $('cNegocio').textContent=d.negocio;
+  var est={activo:['Activo',''],pausado:['En pausa','rojo'],revision:['En prueba','gris'],vencido:['Vencido','rojo']}[d.estado]||[d.estado,'gris'];
+  if(d.cancelado) est=['Cancelado','gris'];
+  $('cEstado').textContent=est[0]; $('cEstado').className='pill '+est[1];
+  $('cPlan').textContent='Plan '+d.plan; $('cValor').textContent=d.valor+' al mes';
+  $('cVence').textContent=d.vence?((d.vigente?'Activo hasta el ':'Venció el ')+d.vence+'.'):'Aún no tienes pagos.';
+  msg('cAvisoCuenta',d.aviso||'','ok');
+  if(d.url&&!d.cancelado){$('cPagar').href=d.url; $('cPagar').classList.remove('oculto'); $('cPagar').textContent=d.vigente?'Pagar el próximo mes':'Pagar mi plan'} else $('cPagar').classList.add('oculto');
+  if(d.pagarMejora){$('cPagarMejora').href=d.pagarMejora; $('cPagarMejora').classList.remove('oculto')} else $('cPagarMejora').classList.add('oculto');
+  $('pBasico').textContent=d.precios.basico+' al mes'; $('pPro').textContent=d.precios.pro+' al mes';
+  var esPro=d.planId==='pro', hayCambio=!!(d.planSiguiente&&d.planSiguiente!==d.plan)||d.cancelado;
+  $('colPro').style.opacity=esPro||!hayCambio?1:.9;
+  $('bloqueSubir').classList.toggle('oculto',esPro||hayCambio);
+  $('bloqueBajar').classList.toggle('oculto',!esPro||hayCambio);
+  $('perdida').classList.add('oculto');
+  $('bloqueCambio').classList.toggle('oculto',!hayCambio);
+  if(d.cancelado) $('txtCambio').textContent='Cancelaste tu plan. Tu asistente sigue activo hasta el '+(d.vence||'final del periodo')+' y no te volveremos a cobrar.';
+  else if(hayCambio) $('txtCambio').textContent='Desde tu próximo periodo pasas al Plan '+d.planSiguiente+'.';
+  $('txtSubir').textContent=d.mejora.dias?('Pagas hoy solo la diferencia por los '+d.mejora.dias+' días que te quedan: '+d.mejora.valor+'. Tu fecha de pago no cambia.'):('Tu próximo pago será del Plan Pro: '+d.precios.pro+' al mes.');
+  $('sCancelar').classList.toggle('oculto',!!d.cancelado);
+  var tb=$('tPagos').querySelector('tbody'); tb.innerHTML='';
+  (d.pagos||[]).forEach(function(p){var tr=document.createElement('tr'); [p.fecha,p.tipo,p.valor,p.metodo].forEach(function(x){var td=document.createElement('td'); td.textContent=x; tr.appendChild(td)}); tb.appendChild(tr)});
+  $('tPagos').classList.toggle('oculto',!(d.pagos||[]).length); $('sinPagos').classList.toggle('oculto',!!(d.pagos||[]).length);
+}
+
+function pedir(accion){
+  msg('cAvisoCuenta','Enviando código a tu WhatsApp…','');
+  api({accion:accion,token:sesion}).then(function(r){
+    if(!r||!r.ok){ if(r&&r.salir){salir();return} msg('cAvisoCuenta',(r&&r.motivo)||'No se pudo.','error'); return}
+    refCodigo=r.ref; volverA='vCuenta'; $('cAviso').textContent=r.aviso||'Te enviamos un código de 6 números a tu WhatsApp.'; $('cod').value=''; msg('eCodigo',''); ver('vCodigo'); $('cod').focus();
+  }).catch(falla('cAvisoCuenta'));
+}
+$('bSubir').onclick=function(){pedir('subir')};
+$('bVerBajar').onclick=function(){$('perdida').classList.remove('oculto'); $('bVerBajar').classList.add('oculto')};
+$('bQuedar').onclick=function(){$('perdida').classList.add('oculto'); $('bVerBajar').classList.remove('oculto')};
+$('bBajar').onclick=function(){pedir('bajar')};
+$('bMantener').onclick=function(){pedir('mantener')};
+$('bCancelar').onclick=function(){ if(confirm('¿Seguro que quieres cancelar tu plan? Tu asistente seguirá activo hasta el final del periodo pagado.')) pedir('cancelar')};
+
+$('fCodigo').addEventListener('submit',function(ev){ev.preventDefault();
+  var c=$('cod').value.replace(/\D/g,''); if(c.length!==6){msg('eCodigo','Escribe los 6 números del código.','error');return}
+  msg('eCodigo','Verificando…');
+  api({accion:'verificar',ref:refCodigo,codigo:c}).then(function(r){
+    if(!r||!r.ok){msg('eCodigo',(r&&r.motivo)||'El código no coincide.','error');return}
+    if(r.rol==='admin'){adminToken=r.token; try{sessionStorage.setItem('fia_admin',adminToken)}catch(e){} panel(); return}
+    pintar(r); if(r.pagarMejora) $('cPagarMejora').scrollIntoView({behavior:'smooth',block:'center'});
+  }).catch(falla('eCodigo'));
+});
+document.querySelector('[data-cancelarcod]').onclick=function(){ver(volverA)};
+document.querySelector('[data-volver]').onclick=function(){ver('vEntrar')};
+
+$('aAdmin').onclick=function(){ver('vAdmin'); $('tel').focus()};
+$('fAdmin').addEventListener('submit',function(ev){ev.preventDefault();
+  msg('eAdmin','Enviando código…');
+  api({accion:'admin',telefono:$('tel').value}).then(function(r){
+    if(!r||!r.ok){msg('eAdmin',(r&&r.motivo)||'No se pudo.','error');return}
+    refCodigo=r.ref; volverA='vAdmin'; $('cAviso').textContent=r.aviso; $('cod').value=''; msg('eCodigo',''); ver('vCodigo'); $('cod').focus();
+  }).catch(falla('eAdmin'));
+});
+function panel(){
+  $('titulo').textContent='Administrador.'; $('intro').textContent='Clientes de Franco IA.'; ver('vPanel');
+  api({accion:'lista',token:adminToken}).then(function(r){
+    var tb=$('tClientes').querySelector('tbody'); tb.innerHTML='';
+    if(!r||!r.ok){ if(r&&r.salir){salir();return} return}
+    r.clientes.forEach(function(c){var tr=document.createElement('tr');
+      [c.negocio+' ('+c.codigo+')', c.plan+(c.siguiente?' → '+(c.siguiente==='pro'?'Pro':'Básico'):''), c.cancelado?'cancelado':c.estado, c.vence].forEach(function(x){var td=document.createElement('td'); td.textContent=x; tr.appendChild(td)});
+      tb.appendChild(tr)});
+  });
+}
+try{var at=sessionStorage.getItem('fia_admin'); if(at){adminToken=at; panel()}}catch(e){}
+function salir(){sesion=null; adminToken=null; try{sessionStorage.removeItem('fia_sesion'); sessionStorage.removeItem('fia_admin')}catch(e){} $('titulo').textContent='Mi cuenta.'; $('intro').textContent='Inicia sesión con tu número de documento y los 4 últimos números de tu WhatsApp.'; ver('vEntrar')}
+$('bSalir').onclick=salir; $('bSalirAdmin').onclick=salir;
 })();
 </script>
 </body>
