@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paga tu plan — Franco IA</title>
+<meta name="description" content="Paga la mensualidad de tu asistente de Franco IA con tarjeta, PSE, Nequi o Bancolombia. Pagos seguros con Wompi.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='11 6 82 82'%3E%3Crect x='11' y='6' width='82' height='82' rx='18' fill='%23000'/%3E%3Cpath d='M31.1 72.8A34 34 0 1 0 24.1 65.5L17 79Z' fill='none' stroke='%2300E84F' stroke-width='6' stroke-linejoin='round'/%3E%3Crect x='30' y='38' width='44' height='24' rx='12' fill='none' stroke='%23fff' stroke-width='4.5'/%3E%3Ccircle cx='52' cy='28' r='4.5' fill='%23fff'/%3E%3Cpath d='M52 32v6' stroke='%23fff' stroke-width='3.5'/%3E%3Ccircle cx='44.4' cy='50' r='4' fill='%2300E84F'/%3E%3Ccircle cx='59.7' cy='50' r='4' fill='%2300E84F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:#FFFFFF;color:#1D1D1F;font-family:-apple-system,BlinkMacSystemFont,'Inter','Helvetica Neue',sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:#0A7D38}
+header{border-bottom:1px solid #E8E8ED}
+.nav{max-width:720px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;color:#1D1D1F;text-decoration:none;font-weight:600;font-size:15px;letter-spacing:.06em}
+.logo{width:30px;height:30px;border-radius:8px;flex:none;background:#000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='11 6 82 82'%3E%3Crect x='11' y='6' width='82' height='82' rx='18' fill='%23000'/%3E%3Cpath d='M31.1 72.8A34 34 0 1 0 24.1 65.5L17 79Z' fill='none' stroke='%2300E84F' stroke-width='6' stroke-linejoin='round'/%3E%3Crect x='30' y='38' width='44' height='24' rx='12' fill='none' stroke='%23fff' stroke-width='4.5'/%3E%3Ccircle cx='52' cy='28' r='4.5' fill='%23fff'/%3E%3Cpath d='M52 32v6' stroke='%23fff' stroke-width='3.5'/%3E%3Ccircle cx='44.4' cy='50' r='4' fill='%2300E84F'/%3E%3Ccircle cx='59.7' cy='50' r='4' fill='%2300E84F'/%3E%3C/svg%3E") center/cover no-repeat}
+.back{font-size:14px;color:#1D1D1F;text-decoration:none}
+main{max-width:720px;margin:0 auto;padding:72px 22px 96px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.1;font-weight:600;letter-spacing:-.03em}
+.updated{margin-top:12px;font-size:14px;color:#6E6E73}
+.notice{margin-top:32px;background:#F5F5F7;border-radius:16px;padding:18px 20px;font-size:14px;color:#6E6E73}
+h2{margin-top:44px;font-size:21px;font-weight:600;letter-spacing:-.01em}
+p,li{margin-top:10px;font-size:17px;color:#424245}
+ul{padding-left:22px}
+footer{background:#F5F5F7}
+.foot{max-width:720px;margin:0 auto;padding:24px 22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:#6E6E73}
+.foot a{color:#424245;text-decoration:none}
+.paso{margin-top:20px;background:#F5F5F7;border-radius:24px;padding:28px 24px}
+.paso h2{margin-top:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;margin-top:18px;min-height:50px;padding:0 26px;border:none;border-radius:999px;background:#1D1D1F;color:#FFFFFF;font-family:inherit;font-size:17px;font-weight:500;text-decoration:none;cursor:pointer}
+.btn[disabled]{opacity:.45;cursor:default}
+.estado{margin-top:12px;font-size:15px;color:#6E6E73;min-height:1.4em}
+.estado.ok{color:#0A7D38;font-weight:500}
+.estado.error{color:#B3261E}
+.nota{font-size:14px;color:#6E6E73}
+@media (max-width:640px){main{padding:48px 22px 72px}.paso{padding:24px 20px}.btn{width:100%}h1{font-size:30px}h2{font-size:19px}p,li{font-size:16px}}
+label{display:block;margin-top:18px;font-size:15px;font-weight:500;color:#1D1D1F}
+input{margin-top:8px;width:100%;min-height:50px;padding:0 16px;border:1px solid #D2D2D7;border-radius:14px;font-family:inherit;font-size:17px;color:#1D1D1F;background:#FFFFFF}
+input:focus{outline:none;border-color:#1D1D1F}
+.plan{margin-top:18px;background:#FFFFFF;border-radius:18px;padding:20px;display:none}
+.plan.visible{display:block}
+.monto{font-size:34px;font-weight:600;letter-spacing:-.02em;color:#1D1D1F;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips span{font-size:13px;padding:6px 12px;border-radius:999px;background:#F5F5F7;color:#424245}
+.gracias{margin-top:32px;background:#E8F5EC;border-radius:18px;padding:20px 22px;font-size:16px;color:#0A5C2A;display:none}
+</style>
+</head>
+<body>
+<header><div class="nav"><a class="brand" href="/"><span class="logo" role="img" aria-label="Logo de Franco IA"></span>FRANCO IA</a><a class="back" href="/">Volver al inicio</a></div></header>
+<main>
+<h1>Paga tu plan.</h1>
+<p>Entra con tu cédula y los 4 últimos números de tu WhatsApp, y te mostramos tu plan con su botón de pago.</p>
+<div class="gracias" id="gracias" role="status">¡Gracias! Apenas Wompi apruebe tu pago, tu plan se renueva solo y te confirmamos por WhatsApp.</div>
+
+<section class="paso">
+<h2>Tu cuenta</h2>
+<form id="form">
+<label for="dato">Tu número de cédula</label>
+<input id="dato" name="dato" autocomplete="off" inputmode="numeric" placeholder="Ej. 1020304050" required>
+<label for="u4">4 últimos números de tu WhatsApp</label>
+<input id="u4" name="u4" autocomplete="off" inputmode="numeric" maxlength="4" placeholder="Ej. 4567" required>
+<button class="btn" id="buscar" type="submit">Ver mi plan</button>
+</form>
+<p class="estado" id="estado" role="status"></p>
+<div class="plan" id="plan">
+<p class="nota" id="negocio"></p>
+<p class="monto" id="monto"></p>
+<p class="nota" id="detalle"></p>
+<a class="btn" id="pagar" href="#" rel="noopener">Pagar con Wompi</a>
+<p class="nota" style="margin-top:10px">Usa el WhatsApp de tu negocio o el número personal que diste al configurar tu asistente.</p>
+<div class="chips"><span>Tarjeta débito o crédito</span><span>PSE</span><span>Nequi</span><span>Bancolombia</span></div>
+</div>
+</section>
+
+<section class="paso">
+<h2>¿Prefieres transferir?</h2>
+<p>Envía el valor de tu plan por <strong>Bre-B a la llave @francoia</strong> desde la app de cualquier banco, y mándanos la foto del comprobante por <a href="https://wa.me/573106272323?text=Hola%2C%20te%20env%C3%ADo%20mi%20comprobante%20de%20pago">WhatsApp</a>.</p>
+<p class="nota">Los pagos con tarjeta, PSE, Nequi y Bancolombia los procesa Wompi, la pasarela de pagos de Bancolombia. Franco IA nunca ve ni guarda los datos de tu tarjeta.</p>
+</section>
+
+<p class="nota" style="margin-top:32px">¿Aún no tienes Franco IA? <a href="https://wa.me/573106272323?text=Hola%2C%20quiero%20empezar%20con%20Franco%20IA">Empieza por WhatsApp</a> o mira <a href="/#precio">los planes</a>.</p>
+</main>
+<footer><div class="foot"><span>Franco IA · Medellín, Colombia · admin@francoia.com</span><span style="display:flex;gap:20px"><a href="terminos.html">Términos y condiciones</a><a href="politica-datos.html">Política de datos</a></span></div></footer>
+<script>
+(function(){
+var FN='https://xbtzxugiyhmwgsomlnmh.supabase.co/functions/v1/bot-franco-ia';
+var $=function(id){return document.getElementById(id)};
+if(/[?&]listo=1/.test(location.search)) $('gracias').style.display='block';
+var guardado=null; try{guardado=localStorage.getItem('fia_cuenta')}catch(e){}
+if(guardado) $('dato').value=guardado;
+$('form').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var v=$('dato').value.replace(/\D/g,''), u=$('u4').value.replace(/\D/g,'');
+  if(v.length<6||u.length!==4){ $('estado').className='estado error'; $('estado').textContent='Escribe tu cédula (sin puntos) y los 4 últimos números de tu WhatsApp.'; return; }
+  $('buscar').disabled=true; $('plan').className='plan'; $('estado').className='estado'; $('estado').textContent='Buscando tu plan…';
+  fetch(FN+'?pago='+encodeURIComponent(v)+'&u4='+encodeURIComponent(u)).then(function(r){return r.json()}).then(function(d){
+    $('buscar').disabled=false;
+    if(!d||!d.ok){ $('estado').className='estado error'; $('estado').textContent=(d&&d.motivo)||'No encontramos esa cuenta. Revisa el dato o escríbenos por WhatsApp.'; return; }
+    try{localStorage.setItem('fia_cuenta',v)}catch(e){}
+    $('estado').textContent='';
+    $('negocio').textContent=(d.titular?'Hola, '+d.titular+' · ':'')+d.negocio+' · Plan '+d.plan;
+    $('monto').textContent=d.valor+' al mes';
+    $('detalle').textContent=d.vence?('Tu plan está pago hasta el '+d.vence+'. Este pago suma un mes más.'):'Con este pago se enciende o renueva tu asistente.';
+    if(d.url){ $('pagar').href=d.url; $('pagar').style.display=''; } else { $('pagar').style.display='none'; $('detalle').textContent+=' En este momento el pago en línea no está disponible: usa Bre-B (abajo).'; }
+    $('plan').className='plan visible';
+  }).catch(function(){ $('buscar').disabled=false; $('estado').className='estado error'; $('estado').textContent='No pudimos conectarnos. Intenta de nuevo en un momento.'; });
+});
+})();
+</script>
+</body>
+</html>
