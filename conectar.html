@@ -84,8 +84,9 @@ function nuevoId(){return (window.crypto&&crypto.randomUUID)?crypto.randomUUID()
 var params=new URLSearchParams(location.search);
 var sesion=leer('fia_sesion')||nuevoId(); guardar('fia_sesion',sesion);
 var negocio=(params.get('n')||leer('fia_negocio')||'').slice(0,80); if(negocio)guardar('fia_negocio',negocio);
+var ficha=(params.get('n')?(params.get('t')||''):(leer('fia_t')||'')).slice(0,80); guardar('fia_t',ficha);
 function estado(id,texto,clase){var e=$(id);e.textContent=texto;e.className='estado'+(clase?' '+clase:'');}
-function enviar(datos){datos.sesion=sesion;datos.negocio=negocio;return fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(datos)}).then(function(r){return r.json();});}
+function enviar(datos){datos.sesion=sesion;datos.negocio=negocio;datos.t=ficha;return fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(datos)}).then(function(r){return r.json();});}
 var precios='Hola, ya conecté mi negocio.'+(negocio?' Código: '+negocio:'');
 $('btn-precios').href='https://wa.me/573106272323?text='+encodeURIComponent(precios);
 if(leer('fia_wa_ok')){estado('estado-wa','WhatsApp conectado.','ok');}
@@ -133,7 +134,7 @@ $('btn-google').addEventListener('click',function(){
   location.href='https://accounts.google.com/o/oauth2/v2/auth?'+q.toString();
 });
 var gcode=params.get('code'), gstate=params.get('state'), gerror=params.get('error');
-if(gcode||gerror){history.replaceState(null,'',location.pathname+(negocio?'?n='+encodeURIComponent(negocio):''));}
+if(gcode||gerror){history.replaceState(null,'',location.pathname+(negocio?'?n='+encodeURIComponent(negocio)+(ficha?'&t='+encodeURIComponent(ficha):''):''));}
 if(gerror){estado('estado-google','No se dio el permiso de Google. Puedes intentarlo de nuevo.','error');}
 else if(gcode){
   if(gstate!==sesion){estado('estado-google','La conexión no coincide con esta página. Intenta de nuevo.','error');}
