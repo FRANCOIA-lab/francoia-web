@@ -130,6 +130,7 @@ th,td{text-align:left;padding:8px 6px;border-top:1px solid #E8E8ED}th{color:#6E6
 <p id="cVence"></p>
 <p class="estado ok" id="cAvisoCuenta" role="status" aria-live="polite"></p>
 <a class="btn verde" id="cPagar" href="#" rel="noopener">Pagar mi plan</a>
+<a class="btn claro oculto" id="cPagarAnual" href="#" rel="noopener"></a>
 <a class="btn verde oculto" id="cPagarMejora" href="#" rel="noopener">Pagar la diferencia y activar Pro</a>
 <div class="chips"><span>Tarjeta débito o crédito</span><span>PSE</span><span>Nequi</span><span>Bancolombia</span></div>
 <p class="nota" style="margin-top:12px">Pagos seguros con Wompi, la pasarela de pagos de Bancolombia. Franco IA nunca ve ni guarda los datos de tu tarjeta.</p>
@@ -233,6 +234,7 @@ function pintar(d){
   $('cVence').textContent=d.vence?((d.vigente?'Activo hasta el ':'Venció el ')+d.vence+'.'):'Aún no tienes pagos.';
   msg('cAvisoCuenta',d.aviso||'','ok');
   if(d.url&&!d.cancelado){$('cPagar').href=d.url; $('cPagar').classList.remove('oculto'); $('cPagar').textContent=d.vigente?'Pagar el próximo mes':'Pagar mi plan'} else $('cPagar').classList.add('oculto');
+  var an=d.anual; if(an&&an.url&&!d.pagarMejora){$('cPagarAnual').href=an.url; $('cPagarAnual').innerHTML='🎁 Pagar el año: '+an.valor+' <s style="color:#6E6E73;font-weight:400">'+an.sin+'</s> · 1 mes gratis'; $('cPagarAnual').classList.remove('oculto')} else $('cPagarAnual').classList.add('oculto');
   if(d.pagarMejora){$('cPagarMejora').href=d.pagarMejora; $('cPagarMejora').classList.remove('oculto')} else $('cPagarMejora').classList.add('oculto');
   $('pBasico').textContent=d.precios.basico+' al mes'; $('pPro').textContent=d.precios.pro+' al mes';
   var esPro=d.planId==='pro', hayCambio=!!(d.planSiguiente&&d.planSiguiente!==d.plan)||d.cancelado;
