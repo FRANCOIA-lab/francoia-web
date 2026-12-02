@@ -57,9 +57,9 @@
       heroSub: 'Plan Básico: $15 USD + impuestos · Plan Pro: $25 USD + impuestos',
       basico: {
         price: '$15 USD',
-        period: 'al mes + impuestos',
+        period: 'al mes',
         sub: 'para un profesional o agenda',
-        annualPrice: '$165 USD + impuestos',
+        annualPrice: '$165 USD',
         annualFull: '$180 USD',
         annualLabel: '1 mes gratis'
       },
@@ -98,9 +98,9 @@
       heroSub: 'Plan Básico: 17 €/mes + impuestos · Plan Pro: 29 €/mes + impuestos',
       basico: {
         price: '17 €',
-        period: 'al mes + impuestos',
+        period: 'al mes',
         sub: 'para un profesional o agenda',
-        annualPrice: '187 € + impuestos',
+        annualPrice: '187 €',
         annualFull: '204 €',
         annualLabel: '1 mes gratis'
       },
@@ -129,17 +129,17 @@
       phoneWord: 'celular',
       heroSubtitle: HERO_SUBTITLE,
       metaTitle: 'Franco IA Colombia — Tu WhatsApp, atendiendo solo',
-      metaDescription: 'Franco IA atiende el WhatsApp de tu barbería, salón de uñas, salón de belleza o spa en Colombia: responde y agenda en Google Calendar. Desde $29.999 COP/mes + impuestos.',
+      metaDescription: 'Franco IA atiende el WhatsApp de tu barbería, salón de uñas, salón de belleza o spa en Colombia: responde y agenda en Google Calendar. Desde $29.999 COP/mes.',
       pricing: {
         currency: 'COP',
         heroFrom: '$29.999 COP',
-        heroUnit: 'al mes + impuestos',
-        heroSub: 'Plan Básico: $29.999 COP + impuestos · Plan Pro: $49.999 COP + impuestos',
+        heroUnit: 'al mes',
+        heroSub: 'Plan Básico: $29.999 COP · Plan Pro: $49.999 COP',
         basico: {
           price: '$29.999',
-          period: 'COP al mes + impuestos',
+          period: 'COP al mes',
           sub: 'menos de $1.000 COP al día',
-          annualPrice: '$329.989 + impuestos',
+          annualPrice: '$329.989',
           annualFull: '$359.988',
           annualLabel: '1 mes gratis'
         },
