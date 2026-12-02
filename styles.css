@@ -159,8 +159,21 @@ h1, h2, h3, p { margin: 0; }
   text-wrap: pretty;
 }
 
+.fia-niche-block {
+  margin-top: 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.fia-niche-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #6E6E73;
+}
+
 .fia-niche-strip {
-  margin-top: 28px;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;

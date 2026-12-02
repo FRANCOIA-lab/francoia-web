@@ -112,7 +112,10 @@
         '<span class="fia-kicker">Franco IA · ' + esc(loc.flag + ' ' + loc.name) + '</span>' +
         '<h1>Tu WhatsApp, atendiendo solo.</h1>' +
         '<p class="fia-hero-sub">' + esc(loc.heroSubtitle) + '</p>' +
-        '<div class="fia-niche-strip" aria-label="Rubros especializados">' + nichePills() + '</div>' +
+        '<div class="fia-niche-block">' +
+          '<span class="fia-niche-label">Ideal para:</span>' +
+          '<div class="fia-niche-strip" aria-label="Rubros especializados">' + nichePills() + '</div>' +
+        '</div>' +
         '<div class="fia-hero-price-block">' +
           '<p class="fia-price"><span class="fia-price-light">Desde</span> ' + esc(p.heroFrom) + ' <span class="fia-price-light">' + esc(p.heroUnit) + '</span></p>' +
           '<p style="font-size:17px;color:#6E6E73">' + esc(p.heroSub) + '</p>' +

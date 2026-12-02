@@ -115,6 +115,8 @@
     };
   }
 
+  var HERO_SUBTITLE = 'Mismo número. Responde, agenda y confirma citas mientras tú trabajas.';
+
   var LOCALES = {
     co: {
       code: 'co',
@@ -125,7 +127,7 @@
       areaServed: 'CO',
       demoCurrency: 'COP',
       phoneWord: 'celular',
-      heroSubtitle: 'Mismo número. Ideal para barberías, salones de uñas, salones de belleza y spas: responde, agenda y confirma citas mientras tú trabajas.',
+      heroSubtitle: HERO_SUBTITLE,
       metaTitle: 'Franco IA Colombia — Tu WhatsApp, atendiendo solo',
       metaDescription: 'Franco IA atiende el WhatsApp de tu barbería, salón de uñas, salón de belleza o spa en Colombia: responde y agenda en Google Calendar. Desde $29.999 COP/mes + impuestos.',
       pricing: {
@@ -226,7 +228,7 @@
       areaServed: 'MX',
       demoCurrency: 'MXN',
       phoneWord: 'celular',
-      heroSubtitle: 'Mismo número. Pensado para barberías, salones de uñas, estéticas y spas: responde, agenda y confirma citas mientras tú trabajas.',
+      heroSubtitle: HERO_SUBTITLE,
       metaTitle: 'Franco IA México — Tu WhatsApp, atendiendo solo',
       metaDescription: 'Franco IA atiende el WhatsApp de tu barbería, salón de uñas, salón de belleza o spa en México: responde y agenda en Google Calendar. Desde $15 USD/mes + impuestos.',
       pricing: usdPricing(),
@@ -298,7 +300,7 @@
       areaServed: 'ES',
       demoCurrency: 'EUR',
       phoneWord: 'móvil',
-      heroSubtitle: 'Mismo número. Ideal para barberías, salones de uñas, salones de belleza y spas: responde, reserva y confirma citas mientras tú trabajas.',
+      heroSubtitle: HERO_SUBTITLE,
       metaTitle: 'Franco IA España — Tu WhatsApp, atendiendo solo',
       metaDescription: 'Franco IA atiende el WhatsApp de tu barbería, salón de uñas, peluquería o spa en España: responde y reserva en Google Calendar. Desde 17 €/mes + impuestos.',
       pricing: eurPricing(),
@@ -370,7 +372,7 @@
       areaServed: 'CL',
       demoCurrency: 'CLP',
       phoneWord: 'celular',
-      heroSubtitle: 'Mismo número. Ideal para barberías, salones de uñas, salones de belleza y spas: responde, agenda horas y confirma citas mientras trabajas.',
+      heroSubtitle: HERO_SUBTITLE,
       metaTitle: 'Franco IA Chile — Tu WhatsApp, atendiendo solo',
       metaDescription: 'Franco IA atiende el WhatsApp de tu barbería, salón de uñas, salón de belleza o spa en Chile: responde y agenda horas en Google Calendar. Desde $15 USD/mes + impuestos.',
       pricing: usdPricing(),
@@ -442,7 +444,7 @@
       areaServed: 'UY',
       demoCurrency: 'UYU',
       phoneWord: 'celular',
-      heroSubtitle: 'Mismo número. Ideal para barberías, salones de uñas, salones de belleza y spas: responde, agenda turnos y confirma citas mientras trabajás.',
+      heroSubtitle: HERO_SUBTITLE,
       metaTitle: 'Franco IA Uruguay — Tu WhatsApp, atendiendo solo',
       metaDescription: 'Franco IA atiende el WhatsApp de tu barbería, salón de uñas, salón de belleza o spa en Uruguay: responde y agenda en Google Calendar. Desde $15 USD/mes + impuestos.',
       pricing: usdPricing(),
@@ -514,7 +516,7 @@
       areaServed: 'CR',
       demoCurrency: 'CRC',
       phoneWord: 'celular',
-      heroSubtitle: 'Mismo número. Ideal para barberías, salones de uñas, salones de belleza y spas: responde, agenda y confirma citas mientras trabajas.',
+      heroSubtitle: HERO_SUBTITLE,
       metaTitle: 'Franco IA Costa Rica — Tu WhatsApp, atendiendo solo',
       metaDescription: 'Franco IA atiende el WhatsApp de tu barbería, salón de uñas, salón de belleza o spa en Costa Rica: responde y agenda en Google Calendar. Desde $15 USD/mes + impuestos.',
       pricing: usdPricing(),
@@ -586,7 +588,7 @@
       areaServed: 'PA',
       demoCurrency: 'USD',
       phoneWord: 'celular',
-      heroSubtitle: 'Mismo número. Ideal para barberías, salones de uñas, salones de belleza y spas: responde, agenda y confirma citas mientras tú trabajas.',
+      heroSubtitle: HERO_SUBTITLE,
       metaTitle: 'Franco IA Panamá — Tu WhatsApp, atendiendo solo',
       metaDescription: 'Franco IA atiende el WhatsApp de tu barbería, salón de uñas, salón de belleza o spa en Panamá: responde y agenda en Google Calendar. Desde $15 USD/mes + impuestos.',
       pricing: usdPricing(),
@@ -658,7 +660,7 @@
       areaServed: 'PE',
       demoCurrency: 'PEN',
       phoneWord: 'celular',
-      heroSubtitle: 'Mismo número. Ideal para barberías, salones de uñas, salones de belleza y spas: responde, separa citas y confirma mientras tú trabajas.',
+      heroSubtitle: HERO_SUBTITLE,
       metaTitle: 'Franco IA Perú — Tu WhatsApp, atendiendo solo',
       metaDescription: 'Franco IA atiende el WhatsApp de tu barbería, salón de uñas, salón de belleza o spa en Perú: responde y agenda en Google Calendar. Desde $15 USD/mes + impuestos.',
       pricing: usdPricing(),
@@ -730,7 +732,7 @@
       areaServed: 'US',
       demoCurrency: 'USD',
       phoneWord: 'celular',
-      heroSubtitle: 'Mismo número. Ideal para barberías, salones de uñas, salones de belleza y spas en EE. UU.: responde en español y agenda citas mientras trabajas.',
+      heroSubtitle: HERO_SUBTITLE,
       metaTitle: 'Franco IA EE. UU. — Tu WhatsApp, atendiendo solo',
       metaDescription: 'Franco IA atiende el WhatsApp de tu barbería, salón de uñas, salón de belleza o spa en EE. UU.: responde y agenda en Google Calendar. Desde $15 USD/mes + impuestos.',
       pricing: usdPricing(),
