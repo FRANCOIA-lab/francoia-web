@@ -57,9 +57,9 @@
       heroSub: 'Plan Básico: $15 USD + impuestos · Plan Pro: $25 USD + impuestos',
       basico: {
         price: '$15 USD',
-        period: 'al mes',
+        period: 'al mes + impuestos',
         sub: 'para un profesional o agenda',
-        annualPrice: '$165 USD',
+        annualPrice: '$165 USD + impuestos',
         annualFull: '$180 USD',
         annualLabel: '1 mes gratis'
       },
@@ -98,9 +98,9 @@
       heroSub: 'Plan Básico: 17 €/mes + impuestos · Plan Pro: 29 €/mes + impuestos',
       basico: {
         price: '17 €',
-        period: 'al mes',
+        period: 'al mes + impuestos',
         sub: 'para un profesional o agenda',
-        annualPrice: '187 €',
+        annualPrice: '187 € + impuestos',
         annualFull: '204 €',
         annualLabel: '1 mes gratis'
       },
@@ -145,9 +145,9 @@
         },
         pro: {
           price: '$49.999',
-          period: 'COP al mes + impuestos',
+          period: 'COP al mes',
           sub: 'para negocios con equipo',
-          annualPrice: '$549.989 + impuestos',
+          annualPrice: '$549.989',
           annualFull: '$599.988',
           annualLabel: '1 mes gratis'
         }

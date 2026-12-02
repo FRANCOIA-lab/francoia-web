@@ -216,7 +216,7 @@
             '<p style="font-size:14px;color:#6E6E73">' + esc(pay.note) + '</p>' +
           '</div>' +
 
-          '<p class="fia-tax-footnote">' + esc(CFG.taxFootnote) + '</p>' +
+          (loc.code !== 'co' ? '<p class="fia-tax-footnote">' + esc(CFG.taxFootnote) + '</p>' : '') +
         '</div>' +
       '</section>' +
 
