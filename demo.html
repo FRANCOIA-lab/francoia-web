@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Demo — Franco IA</title>
-<meta name="description" content="Franco IA atiende tu WhatsApp de negocio con tu mismo número: responde, agenda en tu Google Calendar y confirma citas. $29.999 al mes, sin permanencia.">
+<meta name="description" content="Mira cómo Franco IA atiende el WhatsApp de tu barbería, salón de uñas, salón de belleza o spa y agenda citas en Google Calendar.">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CO">
 <meta property="og:site_name" content="Franco IA">
-<meta property="og:title" content="Franco IA — Tu WhatsApp, atendiendo solo">
-<meta property="og:description" content="Franco IA atiende tu WhatsApp de negocio con tu mismo número: responde, agenda en tu Google Calendar y confirma citas. $29.999 al mes, sin permanencia.">
+<meta property="og:title" content="Demo — Franco IA">
+<meta property="og:description" content="Mira cómo Franco IA atiende el WhatsApp de tu barbería, salón de uñas, salón de belleza o spa y agenda citas en Google Calendar.">
 <meta property="og:image" content="https://francoia.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='11 6 82 82'%3E%3Crect x='11' y='6' width='82' height='82' rx='18' fill='%23000'/%3E%3Cpath d='M31.1 72.8A34 34 0 1 0 24.1 65.5L17 79Z' fill='none' stroke='%2325d366' stroke-width='6' stroke-linejoin='round'/%3E%3Crect x='30' y='38' width='44' height='24' rx='12' fill='none' stroke='%23fff' stroke-width='4.5'/%3E%3Ccircle cx='52' cy='28' r='4.5' fill='%23fff'/%3E%3Cpath d='M52 32v6' stroke='%23fff' stroke-width='3.5'/%3E%3Ccircle cx='44.4' cy='50' r='4' fill='%2325d366'/%3E%3Ccircle cx='59.7' cy='50' r='4' fill='%2325d366'/%3E%3C/svg%3E">
@@ -23,7 +23,10 @@ h1,h2,h3,p{margin:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @media (max-width:640px){.fia-root h1{font-size:30px!important}.fia-root main p{font-size:16px!important}}
 .fia-logo{display:inline-block;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='11 6 82 82'%3E%3Crect x='11' y='6' width='82' height='82' rx='18' fill='%23000'/%3E%3Cpath d='M31.1 72.8A34 34 0 1 0 24.1 65.5L17 79Z' fill='none' stroke='%2300E84F' stroke-width='6' stroke-linejoin='round'/%3E%3Crect x='30' y='38' width='44' height='24' rx='12' fill='none' stroke='%23fff' stroke-width='4.5'/%3E%3Ccircle cx='52' cy='28' r='4.5' fill='%23fff'/%3E%3Cpath d='M52 32v6' stroke='%23fff' stroke-width='3.5'/%3E%3Ccircle cx='44.4' cy='50' r='4' fill='%2300E84F'/%3E%3Ccircle cx='59.7' cy='50' r='4' fill='%2300E84F'/%3E%3C/svg%3E") center/cover no-repeat}
-
+.fia-country-wrap{position:relative;display:inline-flex;align-items:center}
+.fia-country-select{appearance:none;-webkit-appearance:none;background:#F5F5F7;border:1px solid #E8E8ED;border-radius:999px;padding:7px 30px 7px 12px;font-family:inherit;font-size:13px;font-weight:500;color:#1D1D1F;cursor:pointer;line-height:1.2}
+.fia-country-select:hover,.fia-country-select:focus{border-color:#1D1D1F;background:#FFFFFF;outline:none}
+.fia-country-chevron{position:absolute;right:10px;pointer-events:none;color:#6E6E73}
 @keyframes fiaIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes fiaDot{0%,80%,100%{opacity:.25}40%{opacity:1}}
 .fia-msg{animation:fiaIn .35s ease both}
@@ -36,11 +39,17 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 
 <header style="border-bottom: 1px solid #E8E8ED">
 <div style="max-width: 1024px; margin: 0 auto; padding: 12px 22px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
-<a href="/" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #1D1D1F">
+<a id="fia-brand-link" href="./co/" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #1D1D1F">
 <span class="fia-logo" role="img" aria-label="Logo de Franco IA" style="width: 30px; height: 30px; border-radius: 8px"></span>
 <span style="font-weight: 600; font-size: 15px; letter-spacing: 0.06em">FRANCO IA</span>
 </a>
-<a href="/" style="font-size: 14px; color: #1D1D1F; text-decoration: none">Volver al inicio</a>
+<div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap">
+<div class="fia-country-wrap">
+<select id="fia-demo-country" class="fia-country-select" aria-label="Seleccionar país de la demo"></select>
+<svg class="fia-country-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+</div>
+<a id="fia-back-link" href="./co/" style="font-size: 14px; color: #1D1D1F; text-decoration: none">Volver al inicio</a>
+</div>
 </div>
 </header>
 
@@ -48,7 +57,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 
 <div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 32px">
 <div style="display: flex; flex-direction: column; gap: 14px">
-<span style="font-size: 17px; font-weight: 600; color: #0A7D38">Demostración</span>
+<span id="fia-demo-kicker" style="font-size: 17px; font-weight: 600; color: #0A7D38">Demostración</span>
 <h1 style="font-size: clamp(34px, 4.4vw, 52px); line-height: 1.08; font-weight: 600; letter-spacing: -0.035em; text-wrap: balance">Mira cómo atendería tu negocio.</h1>
 <p style="font-size: 18px; line-height: 1.55; color: #6E6E73">Elige el tipo de negocio, escribe su nombre y mira una conversación de principio a fin.</p>
 </div>
@@ -82,23 +91,67 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 </div>
 </div>
 <div id="fia-done" style="display: none; flex-direction: column; align-items: center; gap: 12px; text-align: center">
-<p style="font-size: 16px; color: #6E6E73">Todo esto pasó sin que nadie tocara el celular.</p>
+<p id="fia-done-note" style="font-size: 16px; color: #6E6E73">Todo esto pasó sin que nadie tocara el celular.</p>
 <a id="fia-cta" href="https://wa.me/573106272323" style="font-size: 17px; font-weight: 500; color: #FFFFFF; background: #1D1D1F; text-decoration: none; padding: 15px 26px; border-radius: 999px">Quiero esto para mi negocio</a>
 </div>
 </div>
 
 </main>
 </div>
+<script src="locales.js"></script>
 <script>
 (function(){
-var TYPES=[
-{id:'barberia',label:'Barbería',color:'#2B3A55',icon:'M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12',ex:'Barbería El Patrón',ask:'Hola, ¿tienen espacio mañana para un corte?',action:'Agendar cita',q:'¿Qué servicio buscas?',opts:['Corte + barba · $45.000','Corte degradado · $35.000','Ritual de barba · $35.000'],when:'Estos son los horarios libres para mañana:',slots:['10:00 a. m.','11:30 a. m.','3:00 p. m.'],done:'quedó para mañana a las 11:30 a. m.',sys:'Cita creada en el Google Calendar de la barbería'},
-{id:'unas',label:'Spa de uñas',color:'#8C4A5A',icon:'M9 2h6v5H9zM8 7h8l-1 5H9zM10 12v7a2 2 0 0 0 4 0v-7',ex:'Nails Spa Divina',ask:'Buenas, quiero sacar cita para uñas',action:'Agendar cita',q:'¿Qué servicio buscas?',opts:['Manicure semipermanente · $50.000','Uñas acrílicas · $110.000','Mani + pedi semi · $100.000'],when:'Estos son los horarios libres para mañana:',slots:['9:00 a. m.','11:30 a. m.','4:00 p. m.'],done:'quedó para mañana a las 11:30 a. m.',sys:'Cita creada en el Google Calendar del spa'},
-{id:'belleza',label:'Spa de belleza',color:'#7A5A2E',icon:'M12 3l1.9 5.8L20 10.5l-6.1 1.7L12 18l-1.9-5.8L4 10.5l6.1-1.7zM19 3v4M17 5h4',ex:'Salón Bella',ask:'Hola, ¿cuánto vale el lifting de pestañas?',action:'Agendar cita',q:'¿Qué servicio buscas?',opts:['Lifting de pestañas · $90.000','Laminado de cejas · $80.000','Corte + cepillado · $55.000'],when:'Estos son los horarios libres para el viernes:',slots:['8:00 a. m.','11:30 a. m.','5:00 p. m.'],done:'quedó para el viernes a las 11:30 a. m.',sys:'Cita creada en el Google Calendar del salón'},
-{id:'relajacion',label:'Spa de relajación',color:'#4E6E55',icon:'M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10zM2 21c0-3 1.9-5.4 5.2-6.1C9.6 14.4 12 13 13 12',ex:'Spa Armonía',ask:'Hola, ¿cuánto vale un masaje?',action:'Agendar cita',q:'¿Qué te gustaría?',opts:['Masaje relajante · $110.000','Piedras calientes · $150.000','Masaje en pareja · $260.000'],when:'Estos son los horarios libres para el sábado:',slots:['10:00 a. m.','11:30 a. m.','2:00 p. m.'],done:'quedó para el sábado a las 11:30 a. m.',sys:'Cita creada en el Google Calendar del spa'}
-];
+var CFG=window.FRANCO_CONFIG, LOCALES=window.FRANCO_LOCALES;
+var params=new URLSearchParams(window.location.search);
+var paramPais=params.get('pais');
+var savedPais=null;
+try{savedPais=localStorage.getItem('fia_country');}catch(e){}
+var countryCode=window.FRANCO_RESOLVE_COUNTRY(paramPais||savedPais||CFG.defaultCountry);
+var loc=LOCALES[countryCode];
+
+var paramTipo=(params.get('tipo')||'').toLowerCase();
+var initialType=CFG.nicheOrder.indexOf(paramTipo)!==-1?paramTipo:'barberia';
+
+var TYPES=CFG.nicheOrder.map(function(id){
+  var d=loc.demo[id], m=CFG.nicheMeta[id];
+  return {
+    id:id,
+    label:d.label,
+    color:m.color,
+    icon:m.icon,
+    ex:d.ex,
+    ask:d.ask,
+    action:d.action,
+    q:d.q,
+    opts:d.opts,
+    when:d.when,
+    slots:d.slots,
+    done:d.done,
+    sys:d.sys
+  };
+});
+
 var $=function(id){return document.getElementById(id);};
-var state={type:'barberia',run:0},timers=[];
+var state={type:initialType,run:0},timers=[];
+
+$('fia-demo-kicker').textContent='Demostración · '+loc.flag+' '+loc.name+' ('+loc.demoCurrency+')';
+$('fia-brand-link').href='./'+loc.code+'/';
+$('fia-back-link').href='./'+loc.code+'/';
+$('fia-done-note').textContent='Todo esto pasó sin que nadie tocara el '+(loc.phoneWord||'celular')+'.';
+document.title='Demo '+loc.name+' — Franco IA';
+
+var countrySelect=$('fia-demo-country');
+countrySelect.innerHTML=CFG.order.map(function(c){
+  var item=LOCALES[c];
+  return '<option value="'+item.code+'"'+(item.code===loc.code?' selected':'')+'>'+item.flag+' '+item.name+'</option>';
+}).join('');
+countrySelect.addEventListener('change',function(){
+  var next=countrySelect.value;
+  if(!LOCALES[next])return;
+  try{localStorage.setItem('fia_country',next);}catch(e){}
+  window.location.href='demo.html?pais='+encodeURIComponent(next)+'&tipo='+encodeURIComponent(state.type);
+});
+
 function biz(){for(var i=0;i<TYPES.length;i++)if(TYPES[i].id===state.type)return TYPES[i];return TYPES[0];}
 function nameOf(){var v=$('fia-name').value.trim();return v||biz().ex;}
 function clear(){timers.forEach(clearTimeout);timers=[];}
@@ -108,7 +161,7 @@ function esc(s){var d=document.createElement('div');d.textContent=s;return d.inn
 function renderTypes(){
   var b=biz();
   $('fia-types').innerHTML=TYPES.map(function(t){
-    return '<button type="button" data-id="'+t.id+'" style="display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 14px;border-radius:14px;border:'+(t.id===b.id?'2px solid #0A7D38':'1px solid #D2D2D7')+';background:#FFFFFF;font-family:inherit;font-size:15px;font-weight:500;color:#1D1D1F;cursor:pointer;text-align:left"><span style="width:34px;height:34px;flex:none;border-radius:50%;background:'+t.color+';display:flex;align-items:center;justify-content:center">'+svg(t.icon,'#FFFFFF',18)+'</span>'+t.label+'</button>';
+    return '<button type="button" data-id="'+t.id+'" style="display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 14px;border-radius:14px;border:'+(t.id===b.id?'2px solid #0A7D38':'1px solid #D2D2D7')+';background:#FFFFFF;font-family:inherit;font-size:15px;font-weight:500;color:#1D1D1F;cursor:pointer;text-align:left"><span style="width:34px;height:34px;flex:none;border-radius:50%;background:'+t.color+';display:flex;align-items:center;justify-content:center">'+svg(t.icon,'#FFFFFF',18)+'</span>'+esc(t.label)+'</button>';
   }).join('');
   $('fia-name').placeholder='Ej.: '+b.ex;
   $('fia-avatar').style.background=b.color;
@@ -118,7 +171,8 @@ function renderTypes(){
 function script(){
   var b=biz(),n=nameOf(),p=b.opts[0];
   var verb='Tu cita de '+p.split(' · ')[0];
-  return [{f:'c',t:b.ask},{f:'b',t:'¡Hola! Te damos la bienvenida a '+n+'. ¿En qué te puedo ayudar?',btn:[b.action,'Ver precios','Ubicación']},{f:'c',t:b.action},{f:'b',t:b.q,btn:b.opts},{f:'c',t:p},{f:'b',t:b.when,btn:b.slots},{f:'c',t:b.slots[1]},{f:'b',t:'Listo. '+verb+' '+b.done},{f:'s',t:b.sys}];
+  var welcome=(loc.demo.welcome||'¡Hola! Te damos la bienvenida a {name}. ¿En qué te puedo ayudar?').replace('{name}',n);
+  return [{f:'c',t:b.ask},{f:'b',t:welcome,btn:[b.action,'Ver precios','Ubicación']},{f:'c',t:b.action},{f:'b',t:b.q,btn:b.opts},{f:'c',t:p},{f:'b',t:b.when,btn:b.slots},{f:'c',t:b.slots[1]},{f:'b',t:'Listo. '+verb+' '+b.done},{f:'s',t:b.sys}];
 }
 function addMsg(m){
   var chat=$('fia-chat'),w=document.createElement('div');
@@ -145,7 +199,7 @@ function start(){
   $('fia-start').textContent='Repetir demostración';
   var n=nameOf();
   $('fia-cta').textContent='Quiero esto para '+n;
-  $('fia-cta').href='https://wa.me/573106272323?text='+encodeURIComponent('Hola, quiero el asistente de WhatsApp para '+n);
+  $('fia-cta').href='https://wa.me/'+CFG.whatsappNumber+'?text='+encodeURIComponent('Hola, quiero el asistente de WhatsApp para '+n+' ('+loc.name+')');
   function tick(){
     if(run!==state.run)return;i++;
     if(i>=all.length){$('fia-done').style.display='flex';return;}
