@@ -31,20 +31,22 @@
 <script src="locales.js"></script>
 <script>
 (function () {
-  var params = new URLSearchParams(window.location.search);
+  var search = window.location.search || '';
+  var hash = window.location.hash || '';
+  var params = new URLSearchParams(search);
   var skip = params.get('noredirect') === '1';
   var forced = params.get('pais');
   if (forced && window.FRANCO_LOCALES && window.FRANCO_LOCALES[forced.toLowerCase()]) {
     var code = forced.toLowerCase();
     try { localStorage.setItem('fia_country', code); } catch (e) {}
     if (!skip) {
-      window.location.replace('./' + code + '/' + window.location.hash);
+      window.location.replace('./' + code + '/' + search + hash);
       return;
     }
   }
   if (!skip && window.FRANCO_DETECT_COUNTRY) {
     var target = window.FRANCO_DETECT_COUNTRY();
-    window.location.replace('./' + target + '/' + window.location.hash);
+    window.location.replace('./' + target + '/' + search + hash);
   }
 })();
 </script>
