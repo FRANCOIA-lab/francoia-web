@@ -3,20 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Franco IA — Tu WhatsApp, atendiendo solo</title>
-<meta name="description" content="Franco IA atiende el WhatsApp de tu barbería, salón de uñas, salón de belleza o spa: responde, agenda en Google Calendar y confirma citas.">
+<title>Franco IA — Tu WhatsApp, atendiendo solo · Your WhatsApp, on autopilot</title>
+<meta name="description" content="Franco IA atiende el WhatsApp de barberías, salones de uñas, salones de belleza y spas: responde y agenda citas en Google Calendar. Franco IA answers WhatsApp for salons and spas and books appointments in Google Calendar.">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="es_CO">
 <meta property="og:site_name" content="Franco IA">
 <meta property="og:title" content="Franco IA — Tu WhatsApp, atendiendo solo">
-<meta property="og:description" content="Franco IA atiende el WhatsApp de tu barbería, salón de uñas, salón de belleza o spa: responde, agenda en Google Calendar y confirma citas.">
+<meta property="og:description" content="Responde, agenda en Google Calendar y confirma citas por WhatsApp. Answers, books and confirms appointments on WhatsApp.">
+<meta property="og:url" content="https://francoia.com/">
 <meta property="og:image" content="https://francoia.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='11 6 82 82'%3E%3Crect x='11' y='6' width='82' height='82' rx='18' fill='%23000'/%3E%3Cpath d='M31.1 72.8A34 34 0 1 0 24.1 65.5L17 79Z' fill='none' stroke='%2325d366' stroke-width='6' stroke-linejoin='round'/%3E%3Crect x='30' y='38' width='44' height='24' rx='12' fill='none' stroke='%23fff' stroke-width='4.5'/%3E%3Ccircle cx='52' cy='28' r='4.5' fill='%23fff'/%3E%3Cpath d='M52 32v6' stroke='%23fff' stroke-width='3.5'/%3E%3Ccircle cx='44.4' cy='50' r='4' fill='%2325d366'/%3E%3Ccircle cx='59.7' cy='50' r='4' fill='%2325d366'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="/styles.css">
 <link rel="canonical" href="https://francoia.com/">
 <link rel="alternate" hreflang="es-CO" href="https://francoia.com/co/">
 <link rel="alternate" hreflang="es-MX" href="https://francoia.com/mx/">
@@ -26,109 +26,78 @@
 <link rel="alternate" hreflang="es-CR" href="https://francoia.com/cr/">
 <link rel="alternate" hreflang="es-PA" href="https://francoia.com/pa/">
 <link rel="alternate" hreflang="es-PE" href="https://francoia.com/pe/">
-<link rel="alternate" hreflang="es-US" href="https://francoia.com/us/">
+<link rel="alternate" hreflang="es-419" href="https://francoia.com/latam/">
+<link rel="alternate" hreflang="en-US" href="https://francoia.com/us/">
+<link rel="alternate" hreflang="es-US" href="https://francoia.com/us-es/">
+<link rel="alternate" hreflang="en-GB" href="https://francoia.com/uk/">
+<link rel="alternate" hreflang="it-IT" href="https://francoia.com/it/">
+<link rel="alternate" hreflang="en" href="https://francoia.com/intl/">
 <link rel="alternate" hreflang="x-default" href="https://francoia.com/">
-<script src="locales.js"></script>
+<script src="/locales.js"></script>
 <script>
 (function () {
-  var search = window.location.search || '';
-  var hash = window.location.hash || '';
-  var params = new URLSearchParams(search);
+  var params = new URLSearchParams(window.location.search);
   var skip = params.get('noredirect') === '1';
   var forced = params.get('pais');
-  if (forced && window.FRANCO_LOCALES && window.FRANCO_LOCALES[forced.toLowerCase()]) {
-    var code = forced.toLowerCase();
+  var keep = window.location.search.replace(/([?&])pais=[^&]*&?/, '$1').replace(/[?&]$/, '') + window.location.hash;
+  if (forced && window.FRANCO_LOCALES) {
+    var code = window.FRANCO_RESOLVE_COUNTRY(forced);
     try { localStorage.setItem('fia_country', code); } catch (e) {}
-    if (!skip) {
-      window.location.replace('./' + code + '/' + search + hash);
-      return;
-    }
+    if (!skip) { window.location.replace('/' + code + '/' + keep); return; }
   }
   if (!skip && window.FRANCO_DETECT_COUNTRY) {
-    var target = window.FRANCO_DETECT_COUNTRY();
-    window.location.replace('./' + target + '/' + search + hash);
+    window.location.replace('/' + window.FRANCO_DETECT_COUNTRY() + '/' + keep);
   }
 })();
 </script>
 <style>
-.fia-picker-shell {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: 48px 22px;
-  text-align: center;
-  gap: 28px;
-}
-.fia-picker-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 12px;
-  width: 100%;
-  max-width: 680px;
-}
-.fia-picker-card {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 14px 18px;
-  border-radius: 16px;
-  border: 1px solid #E8E8ED;
-  background: #FFFFFF;
-  color: #1D1D1F;
-  text-decoration: none;
-  font-size: 16px;
-  font-weight: 500;
-  transition: border-color 0.15s ease, transform 0.15s ease;
-}
-.fia-picker-card:hover {
-  border-color: #0A7D38;
-  color: #1D1D1F;
-  transform: translateY(-1px);
-}
+.fia-picker-shell{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:48px 22px;text-align:center;gap:24px}
+.fia-picker-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;width:100%;max-width:720px}
+.fia-picker-card{display:flex;align-items:center;gap:10px;padding:14px 18px;border-radius:16px;border:1px solid #E8E8ED;background:#FFFFFF;color:#1D1D1F;text-decoration:none;font-size:16px;font-weight:500;transition:border-color .15s ease,transform .15s ease}
+.fia-picker-card:hover{border-color:#0A7D38;color:#1D1D1F;transform:translateY(-1px)}
+.fia-picker-legal{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;font-size:13px}
+.fia-picker-legal a{color:#6E6E73}
 </style>
 </head>
 <body class="fia-root">
 <main id="fia-picker" class="fia-picker-shell" style="opacity:0;transition:opacity .2s ease">
-  <div style="display:flex;align-items:center;gap:10px">
-    <span class="fia-logo" role="img" aria-label="Logo de Franco IA"></span>
-    <span class="fia-brand-name">FRANCO IA</span>
-  </div>
-  <h1 style="font-size:clamp(30px,4vw,44px);font-weight:600;letter-spacing:-0.03em">Elige tu país</h1>
-  <p style="font-size:17px;color:#6E6E73;max-width:500px">Te mostramos los precios, métodos de pago y ejemplos adaptados a tu mercado.</p>
-  <div class="fia-picker-grid" id="fia-picker-grid">
-    <a class="fia-picker-card" href="./co/">🇨🇴 Colombia</a>
-    <a class="fia-picker-card" href="./mx/">🇲🇽 México</a>
-    <a class="fia-picker-card" href="./es/">🇪🇸 España</a>
-    <a class="fia-picker-card" href="./cl/">🇨🇱 Chile</a>
-    <a class="fia-picker-card" href="./uy/">🇺🇾 Uruguay</a>
-    <a class="fia-picker-card" href="./cr/">🇨🇷 Costa Rica</a>
-    <a class="fia-picker-card" href="./pa/">🇵🇦 Panamá</a>
-    <a class="fia-picker-card" href="./pe/">🇵🇪 Perú</a>
-    <a class="fia-picker-card" href="./us/">🇺🇸 EE. UU. (Hispano)</a>
-  </div>
+<div style="display:flex;align-items:center;gap:10px"><span class="fia-logo" role="img" aria-label="Franco IA"></span><span class="fia-brand-name">FRANCO IA</span></div>
+<h1 style="font-size:clamp(30px,4vw,44px);font-weight:600;letter-spacing:-0.03em">Elige tu país · Choose your country · Scegli il Paese</h1>
+<p style="font-size:17px;color:#6E6E73;max-width:640px">Franco IA atiende el WhatsApp de tu negocio: responde y agenda citas en Google Calendar.<br>Franco IA answers your business WhatsApp and books appointments in Google Calendar.<br>Franco IA risponde su WhatsApp e prenota gli appuntamenti su Google Calendar.</p>
+<div class="fia-picker-grid" id="fia-picker-grid">
+<a class="fia-picker-card" href="/co/">🇨🇴 Colombia</a>
+<a class="fia-picker-card" href="/mx/">🇲🇽 México</a>
+<a class="fia-picker-card" href="/es/">🇪🇸 España</a>
+<a class="fia-picker-card" href="/cl/">🇨🇱 Chile</a>
+<a class="fia-picker-card" href="/uy/">🇺🇾 Uruguay</a>
+<a class="fia-picker-card" href="/cr/">🇨🇷 Costa Rica</a>
+<a class="fia-picker-card" href="/pa/">🇵🇦 Panamá</a>
+<a class="fia-picker-card" href="/pe/">🇵🇪 Perú</a>
+<a class="fia-picker-card" href="/latam/">🌎 Latinoamérica</a>
+<a class="fia-picker-card" href="/us/">🇺🇸 United States</a>
+<a class="fia-picker-card" href="/us-es/">🇺🇸 EE. UU. (español)</a>
+<a class="fia-picker-card" href="/uk/">🇬🇧 United Kingdom</a>
+<a class="fia-picker-card" href="/it/">🇮🇹 Italia</a>
+<a class="fia-picker-card" href="/intl/">🌐 International</a>
+</div>
+<nav class="fia-picker-legal" aria-label="Legal">
+<a href="/terminos.html">Términos</a><a href="/politica-datos.html">Privacidad</a><a href="/reembolsos.html">Reembolsos</a>
+<a href="/en/terms.html">Terms</a><a href="/en/privacy.html">Privacy</a><a href="/en/refunds.html">Refunds</a>
+<a href="/it/termini.html">Termini</a><a href="/it/privacy.html">Privacy (IT)</a><a href="/it/rimborsi.html">Rimborsi</a>
+</nav>
 </main>
-<noscript>
-  <style>#fia-picker{opacity:1!important}</style>
-</noscript>
+<noscript><style>#fia-picker{opacity:1!important}</style></noscript>
 <script>
 (function () {
   var grid = document.getElementById('fia-picker-grid');
-  if (grid) {
-    grid.addEventListener('click', function (e) {
-      var link = e.target.closest('a[href]');
-      if (!link) return;
-      var code = link.getAttribute('href').replace(/[.\/]/g, '');
-      try { localStorage.setItem('fia_country', code); } catch (err) {}
-    });
-  }
-  var params = new URLSearchParams(window.location.search);
-  var delay = params.get('noredirect') === '1' ? 0 : 450;
-  setTimeout(function () {
-    var el = document.getElementById('fia-picker');
-    if (el) el.style.opacity = '1';
-  }, delay);
+  if (grid) grid.addEventListener('click', function (e) {
+    var link = e.target.closest('a[href]');
+    if (!link) return;
+    var code = link.getAttribute('href').replace(/\//g, '');
+    try { localStorage.setItem('fia_country', code); } catch (err) {}
+  });
+  var delay = new URLSearchParams(window.location.search).get('noredirect') === '1' ? 0 : 450;
+  setTimeout(function () { var el = document.getElementById('fia-picker'); if (el) el.style.opacity = '1'; }, delay);
 })();
 </script>
 </body>
