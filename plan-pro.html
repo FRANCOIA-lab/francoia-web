@@ -57,7 +57,7 @@ footer{text-align:center;font-size:13px;color:#86868B;padding:0 22px 40px}
 </style>
 </head>
 <body>
-<header class="top"><a class="marca" href="/" id="inicio"><span aria-hidden="true"></span>FRANCO IA</a><a class="volver" id="volver" href="/">‹ Planes</a></header>
+<header class="top"><a class="marca" href="/" id="inicio"><span aria-hidden="true"></span>FRANCO IA</a><span><a class="volver" id="entrar" href="/panel/" style="margin-right:16px">Iniciar sesión</a><a class="volver" id="volver" href="/">‹ Planes</a></span></header>
 <main id="app"></main>
 <footer id="pie"></footer>
 <script src="/locales.js"></script>
@@ -81,6 +81,7 @@ footer{text-align:center;font-size:13px;color:#86868B;padding:0 22px 40px}
   document.documentElement.lang = loc.hreflang || loc.lang;
   document.getElementById("inicio").href = "/" + loc.code + "/";
   document.getElementById("volver").href = "/" + loc.code + "/#precio";
+  if (EN) { document.getElementById("entrar").textContent = "Sign in"; document.getElementById("volver").textContent = "‹ Plans"; }
 
   var X = EN ? {
     titulo: "Pro plan — Franco IA", eti: "Pro plan", h1: "Your whole team, booked by WhatsApp",

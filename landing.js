@@ -87,6 +87,7 @@ var html = '' +
     langSwitch +
     '<div class="fia-country-wrap"><select id="fia-country-select" class="fia-country-select" aria-label="' + esc(T.nav.country) + '">' + countryOptions() + '</select>' +
     '<svg class="fia-country-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></div>' +
+    '<a class="fia-nav-link" href="/panel/">' + esc(T.nav.login) + '</a>' +
     '<a class="fia-nav-cta" href="' + waInfo + '">' + esc(T.nav.contact) + '</a>' +
   '</nav>' +
 '</div></header>' +

@@ -42,7 +42,7 @@ var CONFIG = {
 var UI = {
   es: {
     legal: 'es',
-    nav: { demo: 'Demo', plans: 'Planes', faq: 'Preguntas', pay: 'Pagar', contact: 'Escríbenos', country: 'Seleccionar país' },
+    nav: { demo: 'Demo', plans: 'Planes', faq: 'Preguntas', pay: 'Pagar', login: 'Iniciar sesión', contact: 'Escríbenos', country: 'Seleccionar país' },
     logoAlt: 'Logo de Franco IA',
     h1: 'Tu WhatsApp, atendiendo solo.',
     heroSub: 'Mismo número. Responde, agenda y confirma citas mientras tú trabajas.',
@@ -95,7 +95,7 @@ var UI = {
 
   'en-US': {
     legal: 'en',
-    nav: { demo: 'Demo', plans: 'Pricing', faq: 'FAQ', pay: 'Pay', contact: 'Message us', country: 'Choose your country' },
+    nav: { demo: 'Demo', plans: 'Pricing', faq: 'FAQ', pay: 'Pay', login: 'Sign in', contact: 'Message us', country: 'Choose your country' },
     logoAlt: 'Franco IA logo',
     h1: 'Your WhatsApp, on autopilot.',
     heroSub: 'Same number. It answers, books and confirms appointments while you work.',
