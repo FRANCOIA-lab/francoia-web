@@ -112,7 +112,7 @@ $('fia-foot-mail').innerHTML='Franco IA · <a href="mailto:'+CFG.email+'">'+CFG.
 $('fia-foot-links').innerHTML=['terms','privacy','refunds','deletion'].map(function(k){return '<a href="'+LEGAL[k]+'">'+T.footer[k]+'</a>';}).join('');
 
 var sel=$('fia-demo-country');
-sel.innerHTML=CFG.order.map(function(c){var it=LOCALES[c];return '<option value="'+it.code+'"'+(it.code===loc.code?' selected':'')+'>'+it.flag+' '+it.name+'</option>';}).join('');
+sel.innerHTML=CFG.order.map(function(c){var it=LOCALES[c];return '<option value="'+it.code+'"'+(it.code===loc.code?' selected':'')+'>'+it.name+'</option>';}).join('');
 sel.addEventListener('change',function(){var n=sel.value;if(!LOCALES[n])return;try{localStorage.setItem('fia_country',n);}catch(e){}window.location.href='/demo.html?pais='+encodeURIComponent(n)+'&tipo='+encodeURIComponent(state.type);});
 
 function biz(){for(var i=0;i<TYPES.length;i++)if(TYPES[i].id===state.type)return TYPES[i];return TYPES[0];}
