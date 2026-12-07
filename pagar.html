@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mi cuenta — Franco IA</title>
-<meta name="description" content="Tu cuenta de Franco IA: paga tu plan con Wompi, cambia de plan y revisa tus pagos.">
+<meta name="description" content="Tu cuenta de Franco IA: paga tu plan, cambia de plan y revisa tus pagos.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='11 6 82 82'%3E%3Crect x='11' y='6' width='82' height='82' rx='18' fill='%23000'/%3E%3Cpath d='M31.1 72.8A34 34 0 1 0 24.1 65.5L17 79Z' fill='none' stroke='%2300E84F' stroke-width='6' stroke-linejoin='round'/%3E%3Crect x='30' y='38' width='44' height='24' rx='12' fill='none' stroke='%23fff' stroke-width='4.5'/%3E%3Ccircle cx='52' cy='28' r='4.5' fill='%23fff'/%3E%3Cpath d='M52 32v6' stroke='%23fff' stroke-width='3.5'/%3E%3Ccircle cx='44.4' cy='50' r='4' fill='%2300E84F'/%3E%3Ccircle cx='59.7' cy='50' r='4' fill='%2300E84F'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -80,7 +80,7 @@ th,td{text-align:left;padding:8px 6px;border-top:1px solid #E8E8ED}th{color:#6E6
 <main>
 <h1 id="titulo">Mi cuenta.</h1>
 <p id="intro">Inicia sesión con tu número de documento y los 4 últimos números de tu WhatsApp.</p>
-<div class="gracias" id="gracias" role="status">¡Gracias! Apenas Wompi apruebe tu pago, tu plan se actualiza solo y te confirmamos por WhatsApp.</div>
+<div class="gracias" id="gracias" role="status">¡Gracias! Apenas se apruebe tu pago, tu plan se actualiza solo y te confirmamos por WhatsApp.</div>
 
 <!-- Iniciar sesión -->
 <section class="paso" id="vEntrar">
@@ -132,8 +132,8 @@ th,td{text-align:left;padding:8px 6px;border-top:1px solid #E8E8ED}th{color:#6E6
 <a class="btn verde" id="cPagar" href="#" rel="noopener">Pagar mi plan</a>
 <a class="btn claro oculto" id="cPagarAnual" href="#" rel="noopener"></a>
 <a class="btn verde oculto" id="cPagarMejora" href="#" rel="noopener">Pagar la diferencia y activar Pro</a>
-<div class="chips"><span>Tarjeta débito o crédito</span><span>PSE</span><span>Nequi</span><span>Bancolombia</span></div>
-<p class="nota" style="margin-top:12px">Pagos seguros con Wompi, la pasarela de pagos de Bancolombia. Franco IA nunca ve ni guarda los datos de tu tarjeta.</p>
+<div class="chips" id="cChips"><span>Tarjeta débito o crédito</span><span>PSE</span><span>Nequi</span><span>Bancolombia</span></div>
+<p class="nota" id="cNotaPago" style="margin-top:12px">Pagos seguros con Wompi, la pasarela de pagos de Bancolombia. Franco IA nunca ve ni guarda los datos de tu tarjeta.</p>
 </section>
 
 <section class="paso" id="sPlanes">
@@ -232,7 +232,10 @@ function pintar(d){
   $('cEstado').textContent=est[0]; $('cEstado').className='pill '+est[1];
   $('cPlan').textContent='Plan '+d.plan; $('cValor').textContent=d.valor+' al mes';
   $('cVence').textContent=d.vence?((d.vigente?'Activo hasta el ':'Venció el ')+d.vence+'.'):'Aún no tienes pagos.';
-  msg('cAvisoCuenta',d.aviso||'','ok');
+  msg('cAvisoCuenta',d.aviso||(d.renuevaPaddle?'Tu plan se renueva automáticamente con Paddle. No necesitas hacer nada.':''),'ok');
+  var paddle=d.pasarela==='paddle';
+  $('cChips').innerHTML=(paddle?['Tarjeta débito o crédito','PayPal','Apple Pay','Google Pay']:['Tarjeta débito o crédito','PSE','Nequi','Bancolombia']).map(function(x){return '<span>'+x+'</span>'}).join('');
+  $('cNotaPago').textContent=paddle?'Pagos seguros con Paddle, nuestro distribuidor autorizado (Merchant of Record). Franco IA nunca ve ni guarda los datos de tu tarjeta. Los impuestos de tu país se calculan al pagar.':'Pagos seguros con Wompi, la pasarela de pagos de Bancolombia. Franco IA nunca ve ni guarda los datos de tu tarjeta.';
   if(d.url&&!d.cancelado){$('cPagar').href=d.url; $('cPagar').classList.remove('oculto'); $('cPagar').textContent=d.vigente?'Pagar el próximo mes':'Pagar mi plan'} else $('cPagar').classList.add('oculto');
   var an=d.anual; if(an&&an.url&&!d.pagarMejora){$('cPagarAnual').href=an.url; $('cPagarAnual').innerHTML='🎁 Pagar el año: '+an.valor+' <s style="color:#6E6E73;font-weight:400;margin:0 6px">'+an.sin+'</s> · 1 mes gratis'; $('cPagarAnual').classList.remove('oculto')} else $('cPagarAnual').classList.add('oculto');
   if(d.pagarMejora){$('cPagarMejora').href=d.pagarMejora; $('cPagarMejora').classList.remove('oculto')} else $('cPagarMejora').classList.add('oculto');
