@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Franco IA · Secure checkout</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { --ink:#111; --muted:#666; --line:#e6e6e6; --green:#1a9e4b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--ink); background:#fff; }
+  main { max-width:520px; margin:0 auto; padding:40px 20px 60px; }
+  .brand { font-weight:700; letter-spacing:.04em; font-size:15px; margin-bottom:28px; }
+  .brand b { color:var(--green); }
+  h1 { font-size:24px; margin:0 0 6px; }
+  p.sub { color:var(--muted); margin:0 0 24px; font-size:15px; }
+  .plans, .cycles { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px; }
+  button.opt { border:1px solid var(--line); background:#fff; border-radius:12px; padding:14px; text-align:left; cursor:pointer; font:inherit; color:inherit; }
+  button.opt[aria-pressed="true"] { border-color:var(--ink); box-shadow:0 0 0 1px var(--ink); }
+  button.opt small { display:block; color:var(--muted); font-size:13px; margin-top:2px; }
+  #pay { width:100%; margin-top:14px; padding:15px; border:0; border-radius:12px; background:var(--ink); color:#fff; font-size:16px; font-weight:600; cursor:pointer; }
+  #pay:disabled { opacity:.5; cursor:default; }
+  .note { color:var(--muted); font-size:13px; margin-top:16px; line-height:1.5; }
+  .note a { color:inherit; }
+  #msg { margin-top:16px; font-size:14px; }
+  #checkout { margin-top:20px; }
+</style>
+<!-- Paddle.js v2 -->
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+</head>
+<body>
+<main>
+  <div class="brand">FRANCO <b>IA</b></div>
+  <h1 data-t="title">Activate your assistant</h1>
+  <p class="sub" data-t="sub">Choose your plan. Payments are processed securely by Paddle.</p>
+
+  <div class="plans">
+    <button class="opt" data-plan="basic"><strong>Basic</strong><small data-t="basicDesc">One professional or calendar</small></button>
+    <button class="opt" data-plan="pro"><strong>Pro</strong><small data-t="proDesc">Teams with several professionals</small></button>
+  </div>
+  <div class="cycles">
+    <button class="opt" data-cycle="monthly"><strong data-t="monthly">Monthly</strong><small data-t="monthlyDesc">Cancel anytime</small></button>
+    <button class="opt" data-cycle="yearly"><strong data-t="yearly">Yearly</strong><small data-t="yearlyDesc">1 month free</small></button>
+  </div>
+
+  <button id="pay" disabled data-t="pay">Continue to payment</button>
+  <div id="msg" role="status"></div>
+  <div id="checkout" class="checkout-container"></div>
+
+  <p class="note">
+    <span data-t="note">Prices shown at checkout include your local sales tax, if any. 14-day money-back guarantee on every payment.</span><br>
+    <a href="/en/terms.html" data-t="terms">Terms</a> ·
+    <a href="/en/privacy.html" data-t="privacy">Privacy</a> ·
+    <a href="/en/refunds.html" data-t="refunds">Refunds</a>
+  </p>
+</main>
+
+<script>
+(function () {
+  // ===== Configuration =====
+  // Client-side token from Paddle > Developer tools > Authentication (starts with "live_").
+  // It is safe to publish: it can only open checkouts, not read or change your account.
+  var PADDLE_CLIENT_TOKEN = "live_d955a7103a0ced2d03384f94d2a";
+
+  // Paddle price IDs (Live). Local prices for Latin America are applied automatically by Paddle.
+  var PRICES = {
+    basic: { monthly: "pri_01m97ajvtsjya3wydet1gn9k18", yearly: "pri_01m97apz68kngghhcq8qpn592t" },
+    pro:   { monthly: "pri_01m97a9e3kn0gfcqv8jyb1bq2p", yearly: "pri_01m97ae4zxaw2bc8fj2xjr2gtm" }
+  };
+
+  // Countries where Franco IA is not sold through Paddle (Colombia uses Wompi; others not available yet).
+  var BLOCKED = ["CO","VE","PE","ES","IT","GB",
+    "AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","SE"];
+
+  // ===== Texts =====
+  var T = {
+    en: {},
+    es: {
+      title:"Activa tu asistente", sub:"Elige tu plan. Los pagos los procesa Paddle de forma segura.",
+      basicDesc:"Un profesional o agenda", proDesc:"Negocios con varios profesionales",
+      monthly:"Mensual", monthlyDesc:"Cancelas cuando quieras", yearly:"Anual", yearlyDesc:"1 mes gratis",
+      pay:"Continuar al pago",
+      note:"El precio final en el pago incluye los impuestos de tu país, si aplican. Reembolso completo dentro de los 14 días siguientes a cualquier pago.",
+      terms:"Términos", privacy:"Privacidad", refunds:"Reembolsos",
+      blocked:"Franco IA aún no está disponible para pagos desde tu país. Escríbenos por WhatsApp.",
+      done:"¡Pago recibido! Tu asistente se activará en unos minutos. Te avisaremos por WhatsApp.",
+      error:"No pudimos abrir el pago. Intenta de nuevo o escríbenos por WhatsApp."
+    }
+  };
+  var EN = {
+    blocked:"Franco IA is not yet available for payments from your country. Message us on WhatsApp.",
+    done:"Payment received! Your assistant will be activated in a few minutes. We'll let you know on WhatsApp.",
+    error:"We couldn't open the payment. Please try again or message us on WhatsApp."
+  };
+
+  var q = new URLSearchParams(location.search);
+  var lang = (q.get("lang") || (navigator.language || "en")).slice(0,2) === "es" ? "es" : "en";
+  var country = (q.get("country") || "").toUpperCase();
+  var ref = q.get("ref") || "";           // Franco IA client reference (no personal data)
+  var state = {
+    plan: PRICES[q.get("plan")] ? q.get("plan") : null,
+    cycle: q.get("cycle") === "yearly" ? "yearly" : (q.get("cycle") === "monthly" ? "monthly" : null)
+  };
+
+  function t(k) { return (T[lang] && T[lang][k]) || EN[k] || null; }
+
+  if (lang === "es") {
+    document.documentElement.lang = "es";
+    document.querySelectorAll("[data-t]").forEach(function (el) {
+      var v = t(el.getAttribute("data-t")); if (v) el.textContent = v;
+    });
+    ["terms","privacy","refunds"].forEach(function (k) {
+      var a = document.querySelector('[data-t="'+k+'"]');
+      if (a) a.href = { terms:"/terminos.html", privacy:"/politica-datos.html", refunds:"/reembolsos.html" }[k];
+    });
+  }
+
+  var msg = document.getElementById("msg");
+  var pay = document.getElementById("pay");
+
+  function render() {
+    document.querySelectorAll("[data-plan]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.plan === state.plan); });
+    document.querySelectorAll("[data-cycle]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.cycle === state.cycle); });
+    pay.disabled = !(state.plan && state.cycle);
+  }
+  document.querySelectorAll("[data-plan]").forEach(function (b) { b.onclick = function () { state.plan = b.dataset.plan; render(); }; });
+  document.querySelectorAll("[data-cycle]").forEach(function (b) { b.onclick = function () { state.cycle = b.dataset.cycle; render(); }; });
+  render();
+
+  if (country && BLOCKED.indexOf(country) !== -1) {
+    msg.textContent = t("blocked");
+    pay.disabled = true;
+    pay.style.display = "none";
+    return;
+  }
+
+  try {
+    Paddle.Initialize({
+      token: PADDLE_CLIENT_TOKEN,
+      eventCallback: function (e) {
+        if (e.name === "checkout.completed") {
+          msg.textContent = t("done");
+          pay.style.display = "none";
+        }
+      }
+    });
+  } catch (err) {
+    msg.textContent = t("error");
+  }
+
+  pay.onclick = function () {
+    if (!(state.plan && state.cycle)) return;
+    var opts = {
+      items: [{ priceId: PRICES[state.plan][state.cycle], quantity: 1 }],
+      settings: { displayMode: "overlay", locale: lang, theme: "light", allowLogout: false },
+      customData: { franco_ref: ref, plan: state.plan, cycle: state.cycle }
+    };
+    try { Paddle.Checkout.open(opts); } catch (err) { msg.textContent = t("error"); }
+  };
+})();
+</script>
+</body>
+</html>
