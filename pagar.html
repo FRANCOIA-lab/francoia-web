@@ -79,18 +79,16 @@ th,td{text-align:left;padding:8px 6px;border-top:1px solid #E8E8ED}th{color:#6E6
 <header><div class="nav"><a class="brand" href="/"><span class="logo" role="img" aria-label="Logo de Franco IA"></span>FRANCO IA</a><a class="back" href="/">Volver al inicio</a></div></header>
 <main>
 <h1 id="titulo">Mi cuenta.</h1>
-<p id="intro">Inicia sesión con tu número de documento y los 4 últimos números de tu WhatsApp.</p>
+<p id="intro">Inicia sesión con tu número de WhatsApp: te enviamos un código para entrar.</p>
 <div class="gracias" id="gracias" role="status">¡Gracias! Apenas se apruebe tu pago, tu plan se actualiza solo y te confirmamos por WhatsApp.</div>
 
 <!-- Iniciar sesión -->
 <section class="paso" id="vEntrar">
 <h2>Iniciar sesión</h2>
 <form id="fEntrar" novalidate>
-<label for="doc">Número de documento</label>
-<input id="doc" autocomplete="username" placeholder="Ej. 1020304050" maxlength="15" required>
-<label for="u4">4 últimos números de tu WhatsApp</label>
-<input id="u4" inputmode="numeric" autocomplete="off" placeholder="Ej. 4567" maxlength="4" required>
-<button class="btn" id="bEntrar" type="submit">Iniciar sesión</button>
+<label for="wa">Tu número de WhatsApp</label>
+<input id="wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej. 300 123 4567" maxlength="20" required>
+<button class="btn" id="bEntrar" type="submit">Enviarme un código</button>
 </form>
 <p class="estado" id="eEntrar" role="status" aria-live="polite"></p>
 <button class="enlace" id="aAdmin" type="button">Acceso administrador</button>
@@ -208,18 +206,17 @@ function msg(id,t,tipo){var e=$(id); e.className='estado'+(tipo?' '+tipo:''); e.
 function api(datos){return fetch(FN,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(datos)}).then(function(r){return r.json()})}
 function falla(id){return function(){msg(id,'No pudimos conectarnos. Intenta de nuevo en un momento.','error')}}
 if(/[?&]listo=1/.test(location.search)) $('gracias').style.display='block';
-try{var g=localStorage.getItem('fia_doc'); if(g) $('doc').value=g}catch(e){}
+try{localStorage.removeItem('fia_doc'); var g=localStorage.getItem('fia_wa'); if(g) $('wa').value=g}catch(e){}
 try{var s=sessionStorage.getItem('fia_sesion'); if(s){sesion=s; api({accion:'ver',token:s}).then(function(d){ if(d&&d.ok) pintar(d); else {sessionStorage.removeItem('fia_sesion'); sesion=null} }).catch(function(){})}}catch(e){}
 
 $('fEntrar').addEventListener('submit',function(ev){ev.preventDefault();
-  var d=$('doc').value.toUpperCase().replace(/[^0-9A-Z]/g,''), u=$('u4').value.replace(/\D/g,'');
-  if(d.length<5||u.length!==4){msg('eEntrar','Escribe tu número de documento (sin puntos) y los 4 últimos números de tu WhatsApp.','error');return}
-  $('bEntrar').disabled=true; msg('eEntrar','Iniciando sesión…');
-  api({accion:'entrar',documento:d,u4:u}).then(function(r){$('bEntrar').disabled=false;
-    if(!r||!r.ok){msg('eEntrar',(r&&r.motivo)||'Los datos no coinciden.','error');return}
-    try{localStorage.setItem('fia_doc',d)}catch(e){}
-    sesion=r.token; try{sessionStorage.setItem('fia_sesion',sesion)}catch(e){}
-    msg('eEntrar',''); pintar(r);
+  var w=$('wa').value.replace(/\D/g,'');
+  if(w.length<7){msg('eEntrar','Escribe tu número de WhatsApp.','error');return}
+  $('bEntrar').disabled=true; msg('eEntrar','Enviando código…');
+  api({accion:'entrar',telefono:w}).then(function(r){$('bEntrar').disabled=false;
+    if(!r||!r.ok){msg('eEntrar',(r&&r.motivo)||'No pudimos enviarte el código.','error');return}
+    try{localStorage.setItem('fia_wa',w)}catch(e){}
+    msg('eEntrar',''); refCodigo=r.ref; volverA='vEntrar'; $('cAviso').textContent=r.aviso||'Te enviamos un código de 6 números a tu WhatsApp.'; $('cod').value=''; msg('eCodigo',''); ver('vCodigo'); $('cod').focus();
   }).catch(function(){$('bEntrar').disabled=false; falla('eEntrar')()});
 });
 
@@ -275,6 +272,7 @@ $('fCodigo').addEventListener('submit',function(ev){ev.preventDefault();
   api({accion:'verificar',ref:refCodigo,codigo:c}).then(function(r){
     if(!r||!r.ok){msg('eCodigo',(r&&r.motivo)||'El código no coincide.','error');return}
     if(r.rol==='admin'){adminToken=r.token; try{sessionStorage.setItem('fia_admin',adminToken)}catch(e){} panel(); return}
+    if(r.token){sesion=r.token; try{sessionStorage.setItem('fia_sesion',sesion)}catch(e){}}
     pintar(r); if(r.pagarMejora) $('cPagarMejora').scrollIntoView({behavior:'smooth',block:'center'});
   }).catch(falla('eCodigo'));
 });
@@ -300,7 +298,7 @@ function panel(){
   });
 }
 try{var at=sessionStorage.getItem('fia_admin'); if(at){adminToken=at; panel()}}catch(e){}
-function salir(){sesion=null; adminToken=null; try{sessionStorage.removeItem('fia_sesion'); sessionStorage.removeItem('fia_admin')}catch(e){} $('titulo').textContent='Mi cuenta.'; $('intro').textContent='Inicia sesión con tu número de documento y los 4 últimos números de tu WhatsApp.'; ver('vEntrar')}
+function salir(){sesion=null; adminToken=null; try{sessionStorage.removeItem('fia_sesion'); sessionStorage.removeItem('fia_admin')}catch(e){} $('titulo').textContent='Mi cuenta.'; $('intro').textContent='Inicia sesión con tu número de WhatsApp: te enviamos un código para entrar.'; ver('vEntrar')}
 $('bSalir').onclick=salir; $('bSalirAdmin').onclick=salir;
 })();
 </script>
