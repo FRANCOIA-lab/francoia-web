@@ -4,29 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Demo — Franco IA</title>
-<meta name="description" content="Mira cómo Franco IA atiende el WhatsApp de tu barbería, salón de uñas, salón de belleza o spa y agenda citas en Google Calendar.">
+<meta name="description" content="Mira cómo Franco IA atiende el WhatsApp de tu barbería, salón de uñas, salón de belleza o spa y agenda citas en Google Calendar. See how Franco IA answers WhatsApp and books appointments.">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="es_CO">
 <meta property="og:site_name" content="Franco IA">
 <meta property="og:title" content="Demo — Franco IA">
-<meta property="og:description" content="Mira cómo Franco IA atiende el WhatsApp de tu barbería, salón de uñas, salón de belleza o spa y agenda citas en Google Calendar.">
 <meta property="og:image" content="https://francoia.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='11 6 82 82'%3E%3Crect x='11' y='6' width='82' height='82' rx='18' fill='%23000'/%3E%3Cpath d='M31.1 72.8A34 34 0 1 0 24.1 65.5L17 79Z' fill='none' stroke='%2325d366' stroke-width='6' stroke-linejoin='round'/%3E%3Crect x='30' y='38' width='44' height='24' rx='12' fill='none' stroke='%23fff' stroke-width='4.5'/%3E%3Ccircle cx='52' cy='28' r='4.5' fill='%23fff'/%3E%3Cpath d='M52 32v6' stroke='%23fff' stroke-width='3.5'/%3E%3Ccircle cx='44.4' cy='50' r='4' fill='%2325d366'/%3E%3Ccircle cx='59.7' cy='50' r='4' fill='%2325d366'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
 <style>
 body{margin:0;background:#FFFFFF}
-a{color:#0A7D38}a:hover{color:#075E2A}
-h1,h2,h3,p{margin:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @media (max-width:640px){.fia-root h1{font-size:30px!important}.fia-root main p{font-size:16px!important}}
-.fia-logo{display:inline-block;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='11 6 82 82'%3E%3Crect x='11' y='6' width='82' height='82' rx='18' fill='%23000'/%3E%3Cpath d='M31.1 72.8A34 34 0 1 0 24.1 65.5L17 79Z' fill='none' stroke='%2300E84F' stroke-width='6' stroke-linejoin='round'/%3E%3Crect x='30' y='38' width='44' height='24' rx='12' fill='none' stroke='%23fff' stroke-width='4.5'/%3E%3Ccircle cx='52' cy='28' r='4.5' fill='%23fff'/%3E%3Cpath d='M52 32v6' stroke='%23fff' stroke-width='3.5'/%3E%3Ccircle cx='44.4' cy='50' r='4' fill='%2300E84F'/%3E%3Ccircle cx='59.7' cy='50' r='4' fill='%2300E84F'/%3E%3C/svg%3E") center/cover no-repeat}
-.fia-country-wrap{position:relative;display:inline-flex;align-items:center}
-.fia-country-select{appearance:none;-webkit-appearance:none;background:#F5F5F7;border:1px solid #E8E8ED;border-radius:999px;padding:7px 30px 7px 12px;font-family:inherit;font-size:13px;font-weight:500;color:#1D1D1F;cursor:pointer;line-height:1.2}
-.fia-country-select:hover,.fia-country-select:focus{border-color:#1D1D1F;background:#FFFFFF;outline:none}
-.fia-country-chevron{position:absolute;right:10px;pointer-events:none;color:#6E6E73}
 @keyframes fiaIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes fiaDot{0%,80%,100%{opacity:.25}40%{opacity:1}}
 .fia-msg{animation:fiaIn .35s ease both}
@@ -35,122 +26,94 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 <link rel="canonical" href="https://francoia.com/demo.html">
 </head>
 <body>
-<div class="fia-root" style="font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', sans-serif; color: #1D1D1F; background: #FFFFFF; -webkit-font-smoothing: antialiased; min-height: 100vh">
+<div class="fia-root" style="min-height:100vh">
 
-<header style="border-bottom: 1px solid #E8E8ED">
-<div style="max-width: 1024px; margin: 0 auto; padding: 12px 22px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
-<a id="fia-brand-link" href="./co/" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #1D1D1F">
-<span class="fia-logo" role="img" aria-label="Logo de Franco IA" style="width: 30px; height: 30px; border-radius: 8px"></span>
-<span style="font-weight: 600; font-size: 15px; letter-spacing: 0.06em">FRANCO IA</span>
+<header style="border-bottom:1px solid #E8E8ED">
+<div style="max-width:1024px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+<a id="fia-brand-link" href="/" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#1D1D1F">
+<span class="fia-logo" role="img" aria-label="Franco IA"></span>
+<span class="fia-brand-name">FRANCO IA</span>
 </a>
-<div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap">
+<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
 <div class="fia-country-wrap">
-<select id="fia-demo-country" class="fia-country-select" aria-label="Seleccionar país de la demo"></select>
+<select id="fia-demo-country" class="fia-country-select"></select>
 <svg class="fia-country-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
 </div>
-<a id="fia-back-link" href="./co/" style="font-size: 14px; color: #1D1D1F; text-decoration: none">Volver al inicio</a>
+<a id="fia-back-link" href="/" style="font-size:14px;color:#1D1D1F;text-decoration:none"></a>
 </div>
 </div>
 </header>
 
-<main style="max-width: 1024px; margin: 0 auto; padding: 48px 22px 72px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
+<main style="max-width:1024px;margin:0 auto;padding:48px 22px 72px;display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start">
 
-<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 32px">
-<div style="display: flex; flex-direction: column; gap: 14px">
-<span id="fia-demo-kicker" style="font-size: 17px; font-weight: 600; color: #0A7D38">Demostración</span>
-<h1 style="font-size: clamp(34px, 4.4vw, 52px); line-height: 1.08; font-weight: 600; letter-spacing: -0.035em; text-wrap: balance">Mira cómo atendería tu negocio.</h1>
-<p style="font-size: 18px; line-height: 1.55; color: #6E6E73">Elige el tipo de negocio, escribe su nombre y mira una conversación de principio a fin.</p>
+<div style="flex:1 1 400px;min-width:0;display:flex;flex-direction:column;gap:32px">
+<div style="display:flex;flex-direction:column;gap:14px">
+<span id="fia-demo-kicker" style="font-size:17px;font-weight:600;color:#0A7D38"></span>
+<h1 id="fia-h1" style="font-size:clamp(34px,4.4vw,52px);line-height:1.08;font-weight:600;letter-spacing:-0.035em;text-wrap:balance"></h1>
+<p id="fia-sub" style="font-size:18px;line-height:1.55;color:#6E6E73"></p>
 </div>
-
-<div style="display: flex; flex-direction: column; gap: 12px">
-<span style="font-size: 15px; font-weight: 600">1. Tipo de negocio</span>
-<div id="fia-types" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px"></div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<span id="fia-l-type" style="font-size:15px;font-weight:600"></span>
+<div id="fia-types" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px"></div>
 </div>
-
-<div style="display: flex; flex-direction: column; gap: 12px">
-<label for="fia-name" style="font-size: 15px; font-weight: 600">2. Nombre del negocio</label>
-<input id="fia-name" type="text" autocomplete="off" style="height: 56px; padding: 0 18px; border-radius: 14px; border: 1px solid #D2D2D7; background: #FFFFFF; font-family: inherit; font-size: 17px; color: #1D1D1F; outline-color: #0A7D38">
+<div style="display:flex;flex-direction:column;gap:12px">
+<label id="fia-l-name" for="fia-name" style="font-size:15px;font-weight:600"></label>
+<input id="fia-name" type="text" autocomplete="off" style="height:56px;padding:0 18px;border-radius:14px;border:1px solid #D2D2D7;background:#FFFFFF;font-family:inherit;font-size:17px;color:#1D1D1F;outline-color:#0A7D38">
 </div>
-
-<button id="fia-start" type="button" style="height: 56px; border: none; border-radius: 999px; background: #1D1D1F; color: #FFFFFF; font-family: inherit; font-size: 17px; font-weight: 500; cursor: pointer">Ver cómo atiende</button>
+<button id="fia-start" type="button" style="height:56px;border:none;border-radius:999px;background:#1D1D1F;color:#FFFFFF;font-family:inherit;font-size:17px;font-weight:500;cursor:pointer"></button>
 </div>
 
-<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 20px">
-<div id="fia-phone" style="width: 100%; max-width: 390px; height: 640px; max-height: 78vh; border-radius: 36px; background: #1D1D1F; padding: 10px; box-sizing: border-box; box-shadow: 0 30px 60px -30px rgba(0,0,0,0.35)">
-<div style="height: 100%; border-radius: 28px; overflow: hidden; display: flex; flex-direction: column; background: #F5F5F7">
-<div style="background: #FFFFFF; padding: 14px 16px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #E8E8ED">
-<span id="fia-avatar" style="width: 42px; height: 42px; flex: none; border-radius: 50%; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="fia-avatar-icon" d=""></path></svg></span>
-<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
-<span id="fia-title" style="font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis"></span>
-<span id="fia-status" style="font-size: 12px; color: #0A7D38; font-weight: 500">en línea</span>
+<div style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:20px">
+<div id="fia-phone" style="width:100%;max-width:390px;height:640px;max-height:78vh;border-radius:36px;background:#1D1D1F;padding:10px;box-sizing:border-box;box-shadow:0 30px 60px -30px rgba(0,0,0,0.35)">
+<div style="height:100%;border-radius:28px;overflow:hidden;display:flex;flex-direction:column;background:#F5F5F7">
+<div style="background:#FFFFFF;padding:14px 16px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #E8E8ED">
+<span id="fia-avatar" style="width:42px;height:42px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="fia-avatar-icon" d=""></path></svg></span>
+<div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+<span id="fia-title" style="font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></span>
+<span id="fia-status" style="font-size:12px;color:#0A7D38;font-weight:500"></span>
 </div>
 </div>
-<div id="fia-chat" style="flex: 1; overflow-y: auto; padding: 16px 12px; display: flex; flex-direction: column; gap: 8px">
-<div id="fia-empty" style="margin: auto; text-align: center; color: #6E6E73; font-size: 15px; line-height: 1.5; padding: 0 24px">Elige tu tipo de negocio y toca “Ver cómo atiende”.</div>
+<div id="fia-chat" style="flex:1;overflow-y:auto;padding:16px 12px;display:flex;flex-direction:column;gap:8px"></div>
 </div>
 </div>
+<div id="fia-done" style="display:none;flex-direction:column;align-items:center;gap:12px;text-align:center">
+<p id="fia-done-note" style="font-size:16px;color:#6E6E73"></p>
+<a id="fia-cta" href="https://wa.me/573106272323" style="font-size:17px;font-weight:500;color:#FFFFFF;background:#1D1D1F;text-decoration:none;padding:15px 26px;border-radius:999px"></a>
 </div>
-<div id="fia-done" style="display: none; flex-direction: column; align-items: center; gap: 12px; text-align: center">
-<p id="fia-done-note" style="font-size: 16px; color: #6E6E73">Todo esto pasó sin que nadie tocara el celular.</p>
-<a id="fia-cta" href="https://wa.me/573106272323" style="font-size: 17px; font-weight: 500; color: #FFFFFF; background: #1D1D1F; text-decoration: none; padding: 15px 26px; border-radius: 999px">Quiero esto para mi negocio</a>
 </div>
-</div>
-
 </main>
+
+<footer class="fia-footer"><div class="fia-footer-inner"><span id="fia-foot-mail"></span><div class="fia-footer-links" id="fia-foot-links"></div></div></footer>
 </div>
-<script src="locales.js"></script>
+<script src="/locales.js"></script>
 <script>
 (function(){
 var CFG=window.FRANCO_CONFIG, LOCALES=window.FRANCO_LOCALES;
 var params=new URLSearchParams(window.location.search);
-var paramPais=params.get('pais');
-var savedPais=null;
-try{savedPais=localStorage.getItem('fia_country');}catch(e){}
-var countryCode=window.FRANCO_RESOLVE_COUNTRY(paramPais||savedPais||CFG.defaultCountry);
-var loc=LOCALES[countryCode];
-
+var saved=null; try{saved=localStorage.getItem('fia_country');}catch(e){}
+var loc=LOCALES[window.FRANCO_RESOLVE_COUNTRY(params.get('pais')||saved||window.FRANCO_DETECT_COUNTRY())];
+var T=window.FRANCO_TEXT(loc), D=T.demo, LEGAL=CFG.legal[T.legal];
 var paramTipo=(params.get('tipo')||'').toLowerCase();
-var initialType=CFG.nicheOrder.indexOf(paramTipo)!==-1?paramTipo:'barberia';
-
-var TYPES=CFG.nicheOrder.map(function(id){
-  var d=loc.demo[id], m=CFG.nicheMeta[id];
-  return {
-    id:id,
-    label:d.label,
-    color:m.color,
-    icon:m.icon,
-    ex:d.ex,
-    ask:d.ask,
-    action:d.action,
-    q:d.q,
-    opts:d.opts,
-    when:d.when,
-    slots:d.slots,
-    done:d.done,
-    sys:d.sys
-  };
-});
-
 var $=function(id){return document.getElementById(id);};
-var state={type:initialType,run:0},timers=[];
+function fill(s,v){return String(s).replace(/\{(\w+)\}/g,function(m,k){return v[k]!=null?v[k]:m;});}
+var TYPES=CFG.nicheOrder.map(function(id){var d=loc.demo[id],m=CFG.nicheMeta[id];var o={id:id,color:m.color,icon:m.icon};for(var k in d)o[k]=d[k];return o;});
+var state={type:CFG.nicheOrder.indexOf(paramTipo)!==-1?paramTipo:'barberia',run:0},timers=[];
 
-$('fia-demo-kicker').textContent='Demostración · '+loc.flag+' '+loc.name+' ('+loc.demoCurrency+')';
-$('fia-brand-link').href='./'+loc.code+'/';
-$('fia-back-link').href='./'+loc.code+'/';
-$('fia-done-note').textContent='Todo esto pasó sin que nadie tocara el '+(loc.phoneWord||'celular')+'.';
-document.title='Demo '+loc.name+' — Franco IA';
+document.documentElement.lang=loc.hreflang==='en'?'en':loc.hreflang;
+document.title=D.title+' '+loc.name+' — Franco IA';
+$('fia-demo-kicker').textContent=D.kicker+' · '+loc.flag+' '+loc.name+' ('+loc.demoCurrency+')';
+$('fia-h1').textContent=D.h1; $('fia-sub').textContent=D.sub;
+$('fia-l-type').textContent=D.type; $('fia-l-name').textContent=D.name;
+$('fia-start').textContent=D.start; $('fia-status').textContent=D.online;
+$('fia-brand-link').href='/'+loc.code+'/'; $('fia-back-link').href='/'+loc.code+'/'; $('fia-back-link').textContent=D.back;
+$('fia-done-note').textContent=fill(D.done,{phone:loc.phoneWord});
+$('fia-demo-country').setAttribute('aria-label',D.country);
+$('fia-foot-mail').innerHTML='Franco IA · <a href="mailto:'+CFG.email+'">'+CFG.email+'</a>';
+$('fia-foot-links').innerHTML=['terms','privacy','refunds','deletion'].map(function(k){return '<a href="'+LEGAL[k]+'">'+T.footer[k]+'</a>';}).join('');
 
-var countrySelect=$('fia-demo-country');
-countrySelect.innerHTML=CFG.order.map(function(c){
-  var item=LOCALES[c];
-  return '<option value="'+item.code+'"'+(item.code===loc.code?' selected':'')+'>'+item.flag+' '+item.name+'</option>';
-}).join('');
-countrySelect.addEventListener('change',function(){
-  var next=countrySelect.value;
-  if(!LOCALES[next])return;
-  try{localStorage.setItem('fia_country',next);}catch(e){}
-  window.location.href='demo.html?pais='+encodeURIComponent(next)+'&tipo='+encodeURIComponent(state.type);
-});
+var sel=$('fia-demo-country');
+sel.innerHTML=CFG.order.map(function(c){var it=LOCALES[c];return '<option value="'+it.code+'"'+(it.code===loc.code?' selected':'')+'>'+it.flag+' '+it.name+'</option>';}).join('');
+sel.addEventListener('change',function(){var n=sel.value;if(!LOCALES[n])return;try{localStorage.setItem('fia_country',n);}catch(e){}window.location.href='/demo.html?pais='+encodeURIComponent(n)+'&tipo='+encodeURIComponent(state.type);});
 
 function biz(){for(var i=0;i<TYPES.length;i++)if(TYPES[i].id===state.type)return TYPES[i];return TYPES[0];}
 function nameOf(){var v=$('fia-name').value.trim();return v||biz().ex;}
@@ -158,48 +121,42 @@ function clear(){timers.forEach(clearTimeout);timers=[];}
 function later(f,ms){timers.push(setTimeout(f,ms));}
 function svg(d,stroke,size){return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="'+stroke+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"></path></svg>';}
 function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+function emptyMsg(){$('fia-chat').innerHTML='<div style="margin:auto;text-align:center;color:#6E6E73;font-size:15px;line-height:1.5;padding:0 24px">'+esc(D.empty)+'</div>';}
 function renderTypes(){
   var b=biz();
-  $('fia-types').innerHTML=TYPES.map(function(t){
-    return '<button type="button" data-id="'+t.id+'" style="display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 14px;border-radius:14px;border:'+(t.id===b.id?'2px solid #0A7D38':'1px solid #D2D2D7')+';background:#FFFFFF;font-family:inherit;font-size:15px;font-weight:500;color:#1D1D1F;cursor:pointer;text-align:left"><span style="width:34px;height:34px;flex:none;border-radius:50%;background:'+t.color+';display:flex;align-items:center;justify-content:center">'+svg(t.icon,'#FFFFFF',18)+'</span>'+esc(t.label)+'</button>';
-  }).join('');
-  $('fia-name').placeholder='Ej.: '+b.ex;
+  $('fia-types').innerHTML=TYPES.map(function(t){return '<button type="button" data-id="'+t.id+'" style="display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 14px;border-radius:14px;border:'+(t.id===b.id?'2px solid #0A7D38':'1px solid #D2D2D7')+';background:#FFFFFF;font-family:inherit;font-size:15px;font-weight:500;color:#1D1D1F;cursor:pointer;text-align:left"><span style="width:34px;height:34px;flex:none;border-radius:50%;background:'+t.color+';display:flex;align-items:center;justify-content:center">'+svg(t.icon,'#FFFFFF',18)+'</span>'+esc(t.label)+'</button>';}).join('');
+  $('fia-name').placeholder=D.example+b.ex;
   $('fia-avatar').style.background=b.color;
   $('fia-avatar-icon').setAttribute('d',b.icon);
   $('fia-title').textContent=nameOf();
 }
 function script(){
   var b=biz(),n=nameOf(),p=b.opts[0];
-  var verb='Tu cita de '+p.split(' · ')[0];
-  var welcome=(loc.demo.welcome||'¡Hola! Te damos la bienvenida a {name}. ¿En qué te puedo ayudar?').replace('{name}',n);
-  return [{f:'c',t:b.ask},{f:'b',t:welcome,btn:[b.action,'Ver precios','Ubicación']},{f:'c',t:b.action},{f:'b',t:b.q,btn:b.opts},{f:'c',t:p},{f:'b',t:b.when,btn:b.slots},{f:'c',t:b.slots[1]},{f:'b',t:'Listo. '+verb+' '+b.done},{f:'s',t:b.sys}];
+  return [{f:'c',t:b.ask},{f:'b',t:loc.demo.welcome.replace('{name}',n),btn:[b.action,D.prices,D.location]},{f:'c',t:b.action},{f:'b',t:b.q,btn:b.opts},{f:'c',t:p},{f:'b',t:b.when,btn:b.slots},{f:'c',t:b.slots[1]},{f:'b',t:fill(D.ready,{service:p.split(' · ')[0].toLowerCase(),done:b.done})},{f:'s',t:b.sys}];
 }
 function addMsg(m){
   var chat=$('fia-chat'),w=document.createElement('div');
   w.className='fia-msg';
   w.style.cssText='align-self:'+(m.f==='c'?'flex-end':m.f==='s'?'center':'flex-start')+';max-width:82%;display:flex;flex-direction:column;gap:6px';
   if(m.f==='s'){w.innerHTML='<div style="display:flex;align-items:center;gap:8px;background:#FFFFFF;border:1px solid #CFE6D8;color:#075E2A;font-size:13px;font-weight:500;padding:8px 12px;border-radius:12px">'+svg('M5 12l5 5L20 7','#0A7D38',16)+esc(m.t)+'</div>';}
-  else{
-    var h='<div style="background:'+(m.f==='c'?'#DCEFE3':'#FFFFFF')+';color:#1D1D1F;font-size:15px;line-height:1.45;padding:10px 13px;border-radius:'+(m.f==='c'?'16px 4px 16px 16px':'4px 16px 16px 16px')+';box-shadow:0 1px 1px rgba(0,0,0,0.05)">'+esc(m.t)+'</div>';
+  else{var h='<div style="background:'+(m.f==='c'?'#DCEFE3':'#FFFFFF')+';color:#1D1D1F;font-size:15px;line-height:1.45;padding:10px 13px;border-radius:'+(m.f==='c'?'16px 4px 16px 16px':'4px 16px 16px 16px')+';box-shadow:0 1px 1px rgba(0,0,0,0.05)">'+esc(m.t)+'</div>';
     (m.btn||[]).forEach(function(x){h+='<div style="background:#FFFFFF;color:#0A7D38;font-size:14px;font-weight:600;text-align:center;padding:9px 12px;border-radius:12px;box-shadow:0 1px 1px rgba(0,0,0,0.05)">'+esc(x)+'</div>';});
-    w.innerHTML=h;
-  }
+    w.innerHTML=h;}
   chat.appendChild(w);chat.scrollTop=chat.scrollHeight;
 }
 function typing(on){
   var t=$('fia-typing');
-  $('fia-status').textContent=on?'escribiendo…':'en línea';
+  $('fia-status').textContent=on?D.typing:D.online;
   if(on&&!t){t=document.createElement('div');t.id='fia-typing';t.className='fia-msg';t.style.cssText='align-self:flex-start;background:#FFFFFF;padding:12px 14px;border-radius:4px 16px 16px 16px;display:flex;gap:4px';t.innerHTML='<span class="fia-dot"></span><span class="fia-dot" style="animation-delay:.2s"></span><span class="fia-dot" style="animation-delay:.4s"></span>';$('fia-chat').appendChild(t);$('fia-chat').scrollTop=$('fia-chat').scrollHeight;}
   if(!on&&t)t.remove();
 }
 function reset(){clear();state.run++;typing(false);$('fia-chat').innerHTML='';$('fia-done').style.display='none';}
 function start(){
-  reset();var run=state.run,all=script(),i=-1;
-  $('fia-title').textContent=nameOf();
-  $('fia-start').textContent='Repetir demostración';
-  var n=nameOf();
-  $('fia-cta').textContent='Quiero esto para '+n;
-  $('fia-cta').href='https://wa.me/'+CFG.whatsappNumber+'?text='+encodeURIComponent('Hola, quiero el asistente de WhatsApp para '+n+' ('+loc.name+')');
+  reset();var run=state.run,all=script(),i=-1,n=nameOf();
+  $('fia-title').textContent=n;
+  $('fia-start').textContent=D.again;
+  $('fia-cta').textContent=fill(D.want,{name:n});
+  $('fia-cta').href='https://wa.me/'+CFG.whatsappNumber+'?text='+encodeURIComponent(fill(T.wa.demo,{name:n,country:loc.countryLabel||loc.name}));
   function tick(){
     if(run!==state.run)return;i++;
     if(i>=all.length){$('fia-done').style.display='flex';return;}
@@ -210,12 +167,11 @@ function start(){
   if(window.innerWidth<900){var ph=$('fia-phone');if(ph&&ph.scrollIntoView)ph.scrollIntoView({behavior:'smooth',block:'center'});}
   later(tick,300);
 }
-$('fia-types').addEventListener('click',function(e){var b=e.target.closest('button[data-id]');if(!b)return;state.type=b.getAttribute('data-id');reset();$('fia-start').textContent='Ver cómo atiende';$('fia-chat').innerHTML='<div style="margin:auto;text-align:center;color:#6E6E73;font-size:15px;line-height:1.5;padding:0 24px">Elige tu tipo de negocio y toca “Ver cómo atiende”.</div>';renderTypes();});
+$('fia-types').addEventListener('click',function(e){var b=e.target.closest('button[data-id]');if(!b)return;state.type=b.getAttribute('data-id');reset();$('fia-start').textContent=D.start;emptyMsg();renderTypes();});
 $('fia-name').addEventListener('input',function(){$('fia-title').textContent=nameOf();});
 $('fia-start').addEventListener('click',start);
-renderTypes();
+emptyMsg();renderTypes();
 })();
 </script>
-
 </body>
 </html>
