@@ -3,5 +3,6 @@ Allow: /
 Disallow: /pagar.html
 Disallow: /conectar.html
 Disallow: /checkout.html
+Disallow: /panel/
 
 Sitemap: https://francoia.com/sitemap.xml
