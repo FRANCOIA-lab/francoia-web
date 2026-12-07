@@ -82,6 +82,9 @@ footer a{color:#86868B}
     return b;
   }
   const mostrar = (id, si) => $(id).classList.toggle("oculto", !si);
+  // Al elegir algo, baja sola hasta la siguiente sección.
+  let auto = false;
+  const ir = (id) => { if (auto) return; requestAnimationFrame(() => $(id).scrollIntoView({ behavior: "smooth", block: "start" })); };
   const listo = () => { $("enviar").disabled = !(sel.srv && sel.fecha && sel.min !== null && $("nombre").value.trim().length >= 2); };
 
   function pintarPros() {
@@ -89,16 +92,17 @@ footer a{color:#86868B}
     const caja = $("pro"); caja.textContent = ""; sel.pro = "";
     mostrar("pasoPro", pros.length > 1);
     if (pros.length > 1) {
-      const c = boton("chip", L.cualquiera, () => { sel.pro = ""; pintarDias(); });
+      const c = boton("chip", L.cualquiera, () => { sel.pro = ""; pintarDias(); ir("pasoDia"); });
       c.setAttribute("aria-pressed", "true"); caja.append(c);
-      pros.forEach((p) => caja.append(boton("chip", p.nombre, () => { sel.pro = p.id; pintarDias(); })));
+      pros.forEach((p) => caja.append(boton("chip", p.nombre, () => { sel.pro = p.id; pintarDias(); ir("pasoDia"); })));
     } else if (pros.length === 1) sel.pro = pros[0].id;
     pintarDias();
+    ir(pros.length > 1 ? "pasoPro" : "pasoDia");
   }
   function pintarDias() {
     const caja = $("dia"); caja.textContent = ""; sel.fecha = ""; sel.min = null;
     mostrar("pasoDia", true); mostrar("pasoHora", false); mostrar("pasoNombre", false);
-    info.dias.forEach((d) => caja.append(boton("chip", d.titulo, () => { sel.fecha = d.fecha; pintarHoras(); })));
+    info.dias.forEach((d) => caja.append(boton("chip", d.titulo, () => { sel.fecha = d.fecha; ir("pasoHora"); pintarHoras(); })));
     listo();
   }
   async function pintarHoras() {
@@ -111,7 +115,7 @@ footer a{color:#86868B}
       if (pedido !== sel.srv + sel.pro + sel.fecha) return;
       caja.textContent = "";
       if (!r.ok || !r.horas.length) { const p = document.createElement("p"); p.className = "vacio"; p.textContent = r.ok ? L.sinHoras : L.error; caja.append(p); return; }
-      r.horas.forEach((h) => caja.append(boton("chip", h.texto, () => { sel.min = h.min; mostrar("pasoNombre", true); listo(); $("nombre").focus({ preventScroll: true }); })));
+      r.horas.forEach((h) => caja.append(boton("chip", h.texto, () => { sel.min = h.min; mostrar("pasoNombre", true); listo(); ir("pasoNombre"); })));
     } catch { caja.textContent = ""; const p = document.createElement("p"); p.className = "vacio"; p.textContent = L.error; caja.append(p); }
   }
 
@@ -145,7 +149,7 @@ footer a{color:#86868B}
       const det = document.createElement("small"); det.textContent = [s.precio, s.duracion ? s.duracion + " " + L.min : ""].filter(Boolean).join(" · ");
       caja.append(boton("op", [nom, det], () => { sel.srv = s.id; pintarPros(); }));
     });
-    if (r.servicios.length === 1) caja.firstChild.click();
+    if (r.servicios.length === 1) { auto = true; caja.firstChild.click(); auto = false; }
     $("cargando").remove(); mostrar("form", true);
   }).catch(() => aviso($("cargando"), L.noExiste, true));
 })();
