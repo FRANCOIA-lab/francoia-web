@@ -73,6 +73,12 @@ input:focus,select:focus{outline:2px solid #0A7D38;outline-offset:1px}
 .diaH .tramo{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin-top:8px}
 .diaH .tramo span{color:#6E6E73;font-size:14px}
 .login{max-width:420px;margin:48px auto 0}
+.medidor{margin-top:8px}
+.medidor .barra{height:6px;border-radius:3px;background:#E8E8ED;overflow:hidden}
+.medidor .barra i{display:block;height:100%;width:0;border-radius:3px;transition:width .2s,background .2s}
+.medidor .txtm{font-size:13px;margin-top:5px;color:#6E6E73}
+.reglas{font-size:13px;color:#6E6E73;margin-top:6px;list-style:none}
+.reglas li.ok{color:#0A7D38}
 .login h1{font-size:26px;white-space:normal;margin-bottom:6px}
 .login .card{padding:22px}
 @media (min-width:600px){#hoja{align-items:center}#hoja .caja{border-radius:22px}}
@@ -104,11 +110,14 @@ input:focus,select:focus{outline:2px solid #0A7D38;outline-offset:1px}
       plan: "Tu plan", basico: "Plan Básico", pro: "Plan Pro", pagadoHasta: "Pagado hasta el ", pruebaHasta: "En prueba hasta el ", pagar: "Pagar mi plan", pagarIntl: "Te enviamos tu link de pago por WhatsApp antes de cada vencimiento.", reporte: "Ver reporte del mes",
       admins: "Quién recibe los avisos", adminsNota: "Estos números reciben el resumen del día y las alertas, y pueden manejar el bot desde su WhatsApp y este panel.", tu: "Tú", numero: "Número con indicativo (ej. 57 300 123 4567)", maxAdmins: "Máximo 5 números.", yaEsta: "Ese número ya está.", numeroMal: "Escribe el número completo con el indicativo del país.",
       reservas: "Tu página de reservas", copiar: "Copiar enlace", copiado: "¡Copiado!", excl: "Contactos excluidos", exclNota: "El bot no les responde, para que los atiendas tú.",
-      cambiarClave: "Cambiar contraseña", nuevaClave: "Contraseña nueva (mínimo 8 caracteres)", confirmar: "Repítela", claveGuardada: "✅ Contraseña guardada.", salir: "Cerrar sesión",
+      cambiarClave: "Cambiar contraseña", nuevaClave: "Contraseña nueva",
+      rLargo: "Mínimo 8 caracteres", rLetras: "Letras", rNumeros: "Números", rExtra: "Mayúsculas y símbolos (opcional, la hacen más fuerte)", nivel: ["Muy débil", "Débil", "Aceptable", "Fuerte", "Muy fuerte"],
+      primeraT: "Primer ingreso", primeraN: "Escribe tu número de WhatsApp de dueño y sus últimos 4 dígitos. Enseguida crearás tu contraseña.", ultimos: "Últimos 4 dígitos de tu WhatsApp", seguir: "Continuar", primeraLink: "¿Primera vez? Entra con los últimos 4 dígitos de tu WhatsApp", olvideLink: "¿Olvidaste tu contraseña?", eUltimos: "El número o los 4 dígitos no coinciden. Usa tu WhatsApp de dueño.", eYaTiene: "Ese número ya tiene contraseña. Entra con ella o recupérala con un código de WhatsApp.", crearAhoraN: "Para terminar, crea tu contraseña. Desde ahora entrarás con ella.",
+      noResp: "No responder", noRespT: "Personas a las que el bot no les responde", noRespN: "Familia, amigos, pareja… Cuando te escriban, el bot se queda callado para que les respondas tú. Si quitas a alguien, el bot le vuelve a responder.", nombreOpc: "Nombre (opcional: Mamá, Pareja…)", noRespBtn: "No responderle", responderle: "Que el bot le responda", ninguno2: "Todavía no has agregado a nadie.", eEsAdmin: "Ese número es de los que reciben los avisos: el bot nunca les responde como a clientes.", confirmar: "Repítela", claveGuardada: "✅ Contraseña guardada.", salir: "Cerrar sesión",
       crearClaveT: "Crea tu contraseña", crearClaveN: "Así entras al panel cuando quieras, sin pedirle el enlace al bot. Tu navegador te ofrecerá guardarla.",
-      entrarN: "Entra con tu número de WhatsApp y tu contraseña.", tuNumero: "Tu número de WhatsApp", clave: "Contraseña", entrar: "Entrar", olvide: "¿Primera vez u olvidaste tu contraseña?",
+      entrarN: "Entra con tu número de WhatsApp y tu contraseña.", tuNumero: "Tu número de WhatsApp", clave: "Contraseña", entrar: "Entrar", olvide: "¿Olvidaste tu contraseña?",
       recuperarT: "Crear o recuperar contraseña", paso1: "1. Pide tu código: escríbele CLAVE a tu bot desde tu WhatsApp de dueño.", pedirCodigo: "Pedir código por WhatsApp", paso2: "2. Escribe el código que te llegó y tu contraseña nueva.", codigo: "Código de 6 dígitos", guardarEntrar: "Guardar y entrar", yaTengo: "Ya tengo contraseña",
-      eDatos: "Número o contraseña incorrectos.", eSinClave: "Ese número aún no tiene contraseña. Créala con un código de WhatsApp.", eBloqueado: "Demasiados intentos. Espera 15 minutos e inténtalo de nuevo.", eCorta: "La contraseña debe tener mínimo 8 caracteres.", eNoCoinciden: "Las contraseñas no coinciden.", eCodigo: "Código incorrecto.", eVencido: "El código venció o ya se usó. Pide uno nuevo escribiendo CLAVE a tu bot.",
+      eDatos: "Número o contraseña incorrectos.", eSinClave: "Ese número aún no tiene contraseña. Créala con un código de WhatsApp.", eBloqueado: "Demasiados intentos. Espera 15 minutos e inténtalo de nuevo.", eCorta: "La contraseña debe tener mínimo 8 caracteres, con letras y números.", eNoCoinciden: "Las contraseñas no coinciden.", eCodigo: "Código incorrecto.", eVencido: "El código venció o ya se usó. Pide uno nuevo escribiendo CLAVE a tu bot.",
       sesion: "Tu sesión terminó. Vuelve a entrar.", error: "No pudimos conectar. Revisa tu internet e inténtalo de nuevo.", google: "No pude leer tu Google Calendar. Revisa que siga conectado.", cargando: "Cargando…", pausarQ: "¿Pausar el bot? No responderá a tus clientes hasta que lo enciendas.", encenderQ: "¿Encender el bot?", pausar: "Pausar", encender: "Encender", min: "min", noExiste: "Este enlace no es válido." },
     en: { citas: "Appointments", dias: "Closed days", promo: "Promotion", srv: "Services", hor: "Hours", pros: "Staff", cuenta: "Account", on: "On", off: "Paused", hoy: "Today", sem: "7 days", mes: "30 days",
       sinCitas: "No appointments.", todoDia: "All day", cancelar: "Cancel", whatsapp: "WhatsApp", cambiarPro: "Change staff", conQuien: "Who should take this appointment?", avisarCliente: "Let the customer know on WhatsApp",
@@ -125,11 +134,14 @@ input:focus,select:focus{outline:2px solid #0A7D38;outline-offset:1px}
       plan: "Your plan", basico: "Basic plan", pro: "Pro plan", pagadoHasta: "Paid until ", pruebaHasta: "On trial until ", pagar: "Pay my plan", pagarIntl: "We send your payment link on WhatsApp before each due date.", reporte: "See monthly report",
       admins: "Who gets the notifications", adminsNota: "These numbers get the daily summary and alerts, and can manage the assistant from their WhatsApp and this panel.", tu: "You", numero: "Number with country code (e.g. 1 305 555 0123)", maxAdmins: "Up to 5 numbers.", yaEsta: "That number is already there.", numeroMal: "Write the full number with the country code.",
       reservas: "Your booking page", copiar: "Copy link", copiado: "Copied!", excl: "Excluded contacts", exclNota: "The assistant doesn't reply to them, so you can talk to them yourself.",
-      cambiarClave: "Change password", nuevaClave: "New password (at least 8 characters)", confirmar: "Repeat it", claveGuardada: "✅ Password saved.", salir: "Sign out",
+      cambiarClave: "Change password", nuevaClave: "New password",
+      rLargo: "At least 8 characters", rLetras: "Letters", rNumeros: "Numbers", rExtra: "Capitals and symbols (optional, they make it stronger)", nivel: ["Very weak", "Weak", "Fair", "Strong", "Very strong"],
+      primeraT: "First sign-in", primeraN: "Enter your owner WhatsApp number and its last 4 digits. Then you'll create your password.", ultimos: "Last 4 digits of your WhatsApp", seguir: "Continue", primeraLink: "First time? Sign in with the last 4 digits of your WhatsApp", olvideLink: "Forgot your password?", eUltimos: "The number or the 4 digits don't match. Use your owner WhatsApp.", eYaTiene: "That number already has a password. Sign in with it or reset it with a WhatsApp code.", crearAhoraN: "To finish, create your password. From now on you'll sign in with it.",
+      noResp: "Don't reply", noRespT: "People the assistant doesn't reply to", noRespN: "Family, friends, partner… When they write, the assistant stays quiet so you can answer them yourself. If you remove someone, the assistant replies to them again.", nombreOpc: "Name (optional: Mom, Partner…)", noRespBtn: "Don't reply", responderle: "Let the assistant reply", ninguno2: "You haven't added anyone yet.", eEsAdmin: "That number gets the notifications: the assistant never treats it as a customer.", confirmar: "Repeat it", claveGuardada: "✅ Password saved.", salir: "Sign out",
       crearClaveT: "Create your password", crearClaveN: "Sign in to your panel anytime without asking the assistant for a link. Your browser will offer to save it.",
-      entrarN: "Sign in with your WhatsApp number and your password.", tuNumero: "Your WhatsApp number", clave: "Password", entrar: "Sign in", olvide: "First time, or forgot your password?",
+      entrarN: "Sign in with your WhatsApp number and your password.", tuNumero: "Your WhatsApp number", clave: "Password", entrar: "Sign in", olvide: "Forgot your password?",
       recuperarT: "Create or reset your password", paso1: "1. Get your code: write PASSWORD to your assistant from your owner WhatsApp.", pedirCodigo: "Get code on WhatsApp", paso2: "2. Enter the code you received and your new password.", codigo: "6-digit code", guardarEntrar: "Save and sign in", yaTengo: "I already have a password",
-      eDatos: "Wrong number or password.", eSinClave: "That number doesn't have a password yet. Create one with a WhatsApp code.", eBloqueado: "Too many attempts. Wait 15 minutes and try again.", eCorta: "Your password needs at least 8 characters.", eNoCoinciden: "Passwords don't match.", eCodigo: "Wrong code.", eVencido: "The code expired or was already used. Get a new one by writing PASSWORD to your assistant.",
+      eDatos: "Wrong number or password.", eSinClave: "That number doesn't have a password yet. Create one with a WhatsApp code.", eBloqueado: "Too many attempts. Wait 15 minutes and try again.", eCorta: "Your password needs at least 8 characters, with letters and numbers.", eNoCoinciden: "Passwords don't match.", eCodigo: "Wrong code.", eVencido: "The code expired or was already used. Get a new one by writing PASSWORD to your assistant.",
       sesion: "Your session ended. Please sign in again.", error: "We couldn't connect. Check your internet and try again.", google: "I couldn't read your Google Calendar. Please check that it's still connected.", cargando: "Loading…", pausarQ: "Pause the assistant? It won't reply to your customers until you turn it on.", encenderQ: "Turn the assistant on?", pausar: "Pause", encender: "Turn on", min: "min", noExiste: "This link isn't valid." }
   };
   let L = /^en\b/i.test(navigator.language || "") ? T.en : T.es;
@@ -174,7 +186,64 @@ input:focus,select:focus{outline:2px solid #0A7D38;outline-offset:1px}
     if (inicio.ok) { L = inicio.idioma === "en" ? T.en : T.es; document.documentElement.lang = inicio.idioma === "en" ? "en" : "es"; document.title = inicio.negocio; }
     return inicio;
   }
-  const errorDe = (m) => ({ datos: L.eDatos, sin_clave: L.eSinClave, bloqueado: L.eBloqueado, corta: L.eCorta, codigo: L.eCodigo, codigo_vencido: L.eVencido }[m] || L.error);
+  const errorDe = (m) => ({ ya_tiene: L.eYaTiene, datos: L.eDatos, sin_clave: L.eSinClave, bloqueado: L.eBloqueado, corta: L.eCorta, codigo: L.eCodigo, codigo_vencido: L.eVencido }[m] || L.error);
+  // Contraseña alfanumérica con medidor de seguridad: mínimo 8, letras y números (el servidor exige lo mismo).
+  const claveOk = (c) => c.length >= 8 && /[a-zA-ZñÑ]/.test(c) && /\d/.test(c);
+  function nivelClave(c) {
+    if (!c) return -1;
+    let s = 0;
+    if (c.length >= 8) s++;
+    if (c.length >= 12) s++;
+    if (/[a-zñ]/.test(c) && /[A-ZÑ]/.test(c)) s++;
+    if (/\d/.test(c) && /[a-zA-ZñÑ]/.test(c)) s++;
+    if (/[^a-zA-Z0-9ñÑ]/.test(c)) s++;
+    if (!claveOk(c)) s = Math.min(s, 1);
+    return Math.min(4, s);
+  }
+  function campoClave(nombre = "new-password") {
+    const inp = el("input", { type: "password", name: nombre, autocomplete: "new-password", minlength: "8", required: true });
+    const barra = el("i"), txtm = el("div", { cls: "txtm" });
+    const reglas = [[L.rLargo, (c) => c.length >= 8], [L.rLetras, (c) => /[a-zA-ZñÑ]/.test(c)], [L.rNumeros, (c) => /\d/.test(c)]].map(([t, f]) => ({ f, li: el("li", {}, "○ " + t), t }));
+    const pintar = () => {
+      const c = inp.value, n = nivelClave(c);
+      const colores = ["#B3261E", "#D9480F", "#C69300", "#2B8A3E", "#0A7D38"];
+      barra.style.width = n < 0 ? "0" : ((n + 1) * 20) + "%"; barra.style.background = colores[Math.max(0, n)];
+      txtm.textContent = n < 0 ? "" : L.nivel[n]; txtm.style.color = n < 0 ? "" : colores[n];
+      reglas.forEach((r) => { const ok = r.f(c); r.li.className = ok ? "ok" : ""; r.li.textContent = (ok ? "✓ " : "○ ") + r.t; });
+    };
+    inp.addEventListener("input", pintar);
+    return { inp, nodo: el("div", {}, inp, el("div", { cls: "medidor" }, el("div", { cls: "barra" }, barra), txtm), el("ul", { cls: "reglas" }, reglas.map((r) => r.li), el("li", {}, "· " + L.rExtra))) };
+  }
+  // Primer ingreso: número + últimos 4 dígitos → crear contraseña enseguida (el acceso temporal dura 15 minutos y solo sirve para eso).
+  async function pantallaPrimera(telPrevio = "") {
+    const ini = await cargarInicio();
+    const tel = el("input", { type: "tel", name: "username", autocomplete: "username", inputmode: "tel", required: true, value: telPrevio, placeholder: "300 123 4567" });
+    const ult = el("input", { inputmode: "numeric", maxlength: "4", required: true, autocomplete: "off" });
+    const err = el("p", { cls: "error" }), enviar = el("button", { type: "submit", cls: "btn pri ancho" }, L.seguir);
+    $("main").replaceChildren(el("div", { cls: "login" }, el("h1", {}, L.primeraT), el("p", { cls: "nota" }, ini.negocio),
+      el("form", { cls: "card", style: "margin-top:18px", submit: async () => {
+        enviar.disabled = true; err.textContent = "";
+        try { const r = await api("primera", { tel: tel.value, ultimos: ult.value }, "", true); if (r.ok) pantallaCrear(r.token, tel.value); else err.textContent = r.motivo === "datos" ? L.eUltimos : errorDe(r.motivo); }
+        catch { err.textContent = L.error; } finally { enviar.disabled = false; }
+      } }, el("p", { cls: "nota" }, L.primeraN), el("label", {}, L.tuNumero), tel, el("label", {}, L.ultimos), ult, enviar, err),
+      el("button", { type: "button", cls: "linkbtn", on: () => pantallaEntrar() }, L.yaTengo)));
+  }
+  function pantallaCrear(temporal, telVisible) {
+    const usuario = el("input", { type: "text", name: "username", autocomplete: "username", value: telVisible, readonly: true, style: "display:none" });
+    const c1 = campoClave(), c2 = el("input", { type: "password", autocomplete: "new-password", required: true });
+    const err = el("p", { cls: "error" }), enviar = el("button", { type: "submit", cls: "btn pri ancho" }, L.guardarEntrar);
+    $("main").replaceChildren(el("div", { cls: "login" }, el("h1", {}, L.crearClaveT), el("p", { cls: "nota" }, L.crearAhoraN),
+      el("form", { cls: "card", style: "margin-top:18px", submit: async () => {
+        err.textContent = "";
+        if (!claveOk(c1.inp.value)) { err.textContent = L.eCorta; return; }
+        if (c1.inp.value !== c2.value) { err.textContent = L.eNoCoinciden; return; }
+        enviar.disabled = true;
+        try {
+          const r = await fetch(API + "clave", { method: "POST", headers: { "content-type": "application/json", "x-fia-panel": temporal }, body: JSON.stringify({ clave: c1.inp.value }) }).then((x) => x.json());
+          if (r.ok) { guardarSesion(r.token); vista = "citas"; arrancar(); } else if (r.motivo === "sesion") pantallaPrimera(telVisible); else err.textContent = errorDe(r.motivo);
+        } catch { err.textContent = L.error; } finally { enviar.disabled = false; }
+      } }, usuario, el("label", {}, L.nuevaClave), c1.nodo, el("label", {}, L.confirmar), c2, enviar, err)));
+  }
   async function pantallaEntrar(aviso) {
     $("cab").classList.add("oculto"); cerrarHoja();
     const ini = await cargarInicio();
@@ -187,17 +256,18 @@ input:focus,select:focus{outline:2px solid #0A7D38;outline-offset:1px}
       el("h1", {}, ini.negocio), el("p", { cls: "nota" }, L.entrarN),
       el("form", { cls: "card", style: "margin-top:18px", submit: async () => {
         enviar.disabled = true; err.textContent = "";
-        try { const r = await api("entrar", { tel: tel.value, clave: cl.value }, "", true); if (r.ok) { guardarSesion(r.token); vista = "citas"; arrancar(); } else err.textContent = errorDe(r.motivo); }
+        try { const r = await api("entrar", { tel: tel.value, clave: cl.value }, "", true); if (r.ok) { guardarSesion(r.token); vista = "citas"; arrancar(); } else if (r.motivo === "sin_clave") pantallaPrimera(tel.value); else err.textContent = errorDe(r.motivo); }
         catch { err.textContent = L.error; } finally { enviar.disabled = false; }
       } }, el("label", {}, L.tuNumero), tel, el("label", {}, L.clave), cl, enviar, err),
-      el("button", { type: "button", cls: "linkbtn", on: () => pantallaRecuperar(tel.value) }, L.olvide)));
+      el("button", { type: "button", cls: "linkbtn", style: "display:block", on: () => pantallaPrimera(tel.value) }, L.primeraLink),
+      el("button", { type: "button", cls: "linkbtn", style: "display:block;margin-top:6px", on: () => pantallaRecuperar(tel.value) }, L.olvide)));
   }
   async function pantallaRecuperar(telPrevio = "") {
     const ini = await cargarInicio();
     const tel = el("input", { type: "tel", name: "username", autocomplete: "username", inputmode: "tel", required: true, value: telPrevio, placeholder: "300 123 4567" });
     const cod = el("input", { inputmode: "numeric", autocomplete: "one-time-code", maxlength: "6", required: true });
-    const c1 = el("input", { type: "password", name: "new-password", autocomplete: "new-password", minlength: "8", required: true });
-    const c2 = el("input", { type: "password", autocomplete: "new-password", minlength: "8", required: true });
+    const c1m = campoClave(), c1 = c1m.inp;
+    const c2 = el("input", { type: "password", autocomplete: "new-password", required: true });
     const err = el("p", { cls: "error" });
     const enviar = el("button", { type: "submit", cls: "btn pri ancho" }, L.guardarEntrar);
     const palabra = ini.idioma === "en" ? "PASSWORD" : "CLAVE";
@@ -207,29 +277,29 @@ input:focus,select:focus{outline:2px solid #0A7D38;outline-offset:1px}
         ini.numero ? el("a", { cls: "btn ok ancho", href: "https://wa.me/" + ini.numero + "?text=" + encodeURIComponent(palabra), target: "_blank", rel: "noopener" }, L.pedirCodigo) : null),
       el("form", { cls: "card", submit: async () => {
         err.textContent = "";
-        if (c1.value.length < 8) { err.textContent = L.eCorta; return; }
+        if (!claveOk(c1.value)) { err.textContent = L.eCorta; return; }
         if (c1.value !== c2.value) { err.textContent = L.eNoCoinciden; return; }
         enviar.disabled = true;
         try { const r = await api("nueva", { tel: tel.value, codigo: cod.value, clave: c1.value }, "", true); if (r.ok) { guardarSesion(r.token); vista = "citas"; arrancar(); } else err.textContent = errorDe(r.motivo); }
         catch { err.textContent = L.error; } finally { enviar.disabled = false; }
-      } }, el("p", {}, L.paso2), el("label", {}, L.tuNumero), tel, el("label", {}, L.codigo), cod, el("label", {}, L.nuevaClave), c1, el("label", {}, L.confirmar), c2, enviar, err),
+      } }, el("p", {}, L.paso2), el("label", {}, L.tuNumero), tel, el("label", {}, L.codigo), cod, el("label", {}, L.nuevaClave), c1m.nodo, el("label", {}, L.confirmar), c2, enviar, err),
       el("button", { type: "button", cls: "linkbtn", on: () => pantallaEntrar() }, L.yaTengo)));
   }
   // Contraseña nueva dentro del panel (crearla la primera vez o cambiarla).
   function formClave(titulo, nota, destacada) {
     const usuario = el("input", { type: "text", name: "username", autocomplete: "username", value: est.yo, readonly: true, style: "display:none" });
-    const c1 = el("input", { type: "password", name: "new-password", autocomplete: "new-password", minlength: "8", required: true });
-    const c2 = el("input", { type: "password", autocomplete: "new-password", minlength: "8", required: true });
+    const c1m = campoClave(), c1 = c1m.inp;
+    const c2 = el("input", { type: "password", autocomplete: "new-password", required: true });
     const err = el("p", { cls: "error" });
     return el("form", { cls: "card" + (destacada ? " destacada" : ""), submit: async () => {
       err.textContent = "";
-      if (c1.value.length < 8) { err.textContent = L.eCorta; return; }
+      if (!claveOk(c1.value)) { err.textContent = L.eCorta; return; }
       if (c1.value !== c2.value) { err.textContent = L.eNoCoinciden; return; }
       let r; try { r = await api("clave", { clave: c1.value }); } catch (e) { return; }
       if (!r.ok) { err.textContent = errorDe(r.motivo); return; }
       guardarSesion(r.token); est.tieneClave = true;
       abrirHoja(el("p", { cls: "msg" }, L.claveGuardada), el("div", { cls: "botones" }, btn(L.listo, () => { cerrarHoja(); recargarVista(); }, "pri")));
-    } }, el("h2", {}, titulo), nota ? el("p", { cls: "nota" }, nota) : null, usuario, el("label", {}, L.nuevaClave), c1, el("label", {}, L.confirmar), c2, el("button", { type: "submit", cls: "btn pri ancho" }, L.guardar), err);
+    } }, el("h2", {}, titulo), nota ? el("p", { cls: "nota" }, nota) : null, usuario, el("label", {}, L.nuevaClave), c1m.nodo, el("label", {}, L.confirmar), c2, el("button", { type: "submit", cls: "btn pri ancho" }, L.guardar), err);
   }
 
   // Ejecuta opciones del menú del dueño (las mismas de WhatsApp) y muestra la respuesta; solo se ofrecen botones de confirmación.
@@ -254,7 +324,7 @@ input:focus,select:focus{outline:2px solid #0A7D38;outline-offset:1px}
   function pintarEstado() { $("estado").classList.toggle("off", est.pausado); $("estadoTxt").textContent = est.pausado ? L.off : L.on; }
   $("estado").addEventListener("click", () => abrirHoja(el("p", { cls: "msg" }, est.pausado ? L.encenderQ : L.pausarQ),
     el("div", { cls: "botones" }, btn(est.pausado ? L.encender : L.pausar, () => menu([{ op: est.pausado ? "adm_activar" : "adm_pausar" }]), est.pausado ? "ok" : "mal"), btn(L.volver, cerrarHoja))));
-  const VISTAS = () => [["citas", L.citas, vCitas], ["dias", L.dias, vDias], ["promo", L.promo, vPromo], ["srv", L.srv, vSrv], ["hor", L.hor, vHor], ...(est.plan === "pro" ? [["pros", L.pros, vPros]] : []), ["cuenta", L.cuenta, vCuenta]];
+  const VISTAS = () => [["citas", L.citas, vCitas], ["dias", L.dias, vDias], ["promo", L.promo, vPromo], ["srv", L.srv, vSrv], ["hor", L.hor, vHor], ["nores", L.noResp, vNoResp], ...(est.plan === "pro" ? [["pros", L.pros, vPros]] : []), ["cuenta", L.cuenta, vCuenta]];
   async function recargar() {
     let r;
     try { r = await api("estado"); } catch (e) { return false; }
@@ -430,12 +500,28 @@ input:focus,select:focus{outline:2px solid #0A7D38;outline-offset:1px}
       btn(L.quitarP, () => menu([{ op: "adm_ex:" + p.id }]), "mal ancho"), btn(L.volver, cerrarHoja, "ancho"));
   }
 
+  // No responder: familia, amigos, pareja… (el bot se queda callado con ellos).
+  function vNoResp() {
+    const nom = el("input", { maxlength: "40", placeholder: L.nombreOpc }), num = el("input", { inputmode: "tel", placeholder: L.numero }), err = el("p", { cls: "error" });
+    const nombres = est.excluidosNombres || {};
+    const cambiar = async (cuerpo) => {
+      err.textContent = "";
+      let r; try { r = await api("excluidos", cuerpo); } catch (e) { return; }
+      if (!r.ok) { err.textContent = { numero: L.numeroMal, repetido: L.yaEsta, es_admin: L.eEsAdmin }[r.motivo] || L.error; return; }
+      est.excluidos = r.excluidos; est.excluidosNombres = r.nombres; vNoResp();
+    };
+    $("main").replaceChildren(
+      el("div", { cls: "card" }, el("h2", {}, L.noRespT), el("p", { cls: "nota" }, L.noRespN),
+        est.excluidos.length ? est.excluidos.map((x) => el("div", { cls: "fila" }, el("div", { cls: "txt" }, el("div", { cls: "t1" }, nombres[x] || "+" + x), nombres[x] ? el("div", { cls: "t2" }, "+" + x) : null), btn(L.responderle, () => cambiar({ quitar: x }))))
+          : el("p", { cls: "vacio" }, L.ninguno2)),
+      el("div", { cls: "card" }, el("label", {}, L.nombreOpc), nom, el("label", {}, L.numero), num, btn(L.noRespBtn, () => num.value.replace(/\D/g, "").length >= 7 && cambiar({ agregar: num.value, nombre: nom.value }), "pri ancho"), err));
+  }
+
   // Cuenta: plan, quién recibe avisos, excluidos, enlace de reservas, contraseña y salir.
   function vCuenta() {
     const c = est.cuenta || {};
     const link = "https://francoia.com/reservar/?b=" + slug;
     const numA = el("input", { inputmode: "tel", placeholder: L.numero }), errA = el("p", { cls: "error" });
-    const numE = el("input", { inputmode: "tel", placeholder: L.numero });
     const admins = async (cuerpo) => {
       errA.textContent = "";
       let r; try { r = await api("admins", cuerpo); } catch (e) { return; }
@@ -450,9 +536,6 @@ input:focus,select:focus{outline:2px solid #0A7D38;outline-offset:1px}
       el("div", { cls: "card" }, el("h2", {}, L.admins), el("p", { cls: "nota" }, L.adminsNota),
         est.admins.map((a) => el("div", { cls: "fila" }, el("div", { cls: "t1" }, "+" + a + (a === est.yo ? " · " + L.tu : "")), a === est.yo ? null : btn(L.quitar, () => admins({ quitar: a }), "mal"))),
         numA, btn(L.agregar, () => admins({ agregar: numA.value }), "pri ancho"), errA),
-      el("div", { cls: "card" }, el("h2", {}, L.excl), el("p", { cls: "nota" }, L.exclNota),
-        est.excluidos.map((x, i) => el("div", { cls: "fila" }, el("div", { cls: "t1" }, "+" + x), btn(L.quitar, () => menu([{ paso: "adm_xc", escrito: (est.idioma === "en" ? "remove " : "quitar ") + (i + 1) }], null, true), "mal"))),
-        numE, btn(L.agregar, () => /\d{7,}/.test(numE.value.replace(/\D/g, "")) && menu([{ paso: "adm_xc", escrito: numE.value }], null, true), "pri ancho")),
       el("div", { cls: "card" }, el("h2", {}, L.reservas), el("p", { cls: "nota", style: "word-break:break-all" }, link), btn(L.copiar, (e) => { navigator.clipboard?.writeText(link); e.target.textContent = L.copiado; }, "ancho")),
       formClave(est.tieneClave ? L.cambiarClave : L.crearClaveT, est.tieneClave ? "" : L.crearClaveN, !est.tieneClave),
       btn(L.salir, () => { guardarSesion(null); pantallaEntrar(); }, "mal ancho"));
