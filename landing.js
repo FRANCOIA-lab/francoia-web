@@ -33,7 +33,7 @@ function checkIcon() {
 function countryOptions() {
   return CFG.order.map(function (c) {
     var item = LOCALES[c];
-    return '<option value="' + item.code + '"' + (item.code === loc.code ? ' selected' : '') + '>' + item.flag + ' ' + esc(item.name) + '</option>';
+    return '<option value="' + item.code + '"' + (item.code === loc.code ? ' selected' : '') + '>' + esc(item.name) + '</option>';
   }).join('');
 }
 function nichePills() {
