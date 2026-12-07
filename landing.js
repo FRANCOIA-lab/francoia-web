@@ -60,7 +60,7 @@ function planCard(key, name, features, cta, href, pro) {
     '<span class="fia-annual-badge">🎁 ' + esc(T.annual) + ': <strong>' + esc(x.annualPrice) + '</strong> <s style="color:#6E6E73">' + esc(x.annualFull) + '</s> · ' + esc(x.annualLabel) + '</span>' +
     '</div>' +
     '<div class="fia-divider"></div>' +
-    '<div class="fia-checklist">' + checkItems(features) + '</div>' +
+    '<div class="fia-checklist">' + checkItems(features.map(function (f) { return f.replace('{extra}', loc.pricing.extra || ''); })) + '</div>' +
     '<a class="fia-btn-primary" style="padding:15px 32px" href="' + href + '">' + esc(cta) + '</a>' +
     '</div>';
 }

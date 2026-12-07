@@ -64,7 +64,7 @@ var UI = {
     plansTitle: 'Dos planes. Sin permanencia.',
     basic: 'Básico', pro: 'Pro', setup: 'Configuración incluida', annual: 'Pago anual',
     basicFeatures: ['Atención en tu mismo número', 'Citas en tu Google Calendar', 'Un profesional o agenda', 'Menú del dueño: promociones y días cerrados', 'Sin cobros aparte por mensajes', 'Cancelas cuando quieras'],
-    proFeatures: ['Todo lo del plan Básico', 'Varios profesionales, cada uno con su agenda', 'Recordatorios de cita a tus clientes', 'Avisos a tus clientes en cualquier momento', 'Reporte mensual de citas y servicios'],
+    proFeatures: ['Todo lo del plan Básico', 'Hasta 5 profesionales, cada uno con su agenda', 'Profesional adicional: {extra} al mes', 'Recordatorios de cita a tus clientes', 'Avisos a tus clientes en cualquier momento', 'Reporte mensual de citas y servicios'],
     wantBasic: 'Quiero mi asistente', wantPro: 'Quiero el plan Pro',
     refundNote: 'Reembolso completo si lo pides dentro de los 14 días siguientes a cualquier pago.',
     faqTitle: 'Preguntas frecuentes.',
@@ -117,7 +117,7 @@ var UI = {
     plansTitle: 'Two plans. No contract.',
     basic: 'Basic', pro: 'Pro', setup: 'Setup included', annual: 'Pay yearly',
     basicFeatures: ['Works on your existing number', 'Appointments in Google Calendar', 'One staff member or calendar', 'Owner menu: promos and days off', 'No extra charges per message', 'Cancel anytime'],
-    proFeatures: ['Everything in Basic', 'Multiple staff, each with their own calendar', 'Appointment reminders for your customers', 'Send updates to customers anytime', 'Monthly report of appointments and services'],
+    proFeatures: ['Everything in Basic', 'Up to 5 staff, each with their own calendar', 'Each additional staff member: {extra}/month', 'Appointment reminders for your customers', 'Send updates to customers anytime', 'Monthly report of appointments and services'],
     wantBasic: 'Get my assistant', wantPro: 'Get the Pro plan',
     refundNote: 'Full refund if you ask within 14 days of any payment.',
     faqTitle: 'Frequently asked questions.',
@@ -152,17 +152,17 @@ function plan(price, period, sub, annualPrice, annualFull, annualLabel) {
   return { price: price, period: period, sub: sub, annualPrice: annualPrice, annualFull: annualFull, annualLabel: annualLabel };
 }
 function latamUSD() {
-  return { currency: 'USD', amounts: { basico: 15, pro: 25 }, heroFrom: '$15 USD', heroUnit: 'al mes + impuestos', heroSub: 'Plan Básico: $15 USD · Plan Pro: $25 USD (+ impuestos)',
+  return { currency: 'USD', extra: '$5 USD', amounts: { basico: 15, pro: 25 }, heroFrom: '$15 USD', heroUnit: 'al mes + impuestos', heroSub: 'Plan Básico: $15 USD · Plan Pro: $25 USD (+ impuestos)',
     basico: plan('$15 USD', 'al mes + impuestos', 'para un profesional o agenda', '$165 USD', '$180 USD', '1 mes gratis'),
     pro: plan('$25 USD', 'al mes + impuestos', 'para negocios con equipo', '$275 USD', '$300 USD', '1 mes gratis') };
 }
 function usUSDes() {
-  return { currency: 'USD', amounts: { basico: 17, pro: 27 }, heroFrom: '$17 USD', heroUnit: 'al mes + impuestos', heroSub: 'Plan Básico: $17 USD · Plan Pro: $27 USD (+ impuestos)',
+  return { currency: 'USD', extra: '$5 USD', amounts: { basico: 17, pro: 27 }, heroFrom: '$17 USD', heroUnit: 'al mes + impuestos', heroSub: 'Plan Básico: $17 USD · Plan Pro: $27 USD (+ impuestos)',
     basico: plan('$17 USD', 'al mes + impuestos', 'para un profesional o agenda', '$187 USD', '$204 USD', '1 mes gratis'),
     pro: plan('$27 USD', 'al mes + impuestos', 'para negocios con equipo', '$297 USD', '$324 USD', '1 mes gratis') };
 }
 function usUSDen() {
-  return { currency: 'USD', amounts: { basico: 17, pro: 27 }, heroFrom: '$17', heroUnit: 'a month + tax', heroSub: 'Basic: $17/mo · Pro: $27/mo (plus sales tax)',
+  return { currency: 'USD', extra: '$5', amounts: { basico: 17, pro: 27 }, heroFrom: '$17', heroUnit: 'a month + tax', heroSub: 'Basic: $17/mo · Pro: $27/mo (plus sales tax)',
     basico: plan('$17', 'per month + tax', 'for one staff member or calendar', '$187', '$204', '1 month free'),
     pro: plan('$27', 'per month + tax', 'for businesses with a team', '$297', '$324', '1 month free') };
 }
@@ -250,7 +250,7 @@ function esLatam(code, name, flag, hreflang, og, area, cur, place) {
 
 var LOCALES = {
   co: L('co', 'Colombia', '🇨🇴', 'es', 'es-CO', 'es_CO', 'CO', 'COP', 'celular', {
-      currency: 'COP', amounts: { basico: 29999, pro: 49999 }, heroFrom: '$29.999 COP', heroUnit: 'al mes', heroSub: 'Plan Básico: $29.999 COP · Plan Pro: $49.999 COP',
+      currency: 'COP', extra: '$10.000 COP', amounts: { basico: 29999, pro: 49999 }, heroFrom: '$29.999 COP', heroUnit: 'al mes', heroSub: 'Plan Básico: $29.999 COP · Plan Pro: $49.999 COP',
       basico: plan('$29.999', 'COP al mes', 'menos de $1.000 COP al día', '$329.989', '$359.988', '1 mes gratis'),
       pro: plan('$49.999', 'COP al mes', 'para negocios con equipo', '$549.989', '$599.988', '1 mes gratis') },
     { gateway: 'Wompi', title: 'Pagos seguros con Wompi', description: 'Cada mes te enviamos por WhatsApp tu link de pago. Lo procesa <strong>Wompi, la pasarela de pagos de Bancolombia</strong>: Franco IA nunca ve ni guarda los datos de tu tarjeta. Apenas se aprueba el pago, tu plan se renueva solo.', chips: ['Tarjeta débito o crédito', 'PSE', 'Nequi', 'Bancolombia'], ctaLabel: '¿Ya eres cliente? Paga tu plan ›', ctaHref: '/pagar.html', note: 'Sin permanencia: cancelas cuando quieras y no se te vuelve a cobrar.' },
