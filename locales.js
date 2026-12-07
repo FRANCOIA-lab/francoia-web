@@ -11,9 +11,10 @@ var CONFIG = {
   email: 'admin@francoia.com',
   seller: 'Carlos Mario Ramírez Franco',
   defaultCountry: 'intl',
-  order: ['co', 'mx', 'cl', 'uy', 'cr', 'pa', 'latam', 'us', 'us-es', 'intl'],
+  order: ['co', 'mx', 'uy', 'cr', 'pa', 'latam', 'us', 'us-es', 'intl'],
+  // Chile, Argentina y Brasil: cerrados por el costo de Meta o el idioma (dic 2026).
   // Aún no vendemos donde la ley exige un representante legal local (UE/EEE por el RGPD art. 27, Reino Unido, Suiza y Perú) ni en Venezuela.
-  blockedRegions: ['pe', 've', 'ni', 'cu', 'gb', 'ie', 'es', 'it', 'fr', 'de', 'pt', 'nl', 'be', 'at', 'ch', 'se', 'dk', 'fi', 'no', 'is', 'li', 'lu', 'pl', 'cz', 'sk', 'hu', 'ro', 'bg', 'gr', 'hr', 'si', 'ee', 'lv', 'lt', 'mt', 'cy'],
+  blockedRegions: ['cl', 'ar', 'br', 'pe', 've', 'ni', 'cu', 'gb', 'ie', 'es', 'it', 'fr', 'de', 'pt', 'nl', 'be', 'at', 'ch', 'se', 'dk', 'fi', 'no', 'is', 'li', 'lu', 'pl', 'cz', 'sk', 'hu', 'ro', 'bg', 'gr', 'hr', 'si', 'ee', 'lv', 'lt', 'mt', 'cy'],
   nicheOrder: ['barberia', 'unas', 'belleza', 'relajacion'],
   nicheMeta: {
     barberia: { color: '#2B3A55', icon: 'M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12' },
@@ -24,11 +25,10 @@ var CONFIG = {
   timezones: {
     co: ['America/Bogota'],
     mx: ['America/Mexico_City', 'America/Cancun', 'America/Merida', 'America/Monterrey', 'America/Matamoros', 'America/Mazatlan', 'America/Chihuahua', 'America/Ojinaga', 'America/Hermosillo', 'America/Tijuana', 'America/Bahia_Banderas', 'America/Ciudad_Juarez'],
-    cl: ['America/Santiago', 'America/Punta_Arenas', 'Pacific/Easter', 'America/Coyhaique'],
     uy: ['America/Montevideo'],
     cr: ['America/Costa_Rica'],
     pa: ['America/Panama'],
-    latam: ['America/Argentina/Buenos_Aires', 'America/Argentina/Cordoba', 'America/Argentina/Salta', 'America/Argentina/Jujuy', 'America/Argentina/Tucuman', 'America/Argentina/Catamarca', 'America/Argentina/La_Rioja', 'America/Argentina/San_Juan', 'America/Argentina/Mendoza', 'America/Argentina/San_Luis', 'America/Argentina/Rio_Gallegos', 'America/Argentina/Ushuaia', 'America/Buenos_Aires', 'America/Guayaquil', 'Pacific/Galapagos', 'America/La_Paz', 'America/Asuncion', 'America/Guatemala', 'America/Tegucigalpa', 'America/El_Salvador', 'America/Santo_Domingo'],
+    latam: ['America/Guayaquil', 'Pacific/Galapagos', 'America/La_Paz', 'America/Asuncion', 'America/Guatemala', 'America/Tegucigalpa', 'America/El_Salvador', 'America/Santo_Domingo'],
     'us-es': ['America/Puerto_Rico'],
     us: ['America/New_York', 'America/Chicago', 'America/Denver', 'America/Los_Angeles', 'America/Phoenix', 'America/Anchorage', 'Pacific/Honolulu', 'America/Detroit', 'America/Indiana/Indianapolis', 'America/Kentucky/Louisville', 'America/Boise', 'America/Juneau', 'America/Adak', 'America/Indiana/Knox', 'America/Menominee', 'America/North_Dakota/Center']
   },
@@ -283,6 +283,10 @@ function langs() {
 }
 
 function blockedZone(tz) {
+  // Fuera de América (salvo Hawái), Chile, Argentina y Brasil: aún no disponible.
+  if (/^(Asia|Africa|Australia|Indian|Antarctica)\//.test(tz)) return true;
+  if (/^Pacific\//.test(tz) && ['Pacific/Honolulu', 'Pacific/Galapagos'].indexOf(tz) === -1) return true;
+  if (/^America\/Argentina\//.test(tz) || ['America/Buenos_Aires', 'America/Santiago', 'America/Punta_Arenas', 'America/Coyhaique', 'America/Sao_Paulo', 'America/Bahia', 'America/Fortaleza', 'America/Recife', 'America/Belem', 'America/Maceio', 'America/Araguaina', 'America/Santarem', 'America/Manaus', 'America/Cuiaba', 'America/Campo_Grande', 'America/Porto_Velho', 'America/Boa_Vista', 'America/Rio_Branco', 'America/Eirunepe', 'America/Noronha'].indexOf(tz) !== -1) return true;
   return /^Europe\//.test(tz) || ['Atlantic/Canary', 'Atlantic/Azores', 'Atlantic/Madeira', 'Atlantic/Reykjavik', 'Atlantic/Faroe', 'Africa/Ceuta', 'America/Lima', 'America/Caracas', 'America/Managua', 'America/Havana'].indexOf(tz) !== -1;
 }
 
@@ -319,7 +323,7 @@ function detectCountry() {
       if (region === 'gq') return 'intl';
       return 'latam';
     }
-    if (lang === 'it') return 'blocked';
+    if (lang === 'it' || lang === 'pt') return 'blocked';
     if (lang === 'en') return region === 'us' ? 'us' : 'intl';
   }
   return CONFIG.defaultCountry;
