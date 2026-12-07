@@ -125,7 +125,7 @@ var html = '' +
 '<section id="precio" class="fia-bg-alt"><div class="fia-sec fia-sec-center">' +
   '<h2>' + esc(T.plansTitle) + '</h2>' +
   '<div class="fia-plans-row">' +
-    planCard('basico', T.basic, T.basicFeatures, T.wantBasic, waHref(waText('basic')), false) +
+    planCard('basico', T.basic, T.basicFeatures, T.wantBasic, '/plan-basico.html?pais=' + loc.code, false) +
     planCard('pro', T.pro, T.proFeatures, T.wantPro, '/plan-pro.html?pais=' + loc.code, true) +
   '</div>' +
   '<div class="fia-pay-box">' +

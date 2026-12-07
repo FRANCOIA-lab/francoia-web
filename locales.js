@@ -65,7 +65,7 @@ var UI = {
     basic: 'Básico', pro: 'Pro', setup: 'Configuración incluida', annual: 'Pago anual',
     basicFeatures: ['Atención en tu mismo número', 'Citas en tu Google Calendar', 'Un profesional o agenda', 'Menú del dueño: promociones y días cerrados', 'Sin cobros aparte por mensajes', 'Cancelas cuando quieras'],
     proFeatures: ['Todo lo del plan Básico', 'Hasta 5 profesionales, cada uno con su agenda', 'Recordatorios de cita a tus clientes', 'Avisos a tus clientes en cualquier momento', 'Reporte mensual de citas y servicios'],
-    wantBasic: 'Quiero mi asistente', wantPro: 'Quiero el plan Pro',
+    wantBasic: 'Quiero el plan Básico', wantPro: 'Quiero el plan Pro',
     refundNote: 'Reembolso completo si lo pides dentro de los 14 días siguientes a cualquier pago.',
     faqTitle: 'Preguntas frecuentes.',
     faq: [
@@ -118,7 +118,7 @@ var UI = {
     basic: 'Basic', pro: 'Pro', setup: 'Setup included', annual: 'Pay yearly',
     basicFeatures: ['Works on your existing number', 'Appointments in Google Calendar', 'One staff member or calendar', 'Owner menu: promos and days off', 'No extra charges per message', 'Cancel anytime'],
     proFeatures: ['Everything in Basic', 'Up to 5 staff, each with their own calendar', 'Appointment reminders for your customers', 'Send updates to customers anytime', 'Monthly report of appointments and services'],
-    wantBasic: 'Get my assistant', wantPro: 'Get the Pro plan',
+    wantBasic: 'Get the Basic plan', wantPro: 'Get the Pro plan',
     refundNote: 'Full refund if you ask within 14 days of any payment.',
     faqTitle: 'Frequently asked questions.',
     faq: [

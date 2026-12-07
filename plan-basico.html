@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plan Básico — Franco IA</title>
+<meta name="description" content="Todo lo que incluye el Plan Básico de Franco IA: tu WhatsApp responde y agenda citas en tu Google Calendar, en tu mismo número y sin permanencia.">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='11 6 82 82'%3E%3Crect x='11' y='6' width='82' height='82' rx='18' fill='%23000'/%3E%3Cpath d='M31.1 72.8A34 34 0 1 0 24.1 65.5L17 79Z' fill='none' stroke='%2300E84F' stroke-width='6' stroke-linejoin='round'/%3E%3Crect x='30' y='38' width='44' height='24' rx='12' fill='none' stroke='%23fff' stroke-width='4.5'/%3E%3Ccircle cx='52' cy='28' r='4.5' fill='%23fff'/%3E%3Cpath d='M52 32v6' stroke='%23fff' stroke-width='3.5'/%3E%3Ccircle cx='44.4' cy='50' r='4' fill='%2300E84F'/%3E%3Ccircle cx='59.7' cy='50' r='4' fill='%2300E84F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:#fff;color:#1D1D1F;font-family:-apple-system,BlinkMacSystemFont,'Inter','Helvetica Neue',sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.top{max-width:980px;margin:0 auto;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;letter-spacing:.08em;font-size:15px}
+.marca span{width:30px;height:30px;border-radius:8px;background:#000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='11 6 82 82'%3E%3Cpath d='M31.1 72.8A34 34 0 1 0 24.1 65.5L17 79Z' fill='none' stroke='%2300E84F' stroke-width='6' stroke-linejoin='round'/%3E%3Crect x='30' y='38' width='44' height='24' rx='12' fill='none' stroke='%23fff' stroke-width='4.5'/%3E%3Ccircle cx='44.4' cy='50' r='4' fill='%2300E84F'/%3E%3Ccircle cx='59.7' cy='50' r='4' fill='%2300E84F'/%3E%3C/svg%3E") center/80% no-repeat}
+.volver{font-size:15px;color:#0A7D38;text-decoration:none}
+.hero{max-width:760px;margin:0 auto;padding:40px 22px 24px;text-align:center}
+.eti{display:inline-block;padding:6px 12px;border-radius:999px;background:#EAF7EF;color:#0A7D38;font-size:14px;font-weight:600}
+h1{font-size:44px;line-height:1.08;letter-spacing:-.03em;margin:14px 0 12px}
+.sub{font-size:19px;color:#6E6E73}
+.precio{margin:26px 0 6px;font-size:44px;font-weight:700;letter-spacing:-.02em}
+.precio small{font-size:17px;font-weight:500;color:#6E6E73}
+.anual{display:inline-block;margin-top:10px;padding:10px 16px;border-radius:14px;background:#EAF7EF;color:#0A5C2B;font-size:16px}
+.anual s{color:#6E6E73}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border-radius:999px;background:#1D1D1F;color:#fff;font-size:17px;font-weight:600;text-decoration:none;margin-top:24px}
+.btn.sec{background:#fff;color:#1D1D1F;border:1px solid #D2D2D7;margin-left:8px}
+.nota{font-size:14px;color:#6E6E73;margin-top:12px}
+.sec-bg{background:#F5F5F7}
+.bloque{max-width:980px;margin:0 auto;padding:56px 22px}
+h2{font-size:32px;letter-spacing:-.02em;line-height:1.15;margin-bottom:24px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card{background:#fff;border-radius:20px;padding:24px}
+.sec-bg .card{background:#fff}
+.bloque:not(.sec-bg .bloque) .card{background:#F5F5F7}
+.card h3{font-size:19px;margin:10px 0 6px;letter-spacing:-.01em}
+.card p{color:#424245;font-size:16px}
+.ico{font-size:26px}
+.pros{max-width:640px;margin:0 auto}
+.tabla{width:100%;border-collapse:collapse;background:#fff;border-radius:20px;overflow:hidden;font-size:16px}
+.tabla td{padding:16px 20px;border-top:1px solid #F0F0F2}
+.tabla tr:first-child td{border-top:none}
+.tabla td:last-child{text-align:right;font-weight:600}
+.reglas{margin-top:20px;display:grid;gap:12px}
+.regla{background:#fff;border-radius:16px;padding:16px 18px;font-size:16px;color:#424245}
+.regla strong{color:#1D1D1F}
+.ejemplo{margin-top:16px;padding:16px 18px;border-radius:16px;border:1.5px dashed #0A7D38;color:#0A5C2B;font-size:16px}
+details{background:#F5F5F7;border-radius:16px;padding:18px 20px;margin-bottom:10px}
+summary{font-weight:600;cursor:pointer;font-size:17px}
+details p{margin-top:10px;color:#424245}
+.final{text-align:center;padding:56px 22px 80px}
+footer{text-align:center;font-size:13px;color:#86868B;padding:0 22px 40px}
+@media (max-width:600px){h1{font-size:36px}h2{font-size:26px}.precio{font-size:38px}.btn.sec{margin-left:0}}
+</style>
+</head>
+<body>
+<header class="top"><a class="marca" href="/" id="inicio"><span aria-hidden="true"></span>FRANCO IA</a><span><a class="volver" id="entrar" href="/panel/" style="margin-right:16px">Iniciar sesión</a><a class="volver" id="volver" href="/">‹ Planes</a></span></header>
+<main id="app"></main>
+<footer id="pie"></footer>
+<script src="/locales.js"></script>
+<script>
+(function () {
+  var CFG = window.FRANCO_CONFIG, LOCALES = window.FRANCO_LOCALES;
+  var pais = new URLSearchParams(location.search).get("pais") || "";
+  var loc = (LOCALES && LOCALES[pais]) || (LOCALES && LOCALES[CFG.defaultCountry]);
+  if (!loc) return;
+  var T = window.FRANCO_TEXT(loc), EN = /^en/.test(loc.lang), P = loc.pricing, pro = P.basico;
+  var co = P.currency === "COP";
+  var extraN = co ? 10000 : 5, base = P.amounts.pro;
+  var fmt = function (n) { return co ? "$" + n.toLocaleString("es-CO").replace(/,/g, ".") + (EN ? "" : " COP") : (EN ? "$" + n : "$" + n + " USD"); };
+  var extra = P.extra || fmt(extraN);
+  var pais_txt = loc.countryLabel || loc.name;
+  var waTxt = T.wa.basic.replace("{country}", pais_txt);
+  if (loc.code === "intl") waTxt = waTxt.replace(/ \(\{country\}\)/, "").replace(/ \(.*?\)$/, "");
+  var wa = "https://wa.me/" + CFG.whatsappNumber + "?text=" + encodeURIComponent(waTxt);
+  var demo = "/demo.html?pais=" + loc.code;
+  var esc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+  document.documentElement.lang = loc.hreflang || loc.lang;
+  document.getElementById("inicio").href = "/" + loc.code + "/";
+  document.getElementById("volver").href = "/" + loc.code + "/#precio";
+  if (EN) { document.getElementById("entrar").textContent = "Sign in"; document.getElementById("volver").textContent = "‹ Plans"; }
+
+  var proP = P.pro;
+  var X = EN ? {
+    titulo: "Basic plan — Franco IA", eti: "Basic plan", h1: "Your WhatsApp, answering on its own",
+    sub: "For businesses where one person handles the schedule: the assistant replies, books and confirms appointments while you work.",
+    mes: pro.period, anual: "Pay for the year: ", gratis: "1 month free", quiero: "Get the Basic plan", verDemo: "Try the demo",
+    nota: "Setup included · No contract · No extra charges per message",
+    incluye: "What's included",
+    items: [
+      ["💬", "Works on your existing number", "Your customers keep writing to the same WhatsApp. The assistant replies right away with prices, hours, location and services, at any time of day."],
+      ["📅", "Appointments in your Google Calendar", "It only offers free slots from your calendar, creates the appointment and avoids double bookings. Your calendar reminds you an hour before each one."],
+      ["👤", "One staff member or calendar", "Ideal if you work on your own or everyone shares the same schedule."],
+      ["⚙️", "Owner menu: promotions and days off", "From your WhatsApp or your web panel you add promotions, close days, change services, prices and hours."],
+      ["🖥", "Web panel and booking page", "Manage everything from your phone or computer, and share your own booking link on Instagram and Google."],
+      ["✅", "No extra charges per message, cancel anytime", "The monthly price includes the assistant's replies. No contract."]],
+    prosT: "Basic or Pro?",
+    filas: [["Staff members or calendars", "Basic: 1 · Pro: up to 5"], ["Appointment reminders", "Pro"], ["Updates to your customers anytime", "Pro"], ["Monthly report", "Pro"]],
+    reglas: [
+      ["Start with Basic: ", "if your team grows, switch to Pro whenever you want. The change applies from your next payment and your setup stays as it is."],
+      ["Pay for the year: ", "you get one month free."]],
+    ejemplo: function () { return "The Pro plan costs " + proP.price + " " + proP.period + "."; }, verPro: "See the Pro plan ›",
+    faqT: "Frequently asked questions",
+    faq: [
+      ["Do I need a new number?", "No. The assistant works on your business WhatsApp number."],
+      ["Can I keep answering myself?", "Yes. Your WhatsApp stays on your phone; when you reply to a customer, the assistant steps aside."],
+      ["Are there charges per message?", "No. The monthly price includes the assistant's replies to your customers."],
+      ["Is there a contract?", "No. You can cancel whenever you want."]],
+    final: "Ready for your WhatsApp to answer on its own?", pie: "Franco IA · Prices in " + (co ? "Colombian pesos" : "U.S. dollars") + (co ? "" : ", plus your local taxes")
+  } : {
+    titulo: "Plan Básico — Franco IA", eti: "Plan Básico", h1: "Tu WhatsApp, atendiendo solo",
+    sub: "Para negocios donde una sola persona maneja la agenda: el asistente responde, agenda y confirma citas mientras tú trabajas.",
+    mes: pro.period, anual: "Pago anual: ", gratis: "1 mes gratis", quiero: "Quiero el plan Básico", verDemo: "Probar la demo",
+    nota: "Configuración incluida · Sin permanencia · Sin cobros aparte por mensajes",
+    incluye: "Lo que incluye",
+    items: [
+      ["💬", "Atención en tu mismo número", "Tus clientes siguen escribiendo al mismo WhatsApp. El asistente responde al instante precios, horarios, ubicación y servicios, a cualquier hora."],
+      ["📅", "Citas en tu Google Calendar", "Ofrece solo los horarios libres de tu calendario, crea la cita y evita que se crucen. Tu calendario te avisa una hora antes de cada una."],
+      ["👤", "Un profesional o agenda", "Ideal si atiendes tú solo o si todos comparten la misma agenda."],
+      ["⚙️", "Menú del dueño: promociones y días cerrados", "Desde tu WhatsApp o tu panel web pones promociones, cierras días y cambias servicios, precios y horarios."],
+      ["🖥", "Panel web y página de reservas", "Maneja todo desde tu celular o computador, y comparte tu propio enlace de reservas en Instagram y Google."],
+      ["✅", "Sin cobros aparte por mensajes y sin permanencia", "El valor del plan incluye las respuestas del asistente. Cancelas cuando quieras."]],
+    prosT: "¿Básico o Pro?",
+    filas: [["Profesionales o agendas", "Básico: 1 · Pro: hasta 5"], ["Recordatorios de cita", "Pro"], ["Avisos a tus clientes en cualquier momento", "Pro"], ["Reporte mensual", "Pro"]],
+    reglas: [
+      ["Empieza con el Básico: ", "si tu equipo crece, te pasas al Pro cuando quieras. El cambio aplica desde tu siguiente pago y tu configuración se mantiene."],
+      ["Si pagas el año: ", "te regalamos un mes."]],
+    ejemplo: function () { return "El Plan Pro cuesta " + proP.price + " " + proP.period + "."; }, verPro: "Ver el plan Pro ›",
+    faqT: "Preguntas frecuentes",
+    faq: [
+      ["¿Necesito un número nuevo?", "No. El asistente funciona en el número de WhatsApp de tu negocio."],
+      ["¿Puedo seguir respondiendo yo?", "Sí. Tu WhatsApp sigue en tu celular; cuando le respondes a un cliente, el asistente se hace a un lado."],
+      ["¿Hay cobros por mensaje?", "No. El valor del plan incluye las respuestas del asistente a tus clientes."],
+      ["¿Tiene permanencia?", "No. Cancelas cuando quieras."]],
+    final: "¿Listo para que tu WhatsApp atienda solo?", pie: "Franco IA · Precios en " + (co ? "pesos colombianos" : "dólares estadounidenses") + (co ? "" : ", más los impuestos de tu país")
+  };
+  document.title = X.titulo;
+  var h = "";
+  h += '<section class="hero"><span class="eti">' + esc(X.eti) + '</span><h1>' + esc(X.h1) + '</h1><p class="sub">' + esc(X.sub) + '</p>' +
+    '<p class="precio">' + esc(pro.price) + ' <small>' + esc(X.mes) + '</small></p>' +
+    '<span class="anual">🎁 ' + esc(X.anual) + '<strong>' + esc(pro.annualPrice) + '</strong> <s>' + esc(pro.annualFull) + '</s> · ' + esc(X.gratis) + '</span><br>' +
+    '<a class="btn" href="' + wa + '">' + esc(X.quiero) + '</a><a class="btn sec" href="' + demo + '">' + esc(X.verDemo) + '</a>' +
+    '<p class="nota">' + esc(X.nota) + '</p></section>';
+  h += '<section class="sec-bg"><div class="bloque"><h2>' + esc(X.incluye) + '</h2><div class="grid">' +
+    X.items.map(function (i) { return '<div class="card"><div class="ico" aria-hidden="true">' + i[0] + '</div><h3>' + esc(i[1]) + '</h3><p>' + esc(i[2]) + '</p></div>'; }).join("") + '</div></div></section>';
+  h += '<section class="bloque" id="comparar"><h2>' + esc(X.prosT) + '</h2><div class="pros"><table class="tabla" style="background:#F5F5F7">' +
+    X.filas.map(function (f) { return '<tr><td>' + esc(f[0]) + '</td><td>' + esc(f[1]) + '</td></tr>'; }).join("") + '</table>' +
+    '<div class="reglas">' + X.reglas.map(function (r) { return '<div class="regla" style="background:#F5F5F7"><strong>' + esc(r[0]) + '</strong>' + esc(r[1]) + '</div>'; }).join("") + '</div>' +
+    '<p class="ejemplo">' + esc(X.ejemplo()) + ' <a href="/plan-pro.html?pais=' + loc.code + '" style="color:#0A7D38;font-weight:600">' + esc(X.verPro) + '</a></p></div></section>';
+  h += '<section class="bloque" style="padding-top:0"><h2>' + esc(X.faqT) + '</h2><div class="pros">' +
+    X.faq.map(function (f) { return '<details><summary>' + esc(f[0]) + '</summary><p>' + esc(f[1]) + '</p></details>'; }).join("") + '</div></section>';
+  h += '<section class="final sec-bg"><h2>' + esc(X.final) + '</h2><a class="btn" href="' + wa + '">' + esc(X.quiero) + '</a></section>';
+  document.getElementById("app").innerHTML = h;
+  document.getElementById("pie").textContent = X.pie;
+})();
+</script>
+</body>
+</html>
