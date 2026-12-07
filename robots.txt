@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /pagar.html
 Disallow: /conectar.html
+Disallow: /checkout.html
 
 Sitemap: https://francoia.com/sitemap.xml

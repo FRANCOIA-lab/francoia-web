@@ -41,36 +41,36 @@ footer{background:#F5F5F7}
 </style>
 </head>
 <body>
-<header><div class="nav"><a class="brand" href="/"><span class="logo" role="img" aria-label="Logo de Franco IA"></span>FRANCO IA</a><a class="back" href="/">Volver al inicio</a></div></header>
+<header><div class="nav"><a class="brand" href="/"><span class="logo" role="img" aria-label="Logo de Franco IA"></span>FRANCO IA</a><a class="back" href="/" data-t="back">Volver al inicio</a></div></header>
 <main>
-<h1>Conecta tu negocio.</h1>
-<p>Tres pasos y tu asistente queda listo. Tu WhatsApp sigue funcionando normal en tu celular.</p>
+<h1 data-t="h1">Conecta tu negocio.</h1>
+<p data-t="intro">Tres pasos y tu asistente queda listo. Tu WhatsApp sigue funcionando normal en tu celular.</p>
 
 <section class="paso">
-<h2>1. Tu WhatsApp Business</h2>
-<p>Meta te pedirá entrar con el <strong>Facebook que ya usas</strong>. No crees uno nuevo: Meta suele bloquear las cuentas recién creadas. Es solo para confirmar que el número es tuyo: Franco IA nunca ve tu contraseña ni publica nada, y se hace una sola vez.</p>
-<p class="nota">¿No tienes Facebook? <a href="https://wa.me/573106272323?text=asesor">Escríbenos</a> y te acompañamos a conectarlo.</p>
-<p>Luego Meta te mostrará un código para escanear con tu WhatsApp Business actualizado. Por eso es mejor abrir esta página en un computador u otro celular.</p>
-<p class="nota">Si Meta te pide agregar un método de pago o una tarjeta, toca <strong>Omitir</strong>. Ese paso lo hace Franco IA por ti.</p>
-<button class="btn" id="btn-wa" type="button" disabled>Conectar mi WhatsApp</button>
-<p class="estado" id="estado-wa" role="status">Cargando…</p>
+<h2 data-t="s1">1. Tu WhatsApp Business</h2>
+<p data-th="s1a">Meta te pedirá entrar con el <strong>Facebook que ya usas</strong>. No crees uno nuevo: Meta suele bloquear las cuentas recién creadas. Es solo para confirmar que el número es tuyo: Franco IA nunca ve tu contraseña ni publica nada, y se hace una sola vez.</p>
+<p class="nota" data-th="s1b">¿No tienes Facebook? <a href="https://wa.me/573106272323?text=asesor">Escríbenos</a> y te acompañamos a conectarlo.</p>
+<p data-t="s1c">Luego Meta te mostrará un código para escanear con tu WhatsApp Business actualizado. Por eso es mejor abrir esta página en un computador u otro celular.</p>
+<p class="nota" data-th="s1d">Si Meta te pide agregar un método de pago o una tarjeta, toca <strong>Omitir</strong>. Ese paso lo hace Franco IA por ti.</p>
+<button class="btn" id="btn-wa" type="button" disabled data-t="btnWa">Conectar mi WhatsApp</button>
+<p class="estado" id="estado-wa" role="status"></p>
 </section>
 
 <section class="paso">
-<h2>2. Tu Google Calendar</h2>
-<p>Así el asistente solo ofrece tus horarios libres y agenda las citas por ti.</p>
-<button class="btn" id="btn-google" type="button">Conectar mi calendario</button>
+<h2 data-t="s2">2. Tu Google Calendar</h2>
+<p data-t="s2a">Así el asistente solo ofrece tus horarios libres y agenda las citas por ti.</p>
+<button class="btn" id="btn-google" type="button" data-t="btnGoogle">Conectar mi calendario</button>
 <p class="estado" id="estado-google" role="status"></p>
-<p class="nota">Mientras Google termina de verificar a Franco IA, puede mostrarte un aviso de app no verificada. Para seguir, toca «Configuración avanzada» y luego «Ir a francoia.com».</p>
+<p class="nota" data-t="s2b">Mientras Google termina de verificar a Franco IA, puede mostrarte un aviso de app no verificada. Para seguir, toca «Configuración avanzada» y luego «Ir a francoia.com».</p>
 </section>
 
 <section class="paso">
-<h2>3. Vuelve a WhatsApp</h2>
-<p>Cuando conectes los dos, te escribimos al chat de Franco IA con 7 preguntas cortas: servicios, precios, horarios y dirección. Al terminar, tu asistente queda listo para que lo pruebes.</p>
-<a class="btn" id="btn-precios" href="https://wa.me/573106272323">Volver a WhatsApp</a>
+<h2 data-t="s3">3. Vuelve a WhatsApp</h2>
+<p data-t="s3a">Cuando conectes los dos, te escribimos al chat de Franco IA con 7 preguntas cortas: servicios, precios, horarios y dirección. Al terminar, tu asistente queda listo para que lo pruebes.</p>
+<a class="btn" id="btn-precios" href="https://wa.me/573106272323" data-t="btnBack">Volver a WhatsApp</a>
 </section>
 </main>
-<footer><div class="foot"><span>Franco IA · Medellín, Colombia · admin@francoia.com</span><span style="display:flex;gap:20px"><a href="terminos.html">Términos y condiciones</a><a href="politica-datos.html">Política de datos</a></span></div></footer>
+<footer><div class="foot"><span>Franco IA · Medellín, Colombia · admin@francoia.com</span><span style="display:flex;gap:20px"><a id="lnk-terms" href="/terminos.html">Términos y condiciones</a><a id="lnk-privacy" href="/politica-datos.html">Política de datos</a></span></div></footer>
 <script>
 (function(){
 var FN='https://xbtzxugiyhmwgsomlnmh.supabase.co/functions/v1/conectar';
@@ -85,12 +85,35 @@ var params=new URLSearchParams(location.search);
 var sesion=leer('fia_sesion')||nuevoId(); guardar('fia_sesion',sesion);
 var negocio=(params.get('n')||leer('fia_negocio')||'').slice(0,80); if(negocio)guardar('fia_negocio',negocio);
 var ficha=(params.get('n')?(params.get('t')||''):(leer('fia_t')||'')).slice(0,80); guardar('fia_t',ficha);
+var EN={back:'Back to home',h1:'Connect your business.',intro:'Three steps and your assistant is ready. Your WhatsApp keeps working as usual on your phone.',
+s1:'1. Your WhatsApp Business',
+s1a:'Meta will ask you to log in with the <strong>Facebook account you already use</strong>. Don’t create a new one: Meta often blocks brand-new accounts. It’s only to confirm the number is yours: Franco IA never sees your password or posts anything, and you only do it once.',
+s1b:'No Facebook account? <a href="https://wa.me/573106272323?text=advisor">Message us</a> and we’ll help you connect.',
+s1c:'Meta will then show you a code to scan with your up-to-date WhatsApp Business app. That’s why it’s best to open this page on a computer or another phone.',
+s1d:'If Meta asks you to add a payment method or card, tap <strong>Skip</strong>. Franco IA takes care of that step for you.',
+btnWa:'Connect my WhatsApp',s2:'2. Your Google Calendar',s2a:'This way the assistant only offers your free times and books appointments for you.',btnGoogle:'Connect my calendar',
+s2b:'While Google finishes verifying Franco IA, you may see an “unverified app” notice. To continue, tap “Advanced” and then “Go to francoia.com”.',
+s3:'3. Back to WhatsApp',s3a:'Once both are connected, we’ll message you in the Franco IA chat with 7 short questions: services, prices, hours and address. When you’re done, your assistant is ready for you to test.',btnBack:'Back to WhatsApp',
+terms:'Terms of Service',privacy:'Privacy Policy',
+waDone:'Hi, I’ve connected my business.',code:'Code',waOk:'WhatsApp connected',calOk:'Calendar connected.',cancel:'The connection was cancelled. You can try again.',metaErr:'Meta reported an error. Please try again.',saving:'Saving the connection…',saveErr:'We couldn’t save the connection.',offline:'No connection. Please try again.',loading:'Still loading. Try again in a few seconds.',follow:'Follow the steps in the Meta window…',noData:'We didn’t receive your account details. Please try again.',notDone:'The connection wasn’t completed. Please try again.',metaLoad:'Couldn’t load Meta. Check your connection or turn off blockers.',gDenied:'Google permission wasn’t granted. You can try again.',gMismatch:'The connection doesn’t match this page. Please try again.',load:'Loading…'};
+var ES={waDone:'Hola, ya conecté mi negocio.',code:'Código',waOk:'WhatsApp conectado',calOk:'Calendario conectado.',cancel:'Se canceló la conexión. Puedes intentarlo de nuevo.',metaErr:'Meta reportó un error. Intenta de nuevo.',saving:'Guardando la conexión…',saveErr:'No se pudo guardar la conexión.',offline:'Sin conexión. Intenta de nuevo.',loading:'Aún está cargando. Intenta en unos segundos.',follow:'Sigue los pasos en la ventana de Meta…',noData:'No recibimos los datos de tu cuenta. Intenta de nuevo.',notDone:'No se completó la conexión. Intenta de nuevo.',metaLoad:'No se pudo cargar Meta. Revisa tu conexión o desactiva bloqueadores.',gDenied:'No se dio el permiso de Google. Puedes intentarlo de nuevo.',gMismatch:'La conexión no coincide con esta página. Intenta de nuevo.',load:'Cargando…'};
+var qLang=(new URLSearchParams(location.search).get('lang')||'').toLowerCase();
+if(qLang==='en'||qLang==='es')guardar('fia_lang',qLang);
+var LANG=leer('fia_lang')||((navigator.language||'es').toLowerCase().indexOf('en')===0?'en':'es');
+var S=LANG==='en'?EN:ES;
+if(LANG==='en'){
+  document.documentElement.lang='en'; document.title='Connect your business — Franco IA';
+  [].forEach.call(document.querySelectorAll('[data-t]'),function(el){var v=EN[el.getAttribute('data-t')];if(v)el.textContent=v;});
+  [].forEach.call(document.querySelectorAll('[data-th]'),function(el){var v=EN[el.getAttribute('data-th')];if(v)el.innerHTML=v;});
+  $('lnk-terms').textContent=EN.terms;$('lnk-terms').href='/en/terms.html';$('lnk-privacy').textContent=EN.privacy;$('lnk-privacy').href='/en/privacy.html';
+}
+var okWa='fia_wa_ok_'+negocio, okGo='fia_google_ok_'+negocio;
 function estado(id,texto,clase){var e=$(id);e.textContent=texto;e.className='estado'+(clase?' '+clase:'');}
 function enviar(datos){datos.sesion=sesion;datos.negocio=negocio;datos.t=ficha;return fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(datos)}).then(function(r){return r.json();});}
-var precios='Hola, ya conecté mi negocio.'+(negocio?' Código: '+negocio:'');
+var precios=S.waDone+(negocio?' '+S.code+': '+negocio:'');
 $('btn-precios').href='https://wa.me/573106272323?text='+encodeURIComponent(precios);
-if(leer('fia_wa_ok')){estado('estado-wa','WhatsApp conectado.','ok');}
-if(leer('fia_google_ok')){estado('estado-google','Calendario conectado.','ok');}
+if(leer(okWa)){estado('estado-wa',S.waOk+'.','ok');}else{estado('estado-wa',S.load);}
+if(leer(okGo)){estado('estado-google',S.calOk,'ok');}
 
 // ----- WhatsApp: registro integrado de Meta (coexistencia) -----
 var waba=null, numero=null, codigo=null, enviado=false;
@@ -99,32 +122,32 @@ window.addEventListener('message',function(ev){
   var d; try{d=JSON.parse(ev.data);}catch(e){return;}
   if(!d||d.type!=='WA_EMBEDDED_SIGNUP')return;
   if(String(d.event).indexOf('FINISH')===0){waba=d.data&&d.data.waba_id;numero=d.data&&d.data.phone_number_id;terminarWA();}
-  else if(d.event==='CANCEL'){estado('estado-wa','Se canceló la conexión. Puedes intentarlo de nuevo.','error');$('btn-wa').disabled=false;}
-  else if(d.event==='ERROR'){estado('estado-wa','Meta reportó un error. Intenta de nuevo.','error');$('btn-wa').disabled=false;}
+  else if(d.event==='CANCEL'){estado('estado-wa',S.cancel,'error');$('btn-wa').disabled=false;}
+  else if(d.event==='ERROR'){estado('estado-wa',S.metaErr,'error');$('btn-wa').disabled=false;}
 });
 function terminarWA(){
   if(enviado||!codigo||!waba)return; enviado=true;
-  estado('estado-wa','Guardando la conexión…');
+  estado('estado-wa',S.saving);
   enviar({accion:'whatsapp',code:codigo,waba_id:waba,phone_number_id:numero}).then(function(r){
-    if(r&&r.ok){guardar('fia_wa_ok','1');estado('estado-wa','WhatsApp conectado'+(r.telefono?' ('+r.telefono+')':'')+'.','ok');}
-    else{enviado=false;estado('estado-wa',(r&&r.error)||'No se pudo guardar la conexión.','error');$('btn-wa').disabled=false;}
-  }).catch(function(){enviado=false;estado('estado-wa','Sin conexión. Intenta de nuevo.','error');$('btn-wa').disabled=false;});
+    if(r&&r.ok){guardar(okWa,'1');estado('estado-wa',S.waOk+(r.telefono?' ('+r.telefono+')':'')+'.','ok');}
+    else{enviado=false;estado('estado-wa',(r&&r.error)||S.saveErr,'error');$('btn-wa').disabled=false;}
+  }).catch(function(){enviado=false;estado('estado-wa',S.offline,'error');$('btn-wa').disabled=false;});
 }
 window.fbAsyncInit=function(){
   FB.init({appId:APP_ID,autoLogAppEvents:true,xfbml:false,version:'v25.0'});
-  $('btn-wa').disabled=false; if(!leer('fia_wa_ok'))estado('estado-wa','');
+  $('btn-wa').disabled=false; if(!leer(okWa))estado('estado-wa','');
 };
 $('btn-wa').addEventListener('click',function(){
-  if(!window.FB){estado('estado-wa','Aún está cargando. Intenta en unos segundos.','error');return;}
-  $('btn-wa').disabled=true; estado('estado-wa','Sigue los pasos en la ventana de Meta…');
+  if(!window.FB){estado('estado-wa',S.loading,'error');return;}
+  $('btn-wa').disabled=true; estado('estado-wa',S.follow);
   FB.login(function(resp){
     if(resp&&resp.authResponse&&resp.authResponse.code){codigo=resp.authResponse.code;
-      if(waba)terminarWA(); else setTimeout(function(){if(!waba&&!enviado){estado('estado-wa','No recibimos los datos de tu cuenta. Intenta de nuevo.','error');$('btn-wa').disabled=false;}},15000);}
-    else{$('btn-wa').disabled=false; if(!waba)estado('estado-wa','No se completó la conexión. Intenta de nuevo.','error');}
+      if(waba)terminarWA(); else setTimeout(function(){if(!waba&&!enviado){estado('estado-wa',S.noData,'error');$('btn-wa').disabled=false;}},15000);}
+    else{$('btn-wa').disabled=false; if(!waba)estado('estado-wa',S.notDone,'error');}
   },{config_id:CONFIG_ID,response_type:'code',override_default_response_type:true,extras:{setup:{},featureType:'whatsapp_business_app_onboarding',sessionInfoVersion:'3'}});
 });
-var s=document.createElement('script');s.async=true;s.defer=true;s.crossOrigin='anonymous';s.src='https://connect.facebook.net/es_LA/sdk.js';
-s.onerror=function(){estado('estado-wa','No se pudo cargar Meta. Revisa tu conexión o desactiva bloqueadores.','error');};
+var s=document.createElement('script');s.async=true;s.defer=true;s.crossOrigin='anonymous';s.src='https://connect.facebook.net/'+(LANG==='en'?'en_US':'es_LA')+'/sdk.js';
+s.onerror=function(){estado('estado-wa',S.metaLoad,'error');};
 document.body.appendChild(s);
 
 // ----- Google Calendar -----
@@ -135,15 +158,15 @@ $('btn-google').addEventListener('click',function(){
 });
 var gcode=params.get('code'), gstate=params.get('state'), gerror=params.get('error');
 if(gcode||gerror){history.replaceState(null,'',location.pathname+(negocio?'?n='+encodeURIComponent(negocio)+(ficha?'&t='+encodeURIComponent(ficha):''):''));}
-if(gerror){estado('estado-google','No se dio el permiso de Google. Puedes intentarlo de nuevo.','error');}
+if(gerror){estado('estado-google',S.gDenied,'error');}
 else if(gcode){
-  if(gstate!==sesion){estado('estado-google','La conexión no coincide con esta página. Intenta de nuevo.','error');}
-  else{estado('estado-google','Guardando la conexión…');$('btn-google').disabled=true;
+  if(gstate!==sesion){estado('estado-google',S.gMismatch,'error');}
+  else{estado('estado-google',S.saving);$('btn-google').disabled=true;
     enviar({accion:'google',code:gcode}).then(function(r){
-      if(r&&r.ok){guardar('fia_google_ok','1');estado('estado-google','Calendario conectado.','ok');}
-      else{estado('estado-google',(r&&r.error)||'No se pudo guardar la conexión.','error');}
+      if(r&&r.ok){guardar(okGo,'1');estado('estado-google',S.calOk,'ok');}
+      else{estado('estado-google',(r&&r.error)||S.saveErr,'error');}
       $('btn-google').disabled=false;
-    }).catch(function(){estado('estado-google','Sin conexión. Intenta de nuevo.','error');$('btn-google').disabled=false;});}
+    }).catch(function(){estado('estado-google',S.offline,'error');$('btn-google').disabled=false;});}
 }
 })();
 </script>

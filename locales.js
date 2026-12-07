@@ -13,7 +13,7 @@ var CONFIG = {
   defaultCountry: 'intl',
   order: ['co', 'mx', 'cl', 'uy', 'cr', 'pa', 'latam', 'us', 'us-es', 'intl'],
   // Aún no vendemos donde la ley exige un representante legal local (UE/EEE por el RGPD art. 27, Reino Unido, Suiza y Perú) ni en Venezuela.
-  blockedRegions: ['pe', 've', 'gb', 'ie', 'es', 'it', 'fr', 'de', 'pt', 'nl', 'be', 'at', 'ch', 'se', 'dk', 'fi', 'no', 'is', 'li', 'lu', 'pl', 'cz', 'sk', 'hu', 'ro', 'bg', 'gr', 'hr', 'si', 'ee', 'lv', 'lt', 'mt', 'cy'],
+  blockedRegions: ['pe', 've', 'ni', 'cu', 'gb', 'ie', 'es', 'it', 'fr', 'de', 'pt', 'nl', 'be', 'at', 'ch', 'se', 'dk', 'fi', 'no', 'is', 'li', 'lu', 'pl', 'cz', 'sk', 'hu', 'ro', 'bg', 'gr', 'hr', 'si', 'ee', 'lv', 'lt', 'mt', 'cy'],
   nicheOrder: ['barberia', 'unas', 'belleza', 'relajacion'],
   nicheMeta: {
     barberia: { color: '#2B3A55', icon: 'M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12' },
@@ -28,7 +28,7 @@ var CONFIG = {
     uy: ['America/Montevideo'],
     cr: ['America/Costa_Rica'],
     pa: ['America/Panama'],
-    latam: ['America/Argentina/Buenos_Aires', 'America/Argentina/Cordoba', 'America/Argentina/Salta', 'America/Argentina/Jujuy', 'America/Argentina/Tucuman', 'America/Argentina/Catamarca', 'America/Argentina/La_Rioja', 'America/Argentina/San_Juan', 'America/Argentina/Mendoza', 'America/Argentina/San_Luis', 'America/Argentina/Rio_Gallegos', 'America/Argentina/Ushuaia', 'America/Buenos_Aires', 'America/Guayaquil', 'Pacific/Galapagos', 'America/La_Paz', 'America/Asuncion', 'America/Guatemala', 'America/Tegucigalpa', 'America/El_Salvador', 'America/Managua', 'America/Santo_Domingo', 'America/Havana', 'Africa/Malabo'],
+    latam: ['America/Argentina/Buenos_Aires', 'America/Argentina/Cordoba', 'America/Argentina/Salta', 'America/Argentina/Jujuy', 'America/Argentina/Tucuman', 'America/Argentina/Catamarca', 'America/Argentina/La_Rioja', 'America/Argentina/San_Juan', 'America/Argentina/Mendoza', 'America/Argentina/San_Luis', 'America/Argentina/Rio_Gallegos', 'America/Argentina/Ushuaia', 'America/Buenos_Aires', 'America/Guayaquil', 'Pacific/Galapagos', 'America/La_Paz', 'America/Asuncion', 'America/Guatemala', 'America/Tegucigalpa', 'America/El_Salvador', 'America/Santo_Domingo'],
     'us-es': ['America/Puerto_Rico'],
     us: ['America/New_York', 'America/Chicago', 'America/Denver', 'America/Los_Angeles', 'America/Phoenix', 'America/Anchorage', 'Pacific/Honolulu', 'America/Detroit', 'America/Indiana/Indianapolis', 'America/Kentucky/Louisville', 'America/Boise', 'America/Juneau', 'America/Adak', 'America/Indiana/Knox', 'America/Menominee', 'America/North_Dakota/Center']
   },
@@ -169,13 +169,13 @@ function usUSDen() {
 
 /* ---------- Pagos ---------- */
 var PADDLE = {
-  es: { gateway: 'Paddle', title: 'Pagos seguros con Paddle', description: 'Cada mes te enviamos por WhatsApp tu link de pago. Lo procesa <strong>Paddle</strong>, nuestro distribuidor autorizado (Merchant of Record): Franco IA nunca ve ni guarda los datos de tu tarjeta. Apenas se aprueba el pago, tu plan se renueva solo.', chips: ['Tarjeta débito o crédito', 'Apple Pay', 'Google Pay'], note: 'Sin permanencia: cancelas cuando quieras y no se te vuelve a cobrar.' },
-  'en-US': { gateway: 'Paddle', title: 'Secure payments with Paddle', description: 'Each month we send your payment link on WhatsApp. Payments are processed by <strong>Paddle</strong>, our authorized reseller and Merchant of Record: Franco IA never sees or stores your card details. As soon as the payment goes through, your plan renews automatically.', chips: ['Debit or credit card', 'Apple Pay', 'Google Pay'], note: 'No contract: cancel anytime and you won’t be charged again.' },
+  es: { gateway: 'Paddle', title: 'Pagos seguros con Paddle', description: 'Pagas el primer periodo con el link seguro que te enviamos por WhatsApp. Lo procesa <strong>Paddle</strong>, nuestro distribuidor autorizado (Merchant of Record): Franco IA nunca ve ni guarda los datos de tu tarjeta. Después, Paddle renueva tu plan automáticamente cada mes o cada año con el mismo medio de pago, y te avisamos antes de cada cobro.', chips: ['Tarjeta débito o crédito', 'PayPal', 'Apple Pay', 'Google Pay'], note: 'Sin permanencia: cancelas cuando quieras y no se te vuelve a cobrar.' },
+  'en-US': { gateway: 'Paddle', title: 'Secure payments with Paddle', description: 'You pay for your first period through the secure link we send you on WhatsApp. Payments are processed by <strong>Paddle</strong>, our authorized reseller and Merchant of Record: Franco IA never sees or stores your card details. After that, Paddle renews your plan automatically every month or year with the same payment method, and we remind you before each charge.', chips: ['Debit or credit card', 'PayPal', 'Apple Pay', 'Google Pay'], note: 'No contract: cancel anytime and you won’t be charged again.' },
 
 };
 function faqPayPaddle(lang, country) {
-  if (lang === 'es') return 'Pagas el primer mes cuando tu asistente ya está configurado y lo probaste, justo antes de encenderlo para tus clientes. Después, cada mes te enviamos por WhatsApp un link de pago seguro de Paddle: pagas con tarjeta débito o crédito, Apple Pay o Google Pay y tu plan se renueva solo. Los impuestos aplicables en ' + country + ' se calculan al pagar.';
-  return 'You pay for the first month once your assistant is set up and you’ve tested it, right before it goes live for your customers. After that, each month we send you a secure Paddle payment link on WhatsApp: pay with a debit or credit card, Apple Pay or Google Pay and your plan renews automatically. Any applicable sales tax is calculated at checkout.';
+  if (lang === 'es') return 'Pagas el primer mes cuando tu asistente ya está configurado y lo probaste, justo antes de encenderlo para tus clientes. Lo pagas con un link seguro de Paddle que te enviamos por WhatsApp (tarjeta débito o crédito, PayPal, Apple Pay o Google Pay). Después, Paddle renueva tu plan automáticamente cada mes o cada año, y te avisamos antes de cada cobro. Los impuestos aplicables en ' + country + ' se calculan al pagar.';
+  return 'You pay for the first month once your assistant is set up and you’ve tested it, right before it goes live for your customers. You pay through a secure Paddle link we send you on WhatsApp (debit or credit card, PayPal, Apple Pay or Google Pay). After that, Paddle renews your plan automatically every month or year, and we remind you before each charge. Any applicable sales tax is calculated at checkout.';
 }
 
 /* ---------- Demo (conversación de ejemplo por país) ---------- */
@@ -283,7 +283,7 @@ function langs() {
 }
 
 function blockedZone(tz) {
-  return /^Europe\//.test(tz) || ['Atlantic/Canary', 'Atlantic/Azores', 'Atlantic/Madeira', 'Atlantic/Reykjavik', 'Atlantic/Faroe', 'Africa/Ceuta', 'America/Lima', 'America/Caracas'].indexOf(tz) !== -1;
+  return /^Europe\//.test(tz) || ['Atlantic/Canary', 'Atlantic/Azores', 'Atlantic/Madeira', 'Atlantic/Reykjavik', 'Atlantic/Faroe', 'Africa/Ceuta', 'America/Lima', 'America/Caracas', 'America/Managua', 'America/Havana'].indexOf(tz) !== -1;
 }
 
 /* Devuelve el código del país, o 'blocked' si es un país donde aún no vendemos. */
@@ -316,6 +316,7 @@ function detectCountry() {
     if (lang === 'es') {
       if (region === 'us') return 'us-es';
       if (LOCALES[region] && LOCALES[region].lang === 'es') return region;
+      if (region === 'gq') return 'intl';
       return 'latam';
     }
     if (lang === 'it') return 'blocked';

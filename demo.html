@@ -156,7 +156,8 @@ function start(){
   $('fia-title').textContent=n;
   $('fia-start').textContent=D.again;
   $('fia-cta').textContent=fill(D.want,{name:n});
-  $('fia-cta').href='https://wa.me/'+CFG.whatsappNumber+'?text='+encodeURIComponent(fill(T.wa.demo,{name:n,country:loc.countryLabel||loc.name}));
+  var waT=T.wa.demo; if(loc.code==='intl') waT=waT.replace(/ \(\{country\}\)/,'');
+  $('fia-cta').href='https://wa.me/'+CFG.whatsappNumber+'?text='+encodeURIComponent(fill(waT,{name:n,country:loc.countryLabel||loc.name}));
   function tick(){
     if(run!==state.run)return;i++;
     if(i>=all.length){$('fia-done').style.display='flex';return;}
