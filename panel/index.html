@@ -26,6 +26,7 @@ nav button[aria-selected=true]{color:#1D1D1F;font-weight:600;border-bottom-color
 main{max-width:720px;margin:0 auto;padding:18px 16px 100px}
 .card{background:#fff;border-radius:18px;padding:18px;margin-bottom:14px}
 .card h2{font-size:17px;font-weight:600;margin-bottom:10px}
+.card.destacada{border:1.5px solid #0A7D38}
 .nota{font-size:14px;color:#6E6E73}
 .fila{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #F0F0F2}
 .fila:first-of-type{border-top:none}
@@ -34,7 +35,7 @@ main{max-width:720px;margin:0 auto;padding:18px 16px 100px}
 .fila .t2{font-size:14px;color:#6E6E73}
 .hora{font-variant-numeric:tabular-nums;font-weight:600;min-width:74px}
 .dia{font-size:14px;font-weight:600;color:#6E6E73;text-transform:uppercase;letter-spacing:.03em;margin:18px 4px 8px}
-.acc{display:flex;gap:6px;flex:none}
+.acc{display:flex;gap:6px;flex:none;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #D2D2D7;background:#fff;color:#1D1D1F;font:inherit;font-size:14px;font-weight:500;text-decoration:none;cursor:pointer;white-space:nowrap}
 .btn.pri{background:#1D1D1F;border-color:#1D1D1F;color:#fff}
 .btn.ok{background:#0A7D38;border-color:#0A7D38;color:#fff}
@@ -43,26 +44,37 @@ main{max-width:720px;margin:0 auto;padding:18px 16px 100px}
 .ancho{width:100%;min-height:48px;font-size:16px;margin-top:12px}
 label{display:block;font-size:14px;color:#6E6E73;margin:12px 0 6px}
 input,select{width:100%;padding:12px 14px;border:1px solid #D2D2D7;border-radius:12px;font:inherit;font-size:16px;background:#fff;color:#1D1D1F}
+input:focus,select:focus{outline:2px solid #0A7D38;outline-offset:1px}
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .seg{display:flex;background:#F0F0F2;border-radius:12px;padding:3px;margin-bottom:6px}
 .seg button{flex:1;padding:9px;border:none;background:none;border-radius:10px;font:inherit;font-size:14px;cursor:pointer;color:#424245}
 .seg button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.1);font-weight:600;color:#1D1D1F}
 .pasada{opacity:.5}
+.ajeno .t1{color:#6E6E73;font-weight:400}
 .fila.cita{flex-wrap:wrap;row-gap:8px}
 .fila.cita .acc{width:100%;padding-left:86px}
 .fila.cita .acc .btn{flex:1}
-.ajeno .t1{color:#6E6E73;font-weight:400}
 .vacio{color:#6E6E73;font-size:15px;padding:8px 0}
 .aviso{background:#fff;border-radius:18px;padding:22px;margin-top:40px;text-align:center}
 .oculto{display:none!important}
+.error{color:#B3261E;font-size:14px;margin-top:10px}
+.linkbtn{background:none;border:none;color:#0A7D38;font:inherit;font-size:15px;cursor:pointer;margin-top:16px;padding:6px 0}
 #hoja{position:fixed;inset:0;background:rgba(0,0,0,.35);display:flex;align-items:flex-end;justify-content:center;z-index:20}
 #hoja .caja{background:#fff;width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto}
 #hoja .msg{white-space:pre-wrap;font-size:16px;margin-bottom:6px}
 #hoja .msg+.msg{border-top:1px solid #F0F0F2;padding-top:12px;margin-top:12px}
+#hoja h2{font-size:18px;margin-bottom:4px}
 #hoja .botones{display:flex;flex-direction:column;gap:8px;margin-top:14px}
 #hoja .botones .btn{min-height:48px;font-size:16px}
-.chk{display:flex;align-items:center;gap:10px;padding:10px 0;font-size:16px}
-.chk input{width:20px;height:20px}
+.chk{display:flex;align-items:center;gap:10px;padding:10px 0;font-size:16px;margin:0;color:#1D1D1F}
+.chk input{width:20px;height:20px;flex:none}
+.diaH{padding:12px 0;border-top:1px solid #F0F0F2}
+.diaH:first-of-type{border-top:none}
+.diaH .tramo{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin-top:8px}
+.diaH .tramo span{color:#6E6E73;font-size:14px}
+.login{max-width:420px;margin:48px auto 0}
+.login h1{font-size:26px;white-space:normal;margin-bottom:6px}
+.login .card{padding:22px}
 @media (min-width:600px){#hoja{align-items:center}#hoja .caja{border-radius:22px}}
 </style>
 </head>
@@ -77,107 +89,203 @@ input,select{width:100%;padding:12px 14px;border:1px solid #D2D2D7;border-radius
 (() => {
   const BASE = "https://xbtzxugiyhmwgsomlnmh.supabase.co/functions/v1/";
   const T = {
-    es: { citas: "Citas", dias: "Días cerrados", promo: "Promoción", pros: "Profesionales", mas: "Más", on: "Encendido", off: "Pausado", hoy: "Hoy", sem: "7 días", mes: "30 días",
-      sinCitas: "Sin citas.", todoDia: "Todo el día", cancelar: "Cancelar", whatsapp: "WhatsApp", cancelarQ: "¿Cancelar esta cita? Le aviso al cliente por WhatsApp.", reprog: "Cancelar y ofrecerle otra fecha", soloCancel: "Solo cancelar", volver: "Volver", listo: "Listo",
+    es: { citas: "Citas", dias: "Días cerrados", promo: "Promoción", srv: "Servicios", hor: "Horario", pros: "Profesionales", cuenta: "Cuenta", on: "Encendido", off: "Pausado", hoy: "Hoy", sem: "7 días", mes: "30 días",
+      sinCitas: "Sin citas.", todoDia: "Todo el día", cancelar: "Cancelar", whatsapp: "WhatsApp", cambiarPro: "Cambiar profesional", conQuien: "¿Con quién queda la cita?", avisarCliente: "Avisarle al cliente por WhatsApp",
+      msgCambio: "Hola {n}, te escribimos de {neg}: tu cita de {s} del {f} a las {h} ahora será con {p}. ¡Te esperamos!",
+      noHace: "{p} no hace ese servicio.", noTrabaja: "{p} no trabaja a esa hora.", ocupadoPro: "{p} ya tiene algo a esa hora.",
+      cancelarQ: "¿Cancelar esta cita? Le aviso al cliente por WhatsApp.", reprog: "Cancelar y ofrecerle otra fecha", soloCancel: "Solo cancelar", volver: "Volver", listo: "Listo",
       cerrados: "Días cerrados", ninguno: "No tienes días cerrados.", abrir: "Abrir", cerrar1: "Cerrar un día", cerrarV: "Cerrar varios días (vacaciones)", desde: "Desde", hasta: "Hasta", elegir: "Elige un día", cerrarBtn: "Cerrar", conCitas: "¿Y las citas que ya hay esos días?",
       dejar: "Dejarlas", reprogC: "Cancelarlas y ofrecer otra fecha", cancelC: "Cancelarlas y avisar",
-      promoAct: "Promoción activa", sinPromo: "No tienes promoción activa.", quitar: "Quitar", tipoTexto: "Texto libre", tipoPrecio: "Precio especial", textoPromo: "Cómo la verán tus clientes", servicio: "Servicio", precio: "Precio de promoción", diasP: "Qué días", todos: "Todos los días", solo: "Solo los ", vigencia: "Hasta cuándo", solohoy: "Solo hoy", semana: "Esta semana", mesV: "Este mes", siempre: "Hasta que la quite", ponerPromo: "Poner promoción",
-      tusPros: "Tus profesionales", incl: "Tu Plan Pro incluye 5; cada adicional cuesta ", alMes: " al mes.", nuevoPro: "Nombre del nuevo profesional", agregar: "Agregar", editar: "Editar", renombrar: "Cambiar nombre", servicios: "Servicios", quitarP: "Quitar", todosS: "Todos los servicios", guardar: "Guardar", nuevoNombre: "Nuevo nombre",
-      reservas: "Tu página de reservas", copiar: "Copiar enlace", copiado: "¡Copiado!", excl: "Contactos excluidos", exclNota: "El bot no les responde, para que los atiendas tú.", numero: "Número con indicativo", festivos: "Festivos", fAbre: "Horario normal", fDom: "Como domingo", fCierra: "No abro", horario: "Horario",
-      sesion: "Tu enlace venció o no es válido. Escríbele «menú» a tu bot por WhatsApp y abre el enlace nuevo.", error: "No pudimos conectar. Revisa tu internet e inténtalo de nuevo.", google: "No pude leer tu Google Calendar. Revisa que siga conectado.", cargando: "Cargando…", pausarQ: "¿Pausar el bot? No responderá a tus clientes hasta que lo enciendas.", encenderQ: "¿Encender el bot?", pausar: "Pausar", encender: "Encender", min: "min" },
-    en: { citas: "Appointments", dias: "Closed days", promo: "Promotion", pros: "Staff", mas: "More", on: "On", off: "Paused", hoy: "Today", sem: "7 days", mes: "30 days",
-      sinCitas: "No appointments.", todoDia: "All day", cancelar: "Cancel", whatsapp: "WhatsApp", cancelarQ: "Cancel this appointment? I'll let the customer know on WhatsApp.", reprog: "Cancel and offer another date", soloCancel: "Just cancel", volver: "Back", listo: "Done",
+      promoAct: "Promoción activa", sinPromo: "No tienes promoción activa.", quitar: "Quitar", tipoTexto: "Texto libre", tipoPrecio: "Precio especial", textoPromo: "Cómo la verán tus clientes", servicio: "Servicio", precio: "Precio", precioPromo: "Precio de promoción", diasP: "Qué días", todos: "Todos los días", solo: "Solo los ", vigencia: "Hasta cuándo", solohoy: "Solo hoy", semana: "Esta semana", mesV: "Este mes", siempre: "Hasta que la quite", ponerPromo: "Poner promoción", hastaEl: "Hasta el ",
+      tusSrv: "Tus servicios", editar: "Editar", duracion: "Duración (min)", nombreSrv: "Nombre del servicio", agregarSrv: "Agregar servicio", guardar: "Guardar", sinPrecio: "sin precio",
+      abierto: "Abierto", cerradoD: "Cerrado", descanso: "+ Segundo horario (si haces una pausa)", quitarDescanso: "Quitar segundo horario", a: "a", guardarHor: "Guardar horario", horGuardado: "✅ Horario guardado. El asistente ya ofrece citas con este horario; las citas que ya tenías siguen en pie.", horMal: "Revisa el {d}: la hora de cierre debe ser después de la de apertura, y el segundo horario después del primero.", horVacio: "Abre al menos un día.",
+      festivos: "Festivos", fAbre: "Horario normal", fDom: "Como domingo", fCierra: "No abro",
+      tusPros: "Tus profesionales", incl: "Tu Plan Pro incluye 5; cada adicional cuesta ", alMes: " al mes.", nuevoPro: "Nombre del nuevo profesional", agregar: "Agregar", renombrar: "Cambiar nombre", servicios: "Servicios", quitarP: "Quitar", todosS: "Todos los servicios", nuevoNombre: "Nuevo nombre",
+      plan: "Tu plan", basico: "Plan Básico", pro: "Plan Pro", pagadoHasta: "Pagado hasta el ", pruebaHasta: "En prueba hasta el ", pagar: "Pagar mi plan", pagarIntl: "Te enviamos tu link de pago por WhatsApp antes de cada vencimiento.", reporte: "Ver reporte del mes",
+      admins: "Quién recibe los avisos", adminsNota: "Estos números reciben el resumen del día y las alertas, y pueden manejar el bot desde su WhatsApp y este panel.", tu: "Tú", numero: "Número con indicativo (ej. 57 300 123 4567)", maxAdmins: "Máximo 5 números.", yaEsta: "Ese número ya está.", numeroMal: "Escribe el número completo con el indicativo del país.",
+      reservas: "Tu página de reservas", copiar: "Copiar enlace", copiado: "¡Copiado!", excl: "Contactos excluidos", exclNota: "El bot no les responde, para que los atiendas tú.",
+      cambiarClave: "Cambiar contraseña", nuevaClave: "Contraseña nueva (mínimo 8 caracteres)", confirmar: "Repítela", claveGuardada: "✅ Contraseña guardada.", salir: "Cerrar sesión",
+      crearClaveT: "Crea tu contraseña", crearClaveN: "Así entras al panel cuando quieras, sin pedirle el enlace al bot. Tu navegador te ofrecerá guardarla.",
+      entrarN: "Entra con tu número de WhatsApp y tu contraseña.", tuNumero: "Tu número de WhatsApp", clave: "Contraseña", entrar: "Entrar", olvide: "¿Primera vez u olvidaste tu contraseña?",
+      recuperarT: "Crear o recuperar contraseña", paso1: "1. Pide tu código: escríbele CLAVE a tu bot desde tu WhatsApp de dueño.", pedirCodigo: "Pedir código por WhatsApp", paso2: "2. Escribe el código que te llegó y tu contraseña nueva.", codigo: "Código de 6 dígitos", guardarEntrar: "Guardar y entrar", yaTengo: "Ya tengo contraseña",
+      eDatos: "Número o contraseña incorrectos.", eSinClave: "Ese número aún no tiene contraseña. Créala con un código de WhatsApp.", eBloqueado: "Demasiados intentos. Espera 15 minutos e inténtalo de nuevo.", eCorta: "La contraseña debe tener mínimo 8 caracteres.", eNoCoinciden: "Las contraseñas no coinciden.", eCodigo: "Código incorrecto.", eVencido: "El código venció o ya se usó. Pide uno nuevo escribiendo CLAVE a tu bot.",
+      sesion: "Tu sesión terminó. Vuelve a entrar.", error: "No pudimos conectar. Revisa tu internet e inténtalo de nuevo.", google: "No pude leer tu Google Calendar. Revisa que siga conectado.", cargando: "Cargando…", pausarQ: "¿Pausar el bot? No responderá a tus clientes hasta que lo enciendas.", encenderQ: "¿Encender el bot?", pausar: "Pausar", encender: "Encender", min: "min", noExiste: "Este enlace no es válido." },
+    en: { citas: "Appointments", dias: "Closed days", promo: "Promotion", srv: "Services", hor: "Hours", pros: "Staff", cuenta: "Account", on: "On", off: "Paused", hoy: "Today", sem: "7 days", mes: "30 days",
+      sinCitas: "No appointments.", todoDia: "All day", cancelar: "Cancel", whatsapp: "WhatsApp", cambiarPro: "Change staff", conQuien: "Who should take this appointment?", avisarCliente: "Let the customer know on WhatsApp",
+      msgCambio: "Hi {n}, this is {neg}: your {s} appointment on {f} at {h} will now be with {p}. See you soon!",
+      noHace: "{p} doesn't do that service.", noTrabaja: "{p} doesn't work at that time.", ocupadoPro: "{p} already has something at that time.",
+      cancelarQ: "Cancel this appointment? I'll let the customer know on WhatsApp.", reprog: "Cancel and offer another date", soloCancel: "Just cancel", volver: "Back", listo: "Done",
       cerrados: "Closed days", ninguno: "You have no closed days.", abrir: "Reopen", cerrar1: "Close one day", cerrarV: "Close several days (vacation)", desde: "From", hasta: "To", elegir: "Choose a day", cerrarBtn: "Close", conCitas: "What about appointments already booked on those days?",
       dejar: "Keep them", reprogC: "Cancel and offer another date", cancelC: "Cancel and notify",
-      promoAct: "Active promotion", sinPromo: "You have no active promotion.", quitar: "Remove", tipoTexto: "Free text", tipoPrecio: "Special price", textoPromo: "How your customers will see it", servicio: "Service", precio: "Promotional price", diasP: "Which days", todos: "Every day", solo: "Only on ", vigencia: "Until when", solohoy: "Today only", semana: "This week", mesV: "This month", siempre: "Until I remove it", ponerPromo: "Add promotion",
-      tusPros: "Your staff", incl: "Your Pro plan includes 5; each additional one is ", alMes: "/month.", nuevoPro: "New staff member's name", agregar: "Add", editar: "Edit", renombrar: "Rename", servicios: "Services", quitarP: "Remove", todosS: "All services", guardar: "Save", nuevoNombre: "New name",
-      reservas: "Your booking page", copiar: "Copy link", copiado: "Copied!", excl: "Excluded contacts", exclNota: "The assistant doesn't reply to them, so you can talk to them yourself.", numero: "Number with country code", festivos: "Holidays", fAbre: "Regular hours", fDom: "Sunday hours", fCierra: "Closed", horario: "Hours",
-      sesion: "Your link expired or isn't valid. Write “menu” to your assistant on WhatsApp and open the new link.", error: "We couldn't connect. Check your internet and try again.", google: "I couldn't read your Google Calendar. Please check that it's still connected.", cargando: "Loading…", pausarQ: "Pause the assistant? It won't reply to your customers until you turn it on.", encenderQ: "Turn the assistant on?", pausar: "Pause", encender: "Turn on", min: "min" }
+      promoAct: "Active promotion", sinPromo: "You have no active promotion.", quitar: "Remove", tipoTexto: "Free text", tipoPrecio: "Special price", textoPromo: "How your customers will see it", servicio: "Service", precio: "Price", precioPromo: "Promotional price", diasP: "Which days", todos: "Every day", solo: "Only on ", vigencia: "Until when", solohoy: "Today only", semana: "This week", mesV: "This month", siempre: "Until I remove it", ponerPromo: "Add promotion", hastaEl: "Until ",
+      tusSrv: "Your services", editar: "Edit", duracion: "Duration (min)", nombreSrv: "Service name", agregarSrv: "Add service", guardar: "Save", sinPrecio: "no price",
+      abierto: "Open", cerradoD: "Closed", descanso: "+ Second shift (if you take a break)", quitarDescanso: "Remove second shift", a: "to", guardarHor: "Save hours", horGuardado: "✅ Hours saved. The assistant already offers appointments with these hours; existing appointments stay in place.", horMal: "Check {d}: closing time must be after opening time, and the second shift after the first.", horVacio: "Open at least one day.",
+      festivos: "Holidays", fAbre: "Regular hours", fDom: "Sunday hours", fCierra: "Closed",
+      tusPros: "Your staff", incl: "Your Pro plan includes 5; each additional one is ", alMes: "/month.", nuevoPro: "New staff member's name", agregar: "Add", renombrar: "Rename", servicios: "Services", quitarP: "Remove", todosS: "All services", nuevoNombre: "New name",
+      plan: "Your plan", basico: "Basic plan", pro: "Pro plan", pagadoHasta: "Paid until ", pruebaHasta: "On trial until ", pagar: "Pay my plan", pagarIntl: "We send your payment link on WhatsApp before each due date.", reporte: "See monthly report",
+      admins: "Who gets the notifications", adminsNota: "These numbers get the daily summary and alerts, and can manage the assistant from their WhatsApp and this panel.", tu: "You", numero: "Number with country code (e.g. 1 305 555 0123)", maxAdmins: "Up to 5 numbers.", yaEsta: "That number is already there.", numeroMal: "Write the full number with the country code.",
+      reservas: "Your booking page", copiar: "Copy link", copiado: "Copied!", excl: "Excluded contacts", exclNota: "The assistant doesn't reply to them, so you can talk to them yourself.",
+      cambiarClave: "Change password", nuevaClave: "New password (at least 8 characters)", confirmar: "Repeat it", claveGuardada: "✅ Password saved.", salir: "Sign out",
+      crearClaveT: "Create your password", crearClaveN: "Sign in to your panel anytime without asking the assistant for a link. Your browser will offer to save it.",
+      entrarN: "Sign in with your WhatsApp number and your password.", tuNumero: "Your WhatsApp number", clave: "Password", entrar: "Sign in", olvide: "First time, or forgot your password?",
+      recuperarT: "Create or reset your password", paso1: "1. Get your code: write PASSWORD to your assistant from your owner WhatsApp.", pedirCodigo: "Get code on WhatsApp", paso2: "2. Enter the code you received and your new password.", codigo: "6-digit code", guardarEntrar: "Save and sign in", yaTengo: "I already have a password",
+      eDatos: "Wrong number or password.", eSinClave: "That number doesn't have a password yet. Create one with a WhatsApp code.", eBloqueado: "Too many attempts. Wait 15 minutes and try again.", eCorta: "Your password needs at least 8 characters.", eNoCoinciden: "Passwords don't match.", eCodigo: "Wrong code.", eVencido: "The code expired or was already used. Get a new one by writing PASSWORD to your assistant.",
+      sesion: "Your session ended. Please sign in again.", error: "We couldn't connect. Check your internet and try again.", google: "I couldn't read your Google Calendar. Please check that it's still connected.", cargando: "Loading…", pausarQ: "Pause the assistant? It won't reply to your customers until you turn it on.", encenderQ: "Turn the assistant on?", pausar: "Pause", encender: "Turn on", min: "min", noExiste: "This link isn't valid." }
   };
   let L = /^en\b/i.test(navigator.language || "") ? T.en : T.es;
   const $ = (id) => document.getElementById(id);
-  const el = (tag, attrs = {}, ...hijos) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k === "on") e.addEventListener("click", v); else if (k === "cls") e.className = v; else if (v !== undefined && v !== null && v !== false) e.setAttribute(k, v === true ? "" : v); } for (const h of hijos.flat()) if (h !== null && h !== undefined && h !== false) e.append(h); return e; };
+  const el = (tag, attrs = {}, ...hijos) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k === "on") e.addEventListener("click", v); else if (k === "cls") e.className = v; else if (k === "submit") e.addEventListener("submit", (ev) => { ev.preventDefault(); v(ev); }); else if (v !== undefined && v !== null && v !== false) e.setAttribute(k, v === true ? "" : v); } for (const h of hijos.flat()) if (h !== null && h !== undefined && h !== false) e.append(h); return e; };
   const btn = (texto, on, cls = "") => el("button", { type: "button", cls: "btn " + cls, on }, texto);
+  const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k] ?? "");
 
-  // Sesión: el token llega en el #t= del enlace del bot; se guarda solo en esta pestaña y se quita de la barra.
+  // ---------- Sesión ----------
+  // El enlace del menú trae #t= (vale 24 h); con contraseña la sesión dura 30 días. Se guarda en este navegador.
   const slug = new URLSearchParams(location.search).get("b") || "";
-  const h = new URLSearchParams(location.hash.slice(1)).get("t");
-  try { if (h) sessionStorage.setItem("fia_panel_" + slug, h); } catch {}
-  let token = h; try { token = token || sessionStorage.getItem("fia_panel_" + slug); } catch {}
+  const LLAVE = "fia_panel_" + slug;
+  let token = null; try { token = localStorage.getItem(LLAVE); } catch {}
+  const guardarSesion = (t) => { token = t; try { if (t) localStorage.setItem(LLAVE, t); else localStorage.removeItem(LLAVE); } catch {} };
+  const deHash = new URLSearchParams(location.hash.slice(1)).get("t");
+  if (deHash) guardarSesion(deHash);
   if (location.hash) history.replaceState(null, "", location.pathname + location.search);
-  const fin = (msg) => { $("cab").classList.add("oculto"); $("main").replaceChildren(el("div", { cls: "aviso" }, msg)); };
-  if (!/^bot-[a-z0-9-]{3,48}$/.test(slug) || !token) { fin(L.sesion); return; }
+  if (!/^bot-[a-z0-9-]{3,48}$/.test(slug)) { $("main").replaceChildren(el("div", { cls: "aviso" }, L.noExiste)); return; }
   const API = BASE + slug + "?panel=";
 
-  async function api(accion, cuerpo, extra = "") {
-    const r = await fetch(API + accion + extra, cuerpo ? { method: "POST", headers: { "content-type": "application/json", "x-fia-panel": token }, body: JSON.stringify(cuerpo) } : { headers: { "x-fia-panel": token } });
+  async function api(accion, cuerpo, extra = "", publico = false) {
+    const h = { "content-type": "application/json" };
+    if (!publico && token) h["x-fia-panel"] = token;
+    const r = await fetch(API + accion + extra, cuerpo ? { method: "POST", headers: h, body: JSON.stringify(cuerpo) } : { headers: h });
     const j = await r.json().catch(() => ({ ok: false, motivo: "error" }));
-    if (r.status === 401) { fin(L.sesion); throw new Error("sesion"); }
+    if (r.status === 401 && !publico) { guardarSesion(null); pantallaEntrar(L.sesion); throw new Error("sesion"); }
     return j;
   }
 
-  // Hoja inferior: muestra la respuesta del bot (texto + botones) y sigue con el botón que toque el dueño.
+  // ---------- Hoja inferior ----------
   const hoja = $("hoja");
   const cerrarHoja = () => { hoja.classList.add("oculto"); $("hojaCaja").replaceChildren(); };
   hoja.addEventListener("click", (e) => { if (e.target === hoja) cerrarHoja(); });
   function abrirHoja(...hijos) { $("hojaCaja").replaceChildren(...hijos); hoja.classList.remove("oculto"); }
-  async function menu(acciones, alTerminar) {
+  const hojaError = (t) => abrirHoja(el("p", { cls: "msg" }, t), el("div", { cls: "botones" }, btn(L.volver, cerrarHoja, "pri")));
+
+  // ---------- Entrar / crear o recuperar contraseña ----------
+  let inicio = null;
+  async function cargarInicio() {
+    if (inicio && inicio.ok) return inicio;
+    try { inicio = await api("inicio", null, "", true); } catch { inicio = { ok: false }; }
+    if (inicio.ok) { L = inicio.idioma === "en" ? T.en : T.es; document.documentElement.lang = inicio.idioma === "en" ? "en" : "es"; document.title = inicio.negocio; }
+    return inicio;
+  }
+  const errorDe = (m) => ({ datos: L.eDatos, sin_clave: L.eSinClave, bloqueado: L.eBloqueado, corta: L.eCorta, codigo: L.eCodigo, codigo_vencido: L.eVencido }[m] || L.error);
+  async function pantallaEntrar(aviso) {
+    $("cab").classList.add("oculto"); cerrarHoja();
+    const ini = await cargarInicio();
+    if (!ini.ok) { $("main").replaceChildren(el("div", { cls: "aviso" }, L.noExiste)); return; }
+    const tel = el("input", { type: "tel", name: "username", autocomplete: "username", inputmode: "tel", required: true, placeholder: "300 123 4567" });
+    const cl = el("input", { type: "password", name: "password", autocomplete: "current-password", required: true });
+    const err = el("p", { cls: "error" }, aviso || "");
+    const enviar = el("button", { type: "submit", cls: "btn pri ancho" }, L.entrar);
+    $("main").replaceChildren(el("div", { cls: "login" },
+      el("h1", {}, ini.negocio), el("p", { cls: "nota" }, L.entrarN),
+      el("form", { cls: "card", style: "margin-top:18px", submit: async () => {
+        enviar.disabled = true; err.textContent = "";
+        try { const r = await api("entrar", { tel: tel.value, clave: cl.value }, "", true); if (r.ok) { guardarSesion(r.token); vista = "citas"; arrancar(); } else err.textContent = errorDe(r.motivo); }
+        catch { err.textContent = L.error; } finally { enviar.disabled = false; }
+      } }, el("label", {}, L.tuNumero), tel, el("label", {}, L.clave), cl, enviar, err),
+      el("button", { type: "button", cls: "linkbtn", on: () => pantallaRecuperar(tel.value) }, L.olvide)));
+  }
+  async function pantallaRecuperar(telPrevio = "") {
+    const ini = await cargarInicio();
+    const tel = el("input", { type: "tel", name: "username", autocomplete: "username", inputmode: "tel", required: true, value: telPrevio, placeholder: "300 123 4567" });
+    const cod = el("input", { inputmode: "numeric", autocomplete: "one-time-code", maxlength: "6", required: true });
+    const c1 = el("input", { type: "password", name: "new-password", autocomplete: "new-password", minlength: "8", required: true });
+    const c2 = el("input", { type: "password", autocomplete: "new-password", minlength: "8", required: true });
+    const err = el("p", { cls: "error" });
+    const enviar = el("button", { type: "submit", cls: "btn pri ancho" }, L.guardarEntrar);
+    const palabra = ini.idioma === "en" ? "PASSWORD" : "CLAVE";
+    $("main").replaceChildren(el("div", { cls: "login" },
+      el("h1", {}, L.recuperarT), el("p", { cls: "nota" }, ini.negocio),
+      el("div", { cls: "card", style: "margin-top:18px" }, el("p", {}, L.paso1),
+        ini.numero ? el("a", { cls: "btn ok ancho", href: "https://wa.me/" + ini.numero + "?text=" + encodeURIComponent(palabra), target: "_blank", rel: "noopener" }, L.pedirCodigo) : null),
+      el("form", { cls: "card", submit: async () => {
+        err.textContent = "";
+        if (c1.value.length < 8) { err.textContent = L.eCorta; return; }
+        if (c1.value !== c2.value) { err.textContent = L.eNoCoinciden; return; }
+        enviar.disabled = true;
+        try { const r = await api("nueva", { tel: tel.value, codigo: cod.value, clave: c1.value }, "", true); if (r.ok) { guardarSesion(r.token); vista = "citas"; arrancar(); } else err.textContent = errorDe(r.motivo); }
+        catch { err.textContent = L.error; } finally { enviar.disabled = false; }
+      } }, el("p", {}, L.paso2), el("label", {}, L.tuNumero), tel, el("label", {}, L.codigo), cod, el("label", {}, L.nuevaClave), c1, el("label", {}, L.confirmar), c2, enviar, err),
+      el("button", { type: "button", cls: "linkbtn", on: () => pantallaEntrar() }, L.yaTengo)));
+  }
+  // Contraseña nueva dentro del panel (crearla la primera vez o cambiarla).
+  function formClave(titulo, nota, destacada) {
+    const usuario = el("input", { type: "text", name: "username", autocomplete: "username", value: est.yo, readonly: true, style: "display:none" });
+    const c1 = el("input", { type: "password", name: "new-password", autocomplete: "new-password", minlength: "8", required: true });
+    const c2 = el("input", { type: "password", autocomplete: "new-password", minlength: "8", required: true });
+    const err = el("p", { cls: "error" });
+    return el("form", { cls: "card" + (destacada ? " destacada" : ""), submit: async () => {
+      err.textContent = "";
+      if (c1.value.length < 8) { err.textContent = L.eCorta; return; }
+      if (c1.value !== c2.value) { err.textContent = L.eNoCoinciden; return; }
+      let r; try { r = await api("clave", { clave: c1.value }); } catch (e) { return; }
+      if (!r.ok) { err.textContent = errorDe(r.motivo); return; }
+      guardarSesion(r.token); est.tieneClave = true;
+      abrirHoja(el("p", { cls: "msg" }, L.claveGuardada), el("div", { cls: "botones" }, btn(L.listo, () => { cerrarHoja(); recargarVista(); }, "pri")));
+    } }, el("h2", {}, titulo), nota ? el("p", { cls: "nota" }, nota) : null, usuario, el("label", {}, L.nuevaClave), c1, el("label", {}, L.confirmar), c2, el("button", { type: "submit", cls: "btn pri ancho" }, L.guardar), err);
+  }
+
+  // Ejecuta opciones del menú del dueño (las mismas de WhatsApp) y muestra la respuesta; solo se ofrecen botones de confirmación.
+  async function menu(acciones, alTerminar, soloPrimero = false) {
     abrirHoja(el("p", { cls: "msg" }, L.cargando));
     let r;
-    try { r = await api("menu", { acciones }); } catch (e) { if (e.message !== "sesion") abrirHoja(el("p", { cls: "msg" }, L.error), btn(L.volver, cerrarHoja, "ancho")); return; }
-    if (!r.ok) { abrirHoja(el("p", { cls: "msg" }, L.error), btn(L.volver, cerrarHoja, "ancho")); return; }
+    try { r = await api("menu", { acciones }); } catch (e) { if (e.message !== "sesion") hojaError(L.error); return; }
+    if (!r.ok) { hojaError(L.error); return; }
     if (typeof r.pausado === "boolean") { est.pausado = r.pausado; pintarEstado(); }
-    const msgs = r.mensajes.filter((m) => m.texto);
+    let msgs = r.mensajes.filter((m) => m.texto);
+    if (soloPrimero) msgs = msgs.slice(0, 1);
     const ultimo = msgs[msgs.length - 1] || {};
-    // Solo botones de confirmación: lo que en WhatsApp pide escribir, aquí se hace con los formularios de cada pestaña.
     const ops = (ultimo.botones || []).filter(([id]) => id && /^(adm_eac|adm_exx:|adm_cx:|adm_vx:|adm_abr:|adm_hor_ok|adm_activar|adm_pausar|adm_fx:)/.test(id));
-    const filas = [];
-    const seguir = async () => { cerrarHoja(); await recargar(); if (alTerminar) alTerminar(); };
+    const seguir = async () => { cerrarHoja(); if (await recargar()) (alTerminar || recargarVista)(); };
     abrirHoja(...msgs.map((m) => el("p", { cls: "msg" }, m.texto)),
-      el("div", { cls: "botones" }, ops.map(([id, t]) => btn(t, () => menu([{ op: id }], alTerminar), id.startsWith("adm_eac") || id.startsWith("adm_exx") || id.startsWith("adm_cx") || id.startsWith("adm_vx") ? "ok" : "")),
-        filas.map((f) => btn(f.title + (f.description ? " · " + f.description : ""), () => menu([{ op: f.id }], alTerminar))),
-        btn(ops.length || filas.length ? L.volver : L.listo, seguir, ops.length || filas.length ? "" : "pri")));
+      el("div", { cls: "botones" }, ops.map(([id, t]) => btn(t, () => menu([{ op: id }], alTerminar), /^(adm_eac|adm_exx:|adm_cx:|adm_vx:)/.test(id) ? "ok" : "")),
+        btn(ops.length ? L.volver : L.listo, seguir, ops.length ? "" : "pri")));
   }
 
+  // ---------- Panel ----------
   let est = null, vista = "citas", rango = 7;
-  function pintarEstado() {
-    $("estado").classList.toggle("off", est.pausado);
-    $("estadoTxt").textContent = est.pausado ? L.off : L.on;
-  }
+  function pintarEstado() { $("estado").classList.toggle("off", est.pausado); $("estadoTxt").textContent = est.pausado ? L.off : L.on; }
   $("estado").addEventListener("click", () => abrirHoja(el("p", { cls: "msg" }, est.pausado ? L.encenderQ : L.pausarQ),
     el("div", { cls: "botones" }, btn(est.pausado ? L.encender : L.pausar, () => menu([{ op: est.pausado ? "adm_activar" : "adm_pausar" }]), est.pausado ? "ok" : "mal"), btn(L.volver, cerrarHoja))));
-
+  const VISTAS = () => [["citas", L.citas, vCitas], ["dias", L.dias, vDias], ["promo", L.promo, vPromo], ["srv", L.srv, vSrv], ["hor", L.hor, vHor], ...(est.plan === "pro" ? [["pros", L.pros, vPros]] : []), ["cuenta", L.cuenta, vCuenta]];
   async function recargar() {
     let r;
-    try { r = await api("estado"); } catch (e) { if (e.message !== "sesion") fin(L.error); return false; }
-    if (!r.ok) { fin(L.error); return false; }
+    try { r = await api("estado"); } catch (e) { return false; }
+    if (!r.ok) { $("main").replaceChildren(el("div", { cls: "aviso" }, L.error)); return false; }
     est = r; L = r.idioma === "en" ? T.en : T.es;
     document.documentElement.lang = r.idioma === "en" ? "en" : "es";
-    document.title = r.negocio;
-    $("nombre").textContent = r.negocio;
+    document.title = r.negocio; $("nombre").textContent = r.negocio;
     pintarEstado();
-    const tabs = [["citas", L.citas], ["dias", L.dias], ["promo", L.promo], ...(r.plan === "pro" ? [["pros", L.pros]] : []), ["mas", L.mas]];
-    if (!tabs.some(([k]) => k === vista)) vista = "citas";
-    $("tabs").replaceChildren(...tabs.map(([k, t]) => el("button", { type: "button", role: "tab", "aria-selected": String(k === vista), on: () => { vista = k; recargarVista(); } }, t)));
+    if (!VISTAS().some(([k]) => k === vista)) vista = "citas";
+    $("tabs").replaceChildren(...VISTAS().map(([k, t]) => el("button", { type: "button", role: "tab", "aria-selected": String(k === vista), "data-k": k, on: () => { vista = k; recargarVista(); } }, t)));
     $("cab").classList.remove("oculto");
     return true;
   }
   function recargarVista() {
-    [...$("tabs").children].forEach((b, i) => b.setAttribute("aria-selected", String(b.textContent === { citas: L.citas, dias: L.dias, promo: L.promo, pros: L.pros, mas: L.mas }[vista])));
-    ({ citas: vCitas, dias: vDias, promo: vPromo, pros: vPros, mas: vMas })[vista]();
+    [...$("tabs").children].forEach((b) => b.setAttribute("aria-selected", String(b.dataset.k === vista)));
+    VISTAS().find(([k]) => k === vista)[2]();
   }
+  const hora = (m) => { const h = Math.floor(m / 60), mm = String(m % 60).padStart(2, "0"); return ((h + 11) % 12 + 1) + ":" + mm + (est.idioma === "en" ? (h < 12 ? " AM" : " PM") : (h < 12 ? " a. m." : " p. m.")); };
   const fechaCorta = (f) => new Date(f + "T12:00:00Z").toLocaleDateString(est.idioma === "en" ? "en-US" : "es-CO", { weekday: "long", day: "numeric", month: "short", timeZone: "UTC" });
-  const hora = (m) => { const h = Math.floor(m / 60), mm = String(m % 60).padStart(2, "0"); if (est.idioma === "en") return ((h + 11) % 12 + 1) + ":" + mm + (h < 12 ? " AM" : " PM"); return ((h + 11) % 12 + 1) + ":" + mm + (h < 12 ? " a. m." : " p. m."); };
+  const banner = () => est.tieneClave ? "" : formClave(L.crearClaveT, L.crearClaveN, true);
 
-  // ---------- Citas ----------
+  // Citas
   async function vCitas() {
     const main = $("main");
     const seg = el("div", { cls: "seg" }, [[1, L.hoy], [7, L.sem], [30, L.mes]].map(([d, t]) => el("button", { type: "button", "aria-pressed": String(rango === d), on: () => { rango = d; vCitas(); } }, t)));
-    main.replaceChildren(seg, el("p", { cls: "vacio" }, L.cargando));
+    main.replaceChildren(banner(), seg, el("p", { cls: "vacio" }, L.cargando));
     let r;
-    try { r = await api("citas", null, "&dias=" + rango); } catch (e) { if (e.message !== "sesion") main.replaceChildren(seg, el("div", { cls: "card" }, L.error)); return; }
+    try { r = await api("citas", null, "&dias=" + rango); } catch (e) { return; }
     if (vista !== "citas") return;
     if (!r.ok) { main.replaceChildren(seg, el("div", { cls: "card" }, r.motivo === "google" ? L.google : L.error)); return; }
+    const conPros = est.plan === "pro" && est.profesionales.length >= 2;
     const bloques = r.titulos.map(({ fecha, titulo }) => {
       const evs = r.eventos.filter((e) => e.fecha === fecha || (e.todoElDia && e.fecha <= fecha && e.hasta >= fecha));
       if (!evs.length && rango > 1) return null;
@@ -186,10 +294,11 @@ input,select{width:100%;padding:12px 14px;border:1px solid #D2D2D7;border-radius
         : el("div", { cls: "fila cita" + (e.bot ? "" : " ajeno") + (e.pasada ? " pasada" : "") },
           el("div", { cls: "hora" }, hora(e.min)),
           el("div", { cls: "txt", style: "flex:1" }, el("div", { cls: "t1" }, e.bot ? (e.nombre || "—") : e.titulo), el("div", { cls: "t2" }, e.bot ? [e.servicio, e.pro].filter(Boolean).join(" · ") : hora(e.min) + " – " + hora(e.fin))),
-          e.bot && !e.pasada ? el("div", { cls: "acc" }, e.wa ? el("a", { cls: "btn", href: "https://wa.me/" + e.wa, target: "_blank", rel: "noopener" }, L.whatsapp) : null, btn(L.cancelar, () => cancelar(e), "mal")) : null))
+          e.bot && !e.pasada ? el("div", { cls: "acc" }, e.wa ? el("a", { cls: "btn", href: "https://wa.me/" + e.wa, target: "_blank", rel: "noopener" }, L.whatsapp) : null,
+            conPros ? btn(L.cambiarPro, () => cambiarPro(e)) : null, btn(L.cancelar, () => cancelar(e), "mal")) : null))
         : el("p", { cls: "vacio" }, L.sinCitas))];
     }).filter(Boolean);
-    main.replaceChildren(seg, ...(bloques.length ? bloques.flat() : [el("div", { cls: "card" }, el("p", { cls: "vacio" }, L.sinCitas))]));
+    main.replaceChildren(banner(), seg, ...(bloques.length ? bloques.flat() : [el("div", { cls: "card" }, el("p", { cls: "vacio" }, L.sinCitas))]));
   }
   function cancelar(e) {
     const hacer = async (modo) => {
@@ -197,79 +306,164 @@ input,select{width:100%;padding:12px 14px;border:1px solid #D2D2D7;border-radius
       let r; try { r = await api("cancelar", { fecha: e.fecha, id: e.id, modo }); } catch (x) { return; }
       abrirHoja(el("p", { cls: "msg" }, r.ok ? [r.detalle, r.aviso].filter(Boolean).join("\n\n") : L.error), el("div", { cls: "botones" }, btn(L.listo, () => { cerrarHoja(); vCitas(); }, "pri")));
     };
-    abrirHoja(el("p", { cls: "msg" }, (e.nombre || "") + " · " + e.servicio + "\n" + hora(e.min) + "\n\n" + L.cancelarQ),
+    abrirHoja(el("p", { cls: "msg" }, (e.nombre || "") + " · " + e.servicio + "\n" + fechaCorta(e.fecha) + " · " + hora(e.min) + "\n\n" + L.cancelarQ),
       el("div", { cls: "botones" }, btn(L.reprog, () => hacer("r"), "ok"), btn(L.soloCancel, () => hacer("c"), "mal"), btn(L.volver, cerrarHoja)));
   }
+  function cambiarPro(e) {
+    const hacer = async (p) => {
+      abrirHoja(el("p", { cls: "msg" }, L.cargando));
+      let r; try { r = await api("profesional", { id: e.id, pro: p.id }); } catch (x) { return; }
+      if (!r.ok) { hojaError(r.motivo === "no_hace" ? fill(L.noHace, { p: p.nombre }) : r.motivo === "no_trabaja" ? fill(L.noTrabaja, { p: p.nombre }) : r.motivo === "ocupado" ? fill(L.ocupadoPro, { p: p.nombre }) : r.motivo === "google" ? L.google : L.error); return; }
+      const aviso = fill(L.msgCambio, { n: e.nombre, neg: est.negocio, s: e.servicio, f: fechaCorta(e.fecha), h: hora(e.min), p: p.nombre });
+      abrirHoja(el("p", { cls: "msg" }, r.texto), el("div", { cls: "botones" },
+        r.wa ? el("a", { cls: "btn ok", href: "https://wa.me/" + r.wa + "?text=" + encodeURIComponent(aviso), target: "_blank", rel: "noopener" }, L.avisarCliente) : null,
+        btn(L.listo, () => { cerrarHoja(); vCitas(); }, r.wa ? "" : "pri")));
+    };
+    abrirHoja(el("p", { cls: "msg" }, (e.nombre || "") + " · " + e.servicio + "\n" + fechaCorta(e.fecha) + " · " + hora(e.min) + "\n\n" + L.conQuien),
+      el("div", { cls: "botones" }, est.profesionales.filter((p) => p.id !== e.proId).map((p) => btn(p.nombre, () => hacer(p))), btn(L.volver, cerrarHoja)));
+  }
 
-  // ---------- Días cerrados ----------
+  // Días cerrados
   function vDias() {
     const sel = el("select", {}, el("option", { value: "" }, L.elegir), est.abiertos.map((d) => el("option", { value: d.fecha }, d.titulo)));
     const d1 = el("input", { type: "date", min: est.hoy }), d2 = el("input", { type: "date", min: est.hoy });
     $("main").replaceChildren(
-      el("div", { cls: "card" }, el("h2", {}, L.cerrados), est.cerrados.length ? est.cerrados.map((c) => el("div", { cls: "fila" }, el("div", { cls: "txt" }, el("div", { cls: "t1" }, c.titulo), el("div", { cls: "t2" }, fechaCorta(c.fecha))), btn(L.abrir, () => menu([{ op: "adm_abr:" + c.id }], vDias))))
+      el("div", { cls: "card" }, el("h2", {}, L.cerrados), est.cerrados.length ? est.cerrados.map((c) => el("div", { cls: "fila" }, el("div", { cls: "txt" }, el("div", { cls: "t1" }, c.titulo), el("div", { cls: "t2" }, fechaCorta(c.fecha))), btn(L.abrir, () => menu([{ op: "adm_abr:" + c.id }]))))
         : el("p", { cls: "vacio" }, L.ninguno)),
-      el("div", { cls: "card" }, el("h2", {}, L.cerrar1), sel, btn(L.cerrarBtn, () => sel.value && menu([{ op: "adm_cdia:" + sel.value }], vDias), "pri ancho")),
+      el("div", { cls: "card" }, el("h2", {}, L.cerrar1), sel, btn(L.cerrarBtn, () => sel.value && menu([{ op: "adm_cdia:" + sel.value }]), "pri ancho")),
       el("div", { cls: "card" }, el("h2", {}, L.cerrarV), el("div", { cls: "dos" }, el("div", {}, el("label", {}, L.desde), d1), el("div", {}, el("label", {}, L.hasta), d2)),
         btn(L.cerrarBtn, () => {
           if (!d1.value || !d2.value || d2.value < d1.value) return;
-          abrirHoja(el("p", { cls: "msg" }, L.conCitas), el("div", { cls: "botones" }, [["k", L.dejar], ["r", L.reprogC], ["c", L.cancelC]].map(([m, t]) => btn(t, () => menu([{ op: "adm_vx:" + m + ":" + d1.value + ":" + d2.value }], vDias), m === "k" ? "ok" : "")), btn(L.volver, cerrarHoja)));
+          abrirHoja(el("p", { cls: "msg" }, L.conCitas), el("div", { cls: "botones" }, [["k", L.dejar], ["r", L.reprogC], ["c", L.cancelC]].map(([m, t]) => btn(t, () => menu([{ op: "adm_vx:" + m + ":" + d1.value + ":" + d2.value }]), m === "k" ? "ok" : "")), btn(L.volver, cerrarHoja)));
         }, "pri ancho")));
   }
 
-  // ---------- Promoción ----------
+  // Promoción
   let tipoPromo = "precio";
   function vPromo() {
-    const actual = est.promo ? el("div", { cls: "card" }, el("h2", {}, L.promoAct), el("div", { cls: "fila" }, el("div", { cls: "txt" }, el("div", { cls: "t1" }, "🎁 " + est.promo.texto), est.promo.hasta ? el("div", { cls: "t2" }, (est.idioma === "en" ? "Until " : "Hasta el ") + fechaCorta(est.promo.hasta)) : null), btn(L.quitar, () => menu([{ op: "adm_promo_quitar" }], vPromo), "mal")))
+    const actual = est.promo ? el("div", { cls: "card" }, el("h2", {}, L.promoAct), el("div", { cls: "fila" }, el("div", { cls: "txt" }, el("div", { cls: "t1" }, "🎁 " + est.promo.texto), est.promo.hasta ? el("div", { cls: "t2" }, L.hastaEl + fechaCorta(est.promo.hasta)) : null), btn(L.quitar, () => menu([{ op: "adm_promo_quitar" }]), "mal")))
       : el("div", { cls: "card" }, el("p", { cls: "vacio" }, L.sinPromo));
     const seg = el("div", { cls: "seg" }, [["precio", L.tipoPrecio], ["texto", L.tipoTexto]].map(([k, t]) => el("button", { type: "button", "aria-pressed": String(tipoPromo === k), on: () => { tipoPromo = k; vPromo(); } }, t)));
     let form;
     if (tipoPromo === "texto") {
       const txt = el("input", { maxlength: "300", placeholder: "2x1…" });
       const vig = el("select", {}, [["0", L.solohoy], ["6", L.semana], ["x", L.siempre]].map(([v, t]) => el("option", { value: v }, t)));
-      form = [el("label", {}, L.textoPromo), txt, el("label", {}, L.vigencia), vig, btn(L.ponerPromo, () => txt.value.trim().length > 2 && menu([{ paso: "adm_promo", escrito: txt.value.trim() }, { op: "adm_pv:" + vig.value }], vPromo), "pri ancho")];
+      form = [el("label", {}, L.textoPromo), txt, el("label", {}, L.vigencia), vig, btn(L.ponerPromo, () => txt.value.trim().length > 2 && menu([{ paso: "adm_promo", escrito: txt.value.trim() }, { op: "adm_pv:" + vig.value }]), "pri ancho")];
     } else {
       const srv = el("select", {}, est.servicios.map((s) => el("option", { value: s.id }, s.nombre + (s.precio ? " (" + s.precio + ")" : ""))));
       const pr = el("input", { inputmode: "numeric", placeholder: est.pais === "co" ? "20000" : "20" });
       const dia = el("select", {}, el("option", { value: "t" }, L.todos), est.diasPromo.map((d) => el("option", { value: String(d.dia) }, L.solo + d.nombre)));
       const vig = el("select", {}, [["6", L.semana], ["30", L.mesV], ["x", L.siempre]].map(([v, t]) => el("option", { value: v }, t)));
-      form = [el("label", {}, L.servicio), srv, el("div", { cls: "dos" }, el("div", {}, el("label", {}, L.precio), pr), el("div", {}, el("label", {}, L.diasP), dia)), el("label", {}, L.vigencia), vig,
-        btn(L.ponerPromo, () => /\d/.test(pr.value) && menu([{ paso: "adm_promo_precio", datos: { srv: srv.value }, escrito: pr.value }, { op: "adm_pd:" + dia.value }, { op: "adm_pv:" + vig.value }], vPromo), "pri ancho")];
+      form = [el("label", {}, L.servicio), srv, el("div", { cls: "dos" }, el("div", {}, el("label", {}, L.precioPromo), pr), el("div", {}, el("label", {}, L.diasP), dia)), el("label", {}, L.vigencia), vig,
+        btn(L.ponerPromo, () => /\d/.test(pr.value) && menu([{ paso: "adm_promo_precio", datos: { srv: srv.value }, escrito: pr.value }, { op: "adm_pd:" + dia.value }, { op: "adm_pv:" + vig.value }]), "pri ancho")];
     }
     $("main").replaceChildren(actual, el("div", { cls: "card" }, el("h2", {}, L.ponerPromo), seg, ...form));
   }
 
-  // ---------- Profesionales (Plan Pro) ----------
+  // Servicios: usa los mismos cambios escritos del menú de WhatsApp («4 30000», «4 45 min», «quitar 4», «Nombre, precio, duración»).
+  function vSrv() {
+    const EN = est.idioma === "en";
+    const nom = el("input", { maxlength: "60", placeholder: L.nombreSrv }), pr = el("input", { inputmode: "decimal", placeholder: est.pais === "co" ? "25000" : "25" }), du = el("input", { type: "number", min: "5", max: "600", step: "5", value: "30" });
+    function editarSrv(s, i) {
+      const limpio = (s.precio || "").replace(/[^\d.,]/g, "");
+      const pr2 = el("input", { inputmode: "decimal", value: limpio }), du2 = el("input", { type: "number", min: "5", max: "600", step: "5", value: String(s.duracion) });
+      abrirHoja(el("h2", {}, s.nombre), el("div", { cls: "dos" }, el("div", {}, el("label", {}, L.precio), pr2), el("div", {}, el("label", {}, L.duracion), du2)),
+        btn(L.guardar, () => {
+          const acc = [];
+          if (/\d/.test(pr2.value) && pr2.value.trim() !== limpio) acc.push({ paso: "adm_srv", escrito: i + " " + pr2.value.trim() });
+          if (Number(du2.value) && Number(du2.value) !== s.duracion) acc.push({ paso: "adm_srv", escrito: i + " " + Number(du2.value) + " min" });
+          if (acc.length) menu(acc, null, true); else cerrarHoja();
+        }, "pri ancho"),
+        est.servicios.length > 1 ? btn(L.quitar, () => menu([{ paso: "adm_srv", escrito: (EN ? "remove " : "quitar ") + i }], null, true), "mal ancho") : null, btn(L.volver, cerrarHoja, "ancho"));
+    }
+    $("main").replaceChildren(
+      el("div", { cls: "card" }, el("h2", {}, L.tusSrv + " (" + est.servicios.length + ")"),
+        est.servicios.map((s, i) => el("div", { cls: "fila" }, el("div", { cls: "txt" }, el("div", { cls: "t1" }, s.nombre), el("div", { cls: "t2" }, (s.precio || L.sinPrecio) + " · " + s.duracion + " " + L.min)), btn(L.editar, () => editarSrv(s, i + 1))))),
+      el("div", { cls: "card" }, el("h2", {}, L.agregarSrv), el("label", {}, L.nombreSrv), nom, el("div", { cls: "dos" }, el("div", {}, el("label", {}, L.precio), pr), el("div", {}, el("label", {}, L.duracion), du)),
+        btn(L.agregar, () => { const n = nom.value.replace(/,/g, " ").trim(); if (n.length < 2 || !/\d/.test(pr.value)) return; menu([{ paso: "adm_srv", escrito: n + ", " + pr.value.trim() + ", " + (Number(du.value) || 30) + " min" }], null, true); }, "pri ancho")));
+  }
+
+  // Horario
+  function vHor() {
+    const filas = [1, 2, 3, 4, 5, 6, 0].map((d) => {
+      const tr = est.horarioDias[String(d)] || [];
+      const abierto = el("input", { type: "checkbox", ...(tr.length ? { checked: true } : {}) });
+      const t = [0, 1].map((k) => [el("input", { type: "time", value: (tr[k] || [])[0] || (k ? "14:00" : "09:00") }), el("input", { type: "time", value: (tr[k] || [])[1] || (k ? "19:00" : "13:00") })]);
+      const bloque2 = el("div", { cls: "tramo" + (tr.length > 1 ? "" : " oculto") }, t[1][0], el("span", {}, L.a), t[1][1]);
+      const toggle2 = el("button", { type: "button", cls: "linkbtn", style: "margin-top:6px" }, tr.length > 1 ? L.quitarDescanso : L.descanso);
+      toggle2.addEventListener("click", () => { const oculto = bloque2.classList.toggle("oculto"); toggle2.textContent = oculto ? L.descanso : L.quitarDescanso; });
+      const cuerpo = el("div", { cls: tr.length ? "" : "oculto" }, el("div", { cls: "tramo" }, t[0][0], el("span", {}, L.a), t[0][1]), bloque2, toggle2);
+      abierto.addEventListener("change", () => cuerpo.classList.toggle("oculto", !abierto.checked));
+      const nombre = est.nombresDias[d];
+      return { d, abierto, t, bloque2, nodo: el("div", { cls: "diaH" }, el("label", { cls: "chk" }, abierto, el("strong", {}, nombre.charAt(0).toUpperCase() + nombre.slice(1))), cuerpo) };
+    });
+    const err = el("p", { cls: "error" });
+    $("main").replaceChildren(
+      el("div", { cls: "card" }, el("h2", {}, L.hor), filas.map((f) => f.nodo),
+        btn(L.guardarHor, async () => {
+          err.textContent = "";
+          const horario = {};
+          for (const f of filas) horario[f.d] = !f.abierto.checked ? [] : [[f.t[0][0].value, f.t[0][1].value], ...(f.bloque2.classList.contains("oculto") ? [] : [[f.t[1][0].value, f.t[1][1].value]])];
+          abrirHoja(el("p", { cls: "msg" }, L.cargando));
+          let r; try { r = await api("horario", { horario }); } catch (e) { return; }
+          if (!r.ok) { cerrarHoja(); err.textContent = r.motivo === "horario" ? fill(L.horMal, { d: est.nombresDias[r.dia] }) : r.motivo === "horario_vacio" ? L.horVacio : L.error; return; }
+          abrirHoja(el("p", { cls: "msg" }, L.horGuardado + "\n\n" + r.texto), el("div", { cls: "botones" }, btn(L.listo, async () => { cerrarHoja(); if (await recargar()) recargarVista(); }, "pri")));
+        }, "pri ancho"), err),
+      est.festivos ? el("div", { cls: "card" }, el("h2", {}, L.festivos), el("div", { cls: "seg" }, [["abre", L.fAbre], ["domingo", L.fDom], ["cierra", L.fCierra]].map(([k, t]) => el("button", { type: "button", "aria-pressed": String(est.festivos === k), on: () => menu([{ op: "adm_fx:" + k }]) }, t)))) : "");
+  }
+
+  // Profesionales (Plan Pro)
   function vPros() {
     const extra = est.pais === "co" ? "$10.000" : "US$5";
     const nuevo = el("input", { maxlength: "40", placeholder: L.nuevoPro });
     $("main").replaceChildren(
       el("div", { cls: "card" }, el("h2", {}, L.tusPros + " (" + est.profesionales.length + ")"), el("p", { cls: "nota" }, L.incl + extra + L.alMes),
         est.profesionales.map((p) => el("div", { cls: "fila" }, el("div", { cls: "txt" }, el("div", { cls: "t1" }, p.nombre), el("div", { cls: "t2" }, p.servicios.length ? est.servicios.filter((s) => p.servicios.includes(s.id)).map((s) => s.nombre).join(", ") : L.todosS)), btn(L.editar, () => editarPro(p))))),
-      el("div", { cls: "card" }, el("h2", {}, L.agregar), nuevo, btn(L.agregar, () => nuevo.value.trim().length > 1 && menu([{ paso: "adm_ea", escrito: nuevo.value.trim() }], vPros), "pri ancho")));
+      el("div", { cls: "card" }, el("h2", {}, L.agregar), nuevo, btn(L.agregar, () => nuevo.value.trim().length > 1 && menu([{ paso: "adm_ea", escrito: nuevo.value.trim() }]), "pri ancho")));
   }
   function editarPro(p) {
     const nom = el("input", { maxlength: "40", value: p.nombre });
     const marcas = est.servicios.map((s) => el("input", { type: "checkbox", value: s.id, ...(p.servicios.length === 0 || p.servicios.includes(s.id) ? { checked: true } : {}) }));
-    abrirHoja(el("h2", {}, p.nombre), el("label", {}, L.nuevoNombre), nom, btn(L.renombrar, () => nom.value.trim() && nom.value.trim() !== p.nombre && menu([{ paso: "adm_en", datos: { pid: p.id }, escrito: nom.value.trim() }], vPros), "ancho"),
+    abrirHoja(el("h2", {}, p.nombre), el("label", {}, L.nuevoNombre), nom, btn(L.renombrar, () => nom.value.trim() && nom.value.trim() !== p.nombre && menu([{ paso: "adm_en", datos: { pid: p.id }, escrito: nom.value.trim() }]), "ancho"),
       el("label", {}, L.servicios), est.servicios.map((s, i) => el("label", { cls: "chk" }, marcas[i], s.nombre)),
-      btn(L.guardar, () => { const sel = marcas.map((m, i) => m.checked ? i + 1 : 0).filter(Boolean); if (!sel.length) return; menu([{ paso: "adm_es", datos: { pid: p.id }, escrito: sel.length === est.servicios.length ? (est.idioma === "en" ? "all" : "todos") : sel.join(" ") }], vPros); }, "pri ancho"),
-      btn(L.quitarP, () => menu([{ op: "adm_ex:" + p.id }], vPros), "mal ancho"), btn(L.volver, cerrarHoja, "ancho"));
+      btn(L.guardar, () => { const sel = marcas.map((m, i) => m.checked ? i + 1 : 0).filter(Boolean); if (!sel.length) return; menu([{ paso: "adm_es", datos: { pid: p.id }, escrito: sel.length === est.servicios.length ? (est.idioma === "en" ? "all" : "todos") : sel.join(" ") }]); }, "pri ancho"),
+      btn(L.quitarP, () => menu([{ op: "adm_ex:" + p.id }]), "mal ancho"), btn(L.volver, cerrarHoja, "ancho"));
   }
 
-  // ---------- Más ----------
-  function vMas() {
+  // Cuenta: plan, quién recibe avisos, excluidos, enlace de reservas, contraseña y salir.
+  function vCuenta() {
+    const c = est.cuenta || {};
     const link = "https://francoia.com/reservar/?b=" + slug;
-    const num = el("input", { inputmode: "tel", placeholder: L.numero });
+    const numA = el("input", { inputmode: "tel", placeholder: L.numero }), errA = el("p", { cls: "error" });
+    const numE = el("input", { inputmode: "tel", placeholder: L.numero });
+    const admins = async (cuerpo) => {
+      errA.textContent = "";
+      let r; try { r = await api("admins", cuerpo); } catch (e) { return; }
+      if (!r.ok) { errA.textContent = { numero: L.numeroMal, repetido: L.yaEsta, maximo: L.maxAdmins }[r.motivo] || L.error; return; }
+      est.admins = r.admins; vCuenta();
+    };
     $("main").replaceChildren(
-      el("div", { cls: "card" }, el("h2", {}, L.reservas), el("p", { cls: "nota", style: "word-break:break-all" }, link), btn(L.copiar, (e) => { navigator.clipboard?.writeText(link); e.target.textContent = L.copiado; }, "ancho")),
-      est.festivos ? el("div", { cls: "card" }, el("h2", {}, L.festivos), el("div", { cls: "seg" }, [["abre", L.fAbre], ["domingo", L.fDom], ["cierra", L.fCierra]].map(([k, t]) => el("button", { type: "button", "aria-pressed": String(est.festivos === k), on: () => menu([{ op: "adm_fx:" + k }], vMas) }, t)))) : null,
+      el("div", { cls: "card" }, el("h2", {}, L.plan), el("div", { cls: "fila" }, el("div", { cls: "txt" }, el("div", { cls: "t1" }, c.plan === "pro" ? L.pro : L.basico),
+          el("div", { cls: "t2" }, c.pagadoHasta ? L.pagadoHasta + fechaCorta(c.pagadoHasta) : c.pruebaHasta ? L.pruebaHasta + fechaCorta(c.pruebaHasta) : ""))),
+        est.pais === "co" ? el("a", { cls: "btn pri ancho", href: "https://francoia.com/pagar.html", target: "_blank", rel: "noopener" }, L.pagar) : el("p", { cls: "nota", style: "margin-top:8px" }, L.pagarIntl),
+        c.plan === "pro" ? btn(L.reporte, () => menu([{ op: "adm_reporte" }]), "ancho") : null),
+      el("div", { cls: "card" }, el("h2", {}, L.admins), el("p", { cls: "nota" }, L.adminsNota),
+        est.admins.map((a) => el("div", { cls: "fila" }, el("div", { cls: "t1" }, "+" + a + (a === est.yo ? " · " + L.tu : "")), a === est.yo ? null : btn(L.quitar, () => admins({ quitar: a }), "mal"))),
+        numA, btn(L.agregar, () => admins({ agregar: numA.value }), "pri ancho"), errA),
       el("div", { cls: "card" }, el("h2", {}, L.excl), el("p", { cls: "nota" }, L.exclNota),
-        est.excluidos.map((x, i) => el("div", { cls: "fila" }, el("div", { cls: "t1" }, "+" + x), btn(L.quitar, () => menu([{ paso: "adm_xc", escrito: (est.idioma === "en" ? "remove " : "quitar ") + (i + 1) }], vMas), "mal"))),
-        num, btn(L.agregar, () => /\d{7,}/.test(num.value.replace(/\D/g, "")) && menu([{ paso: "adm_xc", escrito: num.value }], vMas), "pri ancho")),
-      el("div", { cls: "card" }, el("h2", {}, L.horario), el("p", { cls: "nota", style: "white-space:pre-wrap" }, est.horario)));
+        est.excluidos.map((x, i) => el("div", { cls: "fila" }, el("div", { cls: "t1" }, "+" + x), btn(L.quitar, () => menu([{ paso: "adm_xc", escrito: (est.idioma === "en" ? "remove " : "quitar ") + (i + 1) }], null, true), "mal"))),
+        numE, btn(L.agregar, () => /\d{7,}/.test(numE.value.replace(/\D/g, "")) && menu([{ paso: "adm_xc", escrito: numE.value }], null, true), "pri ancho")),
+      el("div", { cls: "card" }, el("h2", {}, L.reservas), el("p", { cls: "nota", style: "word-break:break-all" }, link), btn(L.copiar, (e) => { navigator.clipboard?.writeText(link); e.target.textContent = L.copiado; }, "ancho")),
+      formClave(est.tieneClave ? L.cambiarClave : L.crearClaveT, est.tieneClave ? "" : L.crearClaveN, !est.tieneClave),
+      btn(L.salir, () => { guardarSesion(null); pantallaEntrar(); }, "mal ancho"));
   }
 
-  recargar().then((ok) => ok && recargarVista());
+  async function arrancar() {
+    $("main").replaceChildren(el("div", { cls: "aviso" }, L.cargando));
+    if (!token) { pantallaEntrar(); return; }
+    if (await recargar()) recargarVista();
+  }
+  arrancar();
 })();
 </script>
 </body>
