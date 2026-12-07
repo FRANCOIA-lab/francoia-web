@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /pagar.html
+Disallow: /conectar.html
+
+Sitemap: https://francoia.com/sitemap.xml
