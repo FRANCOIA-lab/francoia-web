@@ -104,7 +104,7 @@ input:focus,select:focus{outline:2px solid #0A7D38;outline-offset:1px}
 (() => {
   const BASE = "https://xbtzxugiyhmwgsomlnmh.supabase.co/functions/v1/";
   const T = {
-    es: { inicio: "Inicio", hoyN: "Citas hoy", semN: "Próximos 7 días", deBot: "Por tu asistente", proxima: "Próxima cita", sinProxima: "No tienes citas en los próximos 7 días.", tuAsistente: "Tu asistente", respondiendo: "Respondiendo a tus clientes", enPausa: "En pausa: no está respondiendo", proxCerrado: "Próximo día cerrado", atajos: "Atajos", verCitas: "Ver citas", cerrarUnDia: "Cerrar un día", ponerUnaPromo: "Poner una promoción", compartirRes: "Copiar mi enlace de reservas", hoyMin: "hoy", citas: "Citas", dias: "Días cerrados", promo: "Promoción", srv: "Servicios", hor: "Horario", pros: "Profesionales", cuenta: "Cuenta", on: "Encendido", off: "Pausado", hoy: "Hoy", sem: "7 días", mes: "30 días",
+    es: { horarioBtn: "Horario", horarioDe: "Horario de ", igualNegocio: "Igual al del negocio", horarioPropio: "Horario propio", usaNegocio: "Trabaja en el horario del negocio.", horPropioN: "Solo se le ofrecen citas en estos días y horas (y nunca cuando el negocio está cerrado).", horProG: "Listo, guardé el horario de ", inicio: "Inicio", hoyN: "Citas hoy", semN: "Próximos 7 días", deBot: "Por tu asistente", proxima: "Próxima cita", sinProxima: "No tienes citas en los próximos 7 días.", tuAsistente: "Tu asistente", respondiendo: "Respondiendo a tus clientes", enPausa: "En pausa: no está respondiendo", proxCerrado: "Próximo día cerrado", atajos: "Atajos", verCitas: "Ver citas", cerrarUnDia: "Cerrar un día", ponerUnaPromo: "Poner una promoción", compartirRes: "Copiar mi enlace de reservas", hoyMin: "hoy", citas: "Citas", dias: "Días cerrados", promo: "Promoción", srv: "Servicios", hor: "Horario", pros: "Profesionales", cuenta: "Cuenta", on: "Encendido", off: "Pausado", hoy: "Hoy", sem: "7 días", mes: "30 días",
       sinCitas: "Sin citas.", todoDia: "Todo el día", cancelar: "Cancelar", whatsapp: "WhatsApp", cambiarPro: "Cambiar profesional", conQuien: "¿Con quién queda la cita?", avisarCliente: "Avisarle al cliente por WhatsApp",
       msgCambio: "Hola {n}, te escribimos de {neg}: tu cita de {s} del {f} a las {h} ahora será con {p}. ¡Te esperamos!",
       noHace: "{p} no hace ese servicio.", noTrabaja: "{p} no trabaja a esa hora.", ocupadoPro: "{p} ya tiene algo a esa hora.",
@@ -128,7 +128,7 @@ input:focus,select:focus{outline:2px solid #0A7D38;outline-offset:1px}
       recuperarT: "Crear o recuperar contraseña", paso1: "1. Pide tu código: escríbele CLAVE a tu bot desde tu WhatsApp de dueño.", pedirCodigo: "Pedir código por WhatsApp", paso2: "2. Escribe el código que te llegó y tu contraseña nueva.", codigo: "Código de 6 dígitos", guardarEntrar: "Guardar y entrar", yaTengo: "Ya tengo contraseña",
       eDatos: "Número o contraseña incorrectos.", eSinBot: "Este número no tiene un asistente de Franco IA.", promoSinBot: "¿Quieres que tu WhatsApp responda y agende citas solo, las 24 horas?", promoBtn: "Adquiere tu asistente aquí", eSinClave: "Ese número aún no tiene contraseña. Créala con un código de WhatsApp.", eBloqueado: "Demasiados intentos. Espera 15 minutos e inténtalo de nuevo.", eCorta: "La contraseña debe tener mínimo 8 caracteres, al menos una mayúscula, letras y números.", eNoCoinciden: "Las contraseñas no coinciden.", eCodigo: "Código incorrecto.", eVencido: "El código venció o ya se usó. Pide uno nuevo escribiendo CLAVE a tu bot.",
       sesion: "Tu sesión terminó. Vuelve a entrar.", error: "No pudimos conectar. Revisa tu internet e inténtalo de nuevo.", google: "No pude leer tu Google Calendar. Revisa que siga conectado.", cargando: "Cargando…", pausarQ: "¿Pausar el bot? No responderá a tus clientes hasta que lo enciendas.", encenderQ: "¿Encender el bot?", pausar: "Pausar", encender: "Encender", min: "min", noExiste: "Este enlace no es válido." },
-    en: { inicio: "Home", hoyN: "Today", semN: "Next 7 days", deBot: "By your assistant", proxima: "Next appointment", sinProxima: "You have no appointments in the next 7 days.", tuAsistente: "Your assistant", respondiendo: "Answering your customers", enPausa: "Paused: not answering", proxCerrado: "Next closed day", atajos: "Shortcuts", verCitas: "See appointments", cerrarUnDia: "Close a day", ponerUnaPromo: "Add a promotion", compartirRes: "Copy my booking link", hoyMin: "today", citas: "Appointments", dias: "Closed days", promo: "Promotion", srv: "Services", hor: "Hours", pros: "Staff", cuenta: "Account", on: "On", off: "Paused", hoy: "Today", sem: "7 days", mes: "30 days",
+    en: { horarioBtn: "Schedule", horarioDe: "Schedule for ", igualNegocio: "Same as the business", horarioPropio: "Own schedule", usaNegocio: "Works during the business hours.", horPropioN: "Appointments are only offered on these days and times (and never when the business is closed).", horProG: "Done, I saved the schedule for ", inicio: "Home", hoyN: "Today", semN: "Next 7 days", deBot: "By your assistant", proxima: "Next appointment", sinProxima: "You have no appointments in the next 7 days.", tuAsistente: "Your assistant", respondiendo: "Answering your customers", enPausa: "Paused: not answering", proxCerrado: "Next closed day", atajos: "Shortcuts", verCitas: "See appointments", cerrarUnDia: "Close a day", ponerUnaPromo: "Add a promotion", compartirRes: "Copy my booking link", hoyMin: "today", citas: "Appointments", dias: "Closed days", promo: "Promotion", srv: "Services", hor: "Hours", pros: "Staff", cuenta: "Account", on: "On", off: "Paused", hoy: "Today", sem: "7 days", mes: "30 days",
       sinCitas: "No appointments.", todoDia: "All day", cancelar: "Cancel", whatsapp: "WhatsApp", cambiarPro: "Change staff", conQuien: "Who should take this appointment?", avisarCliente: "Let the customer know on WhatsApp",
       msgCambio: "Hi {n}, this is {neg}: your {s} appointment on {f} at {h} will now be with {p}. See you soon!",
       noHace: "{p} doesn't do that service.", noTrabaja: "{p} doesn't work at that time.", ocupadoPro: "{p} already has something at that time.",
@@ -530,13 +530,55 @@ input:focus,select:focus{outline:2px solid #0A7D38;outline-offset:1px}
       est.festivos ? el("div", { cls: "card" }, el("h2", {}, L.festivos), el("div", { cls: "seg" }, [["abre", L.fAbre], ["domingo", L.fDom], ["cierra", L.fCierra]].map(([k, t]) => el("button", { type: "button", "aria-pressed": String(est.festivos === k), on: () => menu([{ op: "adm_fx:" + k }]) }, t)))) : "");
   }
 
+  // Editor de horario (días con hasta 2 tramos). Lo usa el horario propio de cada profesional.
+  function editorHorario(base) {
+    const filas = [1, 2, 3, 4, 5, 6, 0].map((d) => {
+      const tr = base[String(d)] || [];
+      const abierto = el("input", { type: "checkbox", ...(tr.length ? { checked: true } : {}) });
+      const t = [0, 1].map((k) => [el("input", { type: "time", value: (tr[k] || [])[0] || (k ? "14:00" : "09:00") }), el("input", { type: "time", value: (tr[k] || [])[1] || (k ? "19:00" : "13:00") })]);
+      const bloque2 = el("div", { cls: "tramo" + (tr.length > 1 ? "" : " oculto") }, t[1][0], el("span", {}, L.a), t[1][1]);
+      const toggle2 = el("button", { type: "button", cls: "linkbtn", style: "margin-top:6px" }, tr.length > 1 ? L.quitarDescanso : L.descanso);
+      toggle2.addEventListener("click", () => { const oculto = bloque2.classList.toggle("oculto"); toggle2.textContent = oculto ? L.descanso : L.quitarDescanso; });
+      const cuerpo = el("div", { cls: tr.length ? "" : "oculto" }, el("div", { cls: "tramo" }, t[0][0], el("span", {}, L.a), t[0][1]), bloque2, toggle2);
+      abierto.addEventListener("change", () => cuerpo.classList.toggle("oculto", !abierto.checked));
+      const nombre = est.nombresDias[d];
+      return { d, abierto, t, bloque2, nodo: el("div", { cls: "diaH" }, el("label", { cls: "chk" }, abierto, el("strong", {}, nombre.charAt(0).toUpperCase() + nombre.slice(1))), cuerpo) };
+    });
+    const leer = () => { const h = {}; for (const f of filas) h[f.d] = !f.abierto.checked ? [] : [[f.t[0][0].value, f.t[0][1].value], ...(f.bloque2.classList.contains("oculto") ? [] : [[f.t[1][0].value, f.t[1][1].value]])]; return h; };
+    return { nodos: filas.map((f) => f.nodo), leer };
+  }
+  // Horario propio de un profesional: igual al del negocio o el suyo.
+  function vHorPro(p) {
+    let propio = !!p.horario;
+    const ed = editorHorario(p.horario || est.horarioDias);
+    const err = el("p", { cls: "error" });
+    const caja = el("div", {});
+    const pintar = () => {
+      seg.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.k === "p") === propio)));
+      caja.replaceChildren(...(propio ? [el("p", { cls: "nota", style: "margin:10px 0 4px" }, L.horPropioN), ...ed.nodos] : [el("p", { cls: "nota", style: "margin-top:10px" }, L.usaNegocio)]));
+    };
+    const seg = el("div", { cls: "seg", style: "margin-top:8px" }, [["n", L.igualNegocio], ["p", L.horarioPropio]].map(([k, tx]) => el("button", { type: "button", "data-k": k, on: () => { propio = k === "p"; pintar(); } }, tx)));
+    $("main").replaceChildren(el("div", { cls: "card" }, el("h2", {}, L.horarioDe + p.nombre), seg, caja,
+      btn(L.guardarHor, async () => {
+        err.textContent = "";
+        abrirHoja(el("p", { cls: "msg" }, L.cargando));
+        let r; try { r = await api("horariopro", { pid: p.id, horario: propio ? ed.leer() : null }); } catch (e) { return; }
+        if (!r.ok) { cerrarHoja(); err.textContent = r.motivo === "horario" ? fill(L.horMal, { d: est.nombresDias[r.dia] }) : r.motivo === "horario_vacio" ? L.horVacio : L.error; return; }
+        abrirHoja(el("p", { cls: "msg" }, L.horProG + p.nombre + "." + (r.texto ? "\n\n" + r.texto : "\n\n" + L.usaNegocio)),
+          el("div", { cls: "botones" }, btn(L.listo, async () => { cerrarHoja(); if (await recargar()) { vista = "pros"; recargarVista(); } }, "pri")));
+      }, "pri ancho"), err),
+      el("button", { type: "button", cls: "linkbtn", on: () => { vista = "pros"; recargarVista(); } }, "‹ " + L.volver));
+    pintar();
+  }
+
   // Profesionales (Plan Pro)
   function vPros() {
     const extra = est.pais === "co" ? "$10.000" : "US$5";
     const nuevo = el("input", { maxlength: "40", placeholder: L.nuevoPro });
     $("main").replaceChildren(
       el("div", { cls: "card" }, el("h2", {}, L.tusPros + " (" + est.profesionales.length + ")"), el("p", { cls: "nota" }, L.incl + extra + L.alMes),
-        est.profesionales.map((p) => el("div", { cls: "fila" }, el("div", { cls: "txt" }, el("div", { cls: "t1" }, p.nombre), el("div", { cls: "t2" }, p.servicios.length ? est.servicios.filter((s) => p.servicios.includes(s.id)).map((s) => s.nombre).join(", ") : L.todosS)), btn(L.editar, () => editarPro(p))))),
+        est.profesionales.map((p) => el("div", { cls: "fila" }, el("div", { cls: "txt" }, el("div", { cls: "t1" }, p.nombre), el("div", { cls: "t2" }, p.servicios.length ? est.servicios.filter((s) => p.servicios.includes(s.id)).map((s) => s.nombre).join(", ") : L.todosS), el("div", { cls: "t2" }, "🕘 " + (p.horario ? L.horarioPropio : L.igualNegocio))),
+          el("div", { cls: "acc" }, btn(L.horarioBtn, () => vHorPro(p)), btn(L.editar, () => editarPro(p)))))),
       el("div", { cls: "card" }, el("h2", {}, L.agregar), nuevo, btn(L.agregar, () => nuevo.value.trim().length > 1 && menu([{ paso: "adm_ea", escrito: nuevo.value.trim() }]), "pri ancho")));
   }
   function editarPro(p) {
