@@ -1,0 +1,41 @@
+# Cada 30 minutos crea o actualiza francoia.com/r/<negocio>/ (vista previa con el nombre de cada negocio).
+# Necesita el secreto FRANCO_LISTA_KEY (el mismo valor que en Supabase). Sin él, no hace nada.
+name: Páginas de reservas
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: reservas
+  cancel-in-progress: false
+jobs:
+  generar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Generar, publicar y avisar a Supabase
+        env:
+          FRANCO_LISTA_KEY: ${{ secrets.FRANCO_LISTA_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$FRANCO_LISTA_KEY" ]; then echo "Falta el secreto FRANCO_LISTA_KEY: no se hace nada."; exit 0; fi
+          node scripts/reservas.mjs
+          git config user.name "Franco IA"
+          git config user.email "actions@users.noreply.github.com"
+          git add r
+          if git diff --cached --quiet; then echo "Sin cambios"; else
+            git commit -q -m "Páginas de reservas al día" && git push -q
+            # Por si GitHub Pages no se reconstruye solo con este push: se le pide directamente (si no aplica, se ignora).
+            curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/$GITHUB_REPOSITORY/pages/builds" > /dev/null || true
+          fi
+          # Se marcan como publicadas: desde ahí el bot y el panel muestran el enlace nuevo.
+          curl -sS -f -X POST "https://xbtzxugiyhmwgsomlnmh.supabase.co/functions/v1/reservas-enlaces" \
+            -H "x-fia-lista: $FRANCO_LISTA_KEY" -H "content-type: application/json" \
+            --data "{\"publicadas\": $(cat .rutas-publicadas.json)}"

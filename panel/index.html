@@ -368,7 +368,7 @@ input:focus,select:focus{outline:2px solid #0A7D38;outline-offset:1px}
     const cifras = el("div", { cls: "cifras" }, cifra("–", L.hoyN), cifra("–", L.semN), cifra("–", L.deBot));
     const prox = el("div", { cls: "card" }, el("h2", {}, L.proxima), el("p", { cls: "vacio" }, L.cargando));
     const cerr = (est.cerrados || []).filter((c) => c.fecha >= est.hoy).sort((a, b) => (a.fecha < b.fecha ? -1 : 1))[0];
-    const link = "https://francoia.com/reservar/?b=" + est.slug;
+    const link = "https://" + (est.enlace || "francoia.com/reservar/?b=" + est.slug);
     const estado = el("div", { cls: "card" }, el("h2", {}, L.tuAsistente),
       el("div", { cls: "fila" }, el("div", { cls: "txt" }, el("div", { cls: "t1" }, (est.pausado ? "⏸ " : "🟢 ") + (est.pausado ? L.enPausa : L.respondiendo)))),
       el("div", { cls: "fila" }, el("div", { cls: "txt" }, el("div", { cls: "t1" }, est.promo ? "🎁 " + est.promo.texto : L.sinPromo), est.promo ? el("div", { cls: "t2" }, L.promoAct) : null)),
@@ -568,7 +568,7 @@ input:focus,select:focus{outline:2px solid #0A7D38;outline-offset:1px}
   // Cuenta: plan, quién recibe avisos, excluidos, enlace de reservas, contraseña y salir.
   function vCuenta() {
     const c = est.cuenta || {};
-    const link = "https://francoia.com/reservar/?b=" + slug;
+    const link = "https://" + (est.enlace || "francoia.com/reservar/?b=" + slug);
     const numA = el("input", { inputmode: "tel", placeholder: L.numero }), errA = el("p", { cls: "error" });
     const admins = async (cuerpo) => {
       errA.textContent = "";
