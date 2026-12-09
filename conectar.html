@@ -53,6 +53,7 @@ footer{background:#F5F5F7}
 <h2 data-t="abrirT">Abre esta página en tu navegador</h2>
 <p data-t="abrirP">Estás viendo esta página dentro de una app (como WhatsApp), y ahí Meta y Google no dejan conectar tu cuenta. Ábrela en Chrome: tus datos se mantienen.</p>
 <a class="btn" id="btn-chrome" href="#" data-t="abrirBtn">Abrir en Chrome</a><button class="btn claro" id="btn-copiar" type="button" data-t="copiarBtn">Copiar enlace</button>
+<input id="abrir-url" readonly aria-label="Enlace" style="margin-top:14px;width:100%;padding:12px 14px;border:1px solid #BFE8CF;border-radius:12px;background:#FFFFFF;font:inherit;font-size:14px;color:#1D1D1F">
 <p class="nota" id="abrir-ayuda" data-t="abrirAyuda">Si no se abre, toca los tres puntos ⋮ arriba a la derecha y elige «Abrir en Chrome».</p>
 </div>
 
@@ -100,7 +101,7 @@ s1:'1. Your WhatsApp Business',
 s1a:'Meta will ask you to log in with the <strong>Facebook account you already use</strong>. Don’t create a new one: Meta often blocks brand-new accounts. It’s only to confirm the number is yours: Franco IA never sees your password or posts anything, and you only do it once.',
 s1b:'No Facebook account? <a href="https://wa.me/573106272323?text=advisor">Message us</a> and we’ll help you connect.',
 s1c:'Meta will then show you a code to scan with your up-to-date WhatsApp Business app. If you’re on that same phone, Meta also sends a message to your WhatsApp Business with a link to complete that step right there.',
-abrirT:'Open this page in your browser',abrirP:'You’re viewing this page inside an app (like WhatsApp), where Meta and Google don’t allow connecting your account. Open it in your browser: your details are kept.',abrirBtn:'Open in Chrome',copiarBtn:'Copy link',copiado:'Link copied. Paste it in your browser.',abrirAyuda:'If it doesn’t open, tap the three dots ⋮ at the top right and choose “Open in Chrome”.',abrirIos:'Tap the share or ⋯ button and choose “Open in Safari”, or copy the link and paste it in Safari.',enApp:'Open this page in your browser first (see the green box above).',
+abrirT:'Open this page in your browser',abrirP:'You’re viewing this page inside an app (like WhatsApp), where Meta and Google don’t allow connecting your account. Open it in your browser: your details are kept.',abrirBtn:'Open in Chrome',copiarBtn:'Copy link',copiadoBtn:'Copied ✓',manual:'Press and hold the link, tap “Copy” and paste it in your browser.',copiado:'Link copied. Open your browser, paste it in the address bar and go.',abrirAyuda:'If it doesn’t open, tap the three dots ⋮ at the top right and choose “Open in Chrome”.',abrirIos:'Tap the share or ⋯ button and choose “Open in Safari”, or copy the link and paste it in Safari.',enApp:'Open this page in your browser first (see the green box above).',
 s1d:'If Meta asks you to add a payment method or card, tap <strong>Skip</strong>. Franco IA takes care of that step for you.',
 btnWa:'Connect my WhatsApp',s2:'2. Your Google Calendar',s2a:'This way the assistant only offers your free times and books appointments for you.',btnGoogle:'Connect my calendar',
 s2b:'While Google finishes verifying Franco IA, you may see an “unverified app” notice. To continue, tap “Advanced” and then “Go to francoia.com”.',
@@ -122,15 +123,20 @@ if(LANG==='en'){
 // Se ofrece abrir la misma dirección (con n y t) en el navegador del celular.
 var UA=navigator.userAgent||'', ANDROID=/Android/i.test(UA), IOS=/iPhone|iPad|iPod/i.test(UA);
 var EN_APP=(ANDROID&&/; wv\)/.test(UA))||/WhatsApp|FBAN|FBAV|FB_IAB|Instagram|Line\//i.test(UA);
-var TXT=LANG==='en'?EN:{copiado:'Enlace copiado. Pégalo en tu navegador.',abrirIos:'Toca el botón de compartir o ⋯ y elige «Abrir en Safari», o copia el enlace y pégalo en Safari.',enApp:'Primero abre esta página en tu navegador (mira el recuadro verde de arriba).'};
+var TXT=LANG==='en'?EN:{copiadoBtn:'Copiado ✓',manual:'Mantén el dedo sobre el enlace, toca «Copiar» y pégalo en Chrome.',copiado:'Enlace copiado. Abre Chrome, pégalo en la barra de direcciones y entra.',abrirIos:'Toca el botón de compartir o ⋯ y elige «Abrir en Safari», o copia el enlace y pégalo en Safari.',enApp:'Primero abre esta página en tu navegador (mira el recuadro verde de arriba).'};
 if(EN_APP){
   $('abrir').hidden=false;
   var url=location.href.split('#')[0];
   if(ANDROID){$('btn-chrome').href='intent://'+url.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(url)+';end';}
   else{$('btn-chrome').style.display='none';$('abrir-ayuda').textContent=TXT.abrirIos;}
+  var campo=$('abrir-url'); campo.value=url;
+  campo.addEventListener('focus',function(){campo.select();});
+  // Dentro de WhatsApp el portapapeles moderno suele estar bloqueado: se copia seleccionando el campo (método clásico).
+  var copiarViejo=function(){campo.focus();campo.select();try{campo.setSelectionRange(0,url.length);}catch(e){}var ok=false;try{ok=document.execCommand('copy');}catch(e){}return ok;};
   $('btn-copiar').addEventListener('click',function(){
-    var listo=function(){$('abrir-ayuda').textContent=TXT.copiado;};
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(listo,function(){prompt('',url);});}else{prompt('',url);}
+    var listo=function(){$('abrir-ayuda').textContent=TXT.copiado;$('btn-copiar').textContent=TXT.copiadoBtn;};
+    var falla=function(){if(copiarViejo())listo();else{campo.focus();campo.select();$('abrir-ayuda').textContent=TXT.manual;}};
+    if(navigator.clipboard&&navigator.clipboard.writeText&&window.isSecureContext){navigator.clipboard.writeText(url).then(listo,falla);}else{falla();}
   });
 }
 var okWa='fia_wa_ok_'+negocio, okGo='fia_google_ok_'+negocio;
