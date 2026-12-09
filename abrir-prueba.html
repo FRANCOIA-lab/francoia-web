@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Prueba: abrir en el navegador — Franco IA</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;margin:0;padding:24px 20px;color:#1D1D1F;line-height:1.5}
+h1{font-size:22px;margin:0 0 6px}
+p{margin:8px 0;font-size:15px;color:#424245}
+.ua{font-family:monospace;font-size:12px;background:#F5F5F7;border-radius:10px;padding:10px;word-break:break-all}
+a.b,button.b{display:block;width:100%;box-sizing:border-box;margin-top:12px;padding:14px 16px;border-radius:14px;border:1px solid #D2D2D7;background:#FFFFFF;color:#1D1D1F;font-size:16px;text-align:left;text-decoration:none}
+a.b strong,button.b strong{display:inline-block;width:28px}
+</style>
+</head>
+<body>
+<h1>Prueba: abrir en el navegador</h1>
+<p>Toca cada opción, una por una. Si alguna te saca de WhatsApp y abre Chrome (o te pregunta con qué abrir), anota el número y vuelve a WhatsApp para probar la siguiente.</p>
+<p class="ua" id="ua"></p>
+<a class="b" id="o1" href="#"><strong>1</strong>Intent a Chrome</a>
+<a class="b" id="o2" href="#"><strong>2</strong>Intent al navegador que tengas</a>
+<a class="b" id="o3" href="#" target="_blank" rel="noopener"><strong>3</strong>Enlace normal en ventana nueva</a>
+<a class="b" id="o4" href="#"><strong>4</strong>Esquema googlechrome://</a>
+<button class="b" id="o5" type="button"><strong>5</strong>Abrir ventana con JavaScript</button>
+<script>
+var dest='https://francoia.com/?desde=prueba', sin=dest.replace(/^https:\/\//,'');
+document.getElementById('ua').textContent=navigator.userAgent;
+document.getElementById('o1').href='intent://'+sin+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(dest)+';end';
+document.getElementById('o2').href='intent://'+sin+'#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end';
+document.getElementById('o3').href=dest;
+document.getElementById('o4').href='googlechrome://navigate?url='+encodeURIComponent(dest);
+document.getElementById('o5').addEventListener('click',function(){window.open(dest,'_blank');});
+</script>
+</body>
+</html>
