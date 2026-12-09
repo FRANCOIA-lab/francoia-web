@@ -148,7 +148,9 @@ if(leer(okWa)){estado('estado-wa',S.waOk+'.','ok');}else{estado('estado-wa',S.lo
 if(leer(okGo)){estado('estado-google',S.calOk,'ok');}
 
 // ----- WhatsApp: registro integrado de Meta (coexistencia) -----
-var waba=null, numero=null, codigo=null, enviado=false;
+var waba=null, numero=null, codigo=null, enviado=false, ventanaRU='';
+// Se guarda el redirect_uri con que el SDK abre la ventana de Meta: Meta a veces lo exige para aceptar el código (error 36008).
+(function(){var o=window.open;window.open=function(u){try{var x=new URL(String(u),location.href);if(/(^|\.)facebook\.com$/.test(x.hostname)&&x.searchParams.get('redirect_uri'))ventanaRU=x.searchParams.get('redirect_uri');}catch(e){}return o.apply(window,arguments);};})();
 window.addEventListener('message',function(ev){
   if(!/(^|\.)facebook\.com$/.test(new URL(ev.origin).hostname))return;
   var d; try{d=JSON.parse(ev.data);}catch(e){return;}
@@ -161,7 +163,7 @@ window.addEventListener('message',function(ev){
 function terminarWA(sinCuenta){
   if(enviado||!codigo||(!waba&&!sinCuenta))return; enviado=true;
   estado('estado-wa',S.saving);
-  enviar({accion:'whatsapp',code:codigo,waba_id:waba,phone_number_id:numero}).then(function(r){
+  enviar({accion:'whatsapp',code:codigo,waba_id:waba,phone_number_id:numero,redirect_uri:ventanaRU}).then(function(r){
     if(r&&r.ok){guardar(okWa,'1');estado('estado-wa',S.waOk+(r.telefono?' ('+r.telefono+')':'')+'.','ok');}
     else{enviado=false;estado('estado-wa',(r&&r.error)||S.saveErr,'error');$('btn-wa').disabled=false;}
   }).catch(function(){enviado=false;estado('estado-wa',S.offline,'error');$('btn-wa').disabled=false;});
