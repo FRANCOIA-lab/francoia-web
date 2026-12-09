@@ -127,7 +127,10 @@ var TXT=LANG==='en'?EN:{copiadoBtn:'Copiado ✓',manual:'Mantén el dedo sobre e
 if(EN_APP){
   $('abrir').hidden=false;
   var url=location.href.split('#')[0];
-  if(ANDROID){$('btn-chrome').href='intent://'+url.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(url)+';end';}
+  if(ANDROID){$('btn-chrome').href='intent://'+url.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(url)+';end';
+    // Salta solo a Chrome una vez (sin que el cliente toque nada); si el celular no lo permite, queda el recuadro verde.
+    var yaSalto=false; try{yaSalto=sessionStorage.getItem('fia_chrome')==='1';sessionStorage.setItem('fia_chrome','1');}catch(e){}
+    if(!yaSalto&&/WhatsApp|; wv\)/.test(UA)){setTimeout(function(){location.href=$('btn-chrome').href;},300);}}
   else{$('btn-chrome').style.display='none';$('abrir-ayuda').textContent=TXT.abrirIos;}
   var campo=$('abrir-url'); campo.value=url;
   campo.addEventListener('focus',function(){campo.select();});
