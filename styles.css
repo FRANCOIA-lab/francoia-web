@@ -613,3 +613,19 @@ h1, h2, h3, p { margin: 0; }
   .fia-root .fia-bigprice { font-size: 40px; }
   .fia-root .fia-small { font-size: 13px; }
 }
+
+/* Menú desplegable del encabezado (celular) */
+.fia-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; margin: -6px -8px -6px 0; border: 0; background: transparent; color: #1D1D1F; border-radius: 10px; cursor: pointer; }
+.fia-menu-btn:hover, .fia-menu-btn[aria-expanded="true"] { background: #F5F5F7; }
+.fia-menu { display: none; }
+@media (max-width: 640px) {
+  .fia-header-inner { flex-wrap: nowrap; padding: 10px 18px; }
+  .fia-nav { flex-wrap: nowrap; gap: 16px; font-size: 15px; }
+  .fia-nav .fia-hide-sm { display: none; }
+  .fia-menu-btn { display: inline-flex; }
+  .fia-menu:not([hidden]) { display: flex; flex-direction: column; padding: 4px 18px 16px; border-top: 1px solid #E8E8ED; }
+  .fia-menu a { padding: 13px 2px; color: #1D1D1F; text-decoration: none; font-size: 17px; border-bottom: 1px solid #F0F0F3; }
+  .fia-menu a:hover { color: #0A7D38; }
+  .fia-menu-country { padding-top: 14px; }
+  .fia-menu-country .fia-country-select { font-size: 15px; padding: 10px 34px 10px 14px; }
+}

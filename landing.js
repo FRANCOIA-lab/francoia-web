@@ -75,22 +75,38 @@ var faqHtml = T.faq.map(function (qa) {
 }).join('');
 var langSwitch = loc.switchTo ? '<a class="fia-nav-link" href="/' + loc.switchTo.code + '/" data-switch="' + loc.switchTo.code + '" lang="' + (loc.switchTo.code === 'us' ? 'en' : 'es') + '">' + esc(loc.switchTo.label) + '</a>' : '';
 
+var menuLabel = T.legal === 'en' ? 'Menu' : 'Menú';
+var countrySelect = function (id) {
+  return '<div class="fia-country-wrap"><select id="' + id + '" class="fia-country-select" aria-label="' + esc(T.nav.country) + '">' + countryOptions() + '</select>' +
+    '<svg class="fia-country-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></div>';
+};
 var html = '' +
 '<div class="fia-root">' +
 '<header class="fia-header"><div class="fia-header-inner">' +
   '<a class="fia-brand" href="./"><span class="fia-logo" role="img" aria-label="' + esc(T.logoAlt) + '"></span><span class="fia-brand-name">FRANCO IA</span></a>' +
   '<nav class="fia-nav">' +
-    '<a class="fia-nav-link" href="' + demoHref + '">' + esc(T.nav.demo) + '</a>' +
+    // En celular solo quedan «Iniciar sesión», «Pagar» (Colombia) y el menú; lo demás pasa al menú desplegable.
+    '<a class="fia-nav-link fia-hide-sm" href="' + demoHref + '">' + esc(T.nav.demo) + '</a>' +
     '<a class="fia-nav-link fia-hide-sm" href="#precio">' + esc(T.nav.plans) + '</a>' +
     '<a class="fia-nav-link fia-hide-sm" href="#preguntas">' + esc(T.nav.faq) + '</a>' +
     (loc.payPage ? '<a class="fia-nav-link" href="/pagar.html">' + esc(T.nav.pay) + '</a>' : '') +
-    langSwitch +
-    '<div class="fia-country-wrap"><select id="fia-country-select" class="fia-country-select" aria-label="' + esc(T.nav.country) + '">' + countryOptions() + '</select>' +
-    '<svg class="fia-country-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></div>' +
+    (langSwitch ? '<span class="fia-hide-sm">' + langSwitch + '</span>' : '') +
+    '<span class="fia-hide-sm">' + countrySelect('fia-country-select') + '</span>' +
     '<a class="fia-nav-link" href="/panel/">' + esc(T.nav.login) + '</a>' +
-    '<a class="fia-nav-cta" href="' + waInfo + '">' + esc(T.nav.contact) + '</a>' +
+    '<a class="fia-nav-cta fia-hide-sm" href="' + waInfo + '">' + esc(T.nav.contact) + '</a>' +
+    '<button class="fia-menu-btn" type="button" aria-label="' + menuLabel + '" aria-expanded="false" aria-controls="fia-menu">' +
+      '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>' +
   '</nav>' +
-'</div></header>' +
+'</div>' +
+'<div class="fia-menu" id="fia-menu" hidden>' +
+  '<a href="#precio">' + esc(T.nav.plans) + '</a>' +
+  '<a href="' + demoHref + '">' + esc(T.nav.demo) + '</a>' +
+  '<a href="#preguntas">' + esc(T.nav.faq) + '</a>' +
+  langSwitch.replace('class="fia-nav-link"', '') +
+  '<a href="' + waInfo + '">' + esc(T.nav.contact) + ' · WhatsApp</a>' +
+  '<div class="fia-menu-country">' + countrySelect('fia-country-select-m') + '</div>' +
+'</div>' +
+'</header>' +
 
 '<main>' +
 '<section class="fia-hero">' +
@@ -160,14 +176,26 @@ var mount = document.getElementById('fia-app');
 if (mount) mount.innerHTML = html;
 
 function remember(next) { try { localStorage.setItem('fia_country', next); } catch (e) {} }
-var select = document.getElementById('fia-country-select');
-if (select && select.addEventListener) {
+[document.getElementById('fia-country-select'), document.getElementById('fia-country-select-m')].forEach(function (select) {
+  if (!select || !select.addEventListener) return;
   select.addEventListener('change', function () {
     var next = select.value;
     if (!LOCALES[next] || next === loc.code) return;
     remember(next);
     window.location.href = '/' + next + '/';
   });
+});
+var menuBtn = document.querySelector('.fia-menu-btn'), menu = document.getElementById('fia-menu');
+function abrirMenu(si) {
+  if (!menuBtn || !menu) return;
+  menu.hidden = !si;
+  menuBtn.setAttribute('aria-expanded', si ? 'true' : 'false');
+}
+if (menuBtn && menu) {
+  menuBtn.addEventListener('click', function (e) { e.stopPropagation(); abrirMenu(menu.hidden); });
+  menu.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a')) abrirMenu(false); });
+  document.addEventListener('click', function (e) { if (!menu.hidden && !menu.contains(e.target)) abrirMenu(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') abrirMenu(false); });
 }
 if (document.addEventListener) {
   document.addEventListener('click', function (e) {
