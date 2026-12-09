@@ -154,11 +154,12 @@ window.addEventListener('message',function(ev){
   var d; try{d=JSON.parse(ev.data);}catch(e){return;}
   if(!d||d.type!=='WA_EMBEDDED_SIGNUP')return;
   if(String(d.event).indexOf('FINISH')===0){waba=d.data&&d.data.waba_id;numero=d.data&&d.data.phone_number_id;terminarWA();}
-  else if(d.event==='CANCEL'){estado('estado-wa',S.cancel,'error');$('btn-wa').disabled=false;}
-  else if(d.event==='ERROR'){estado('estado-wa',S.metaErr,'error');$('btn-wa').disabled=false;}
+  else if(d.event==='CANCEL'){estado('estado-wa',S.cancel+(d.data&&d.data.current_step?' ('+d.data.current_step+')':''),'error');$('btn-wa').disabled=false;}
+  else if(d.event==='ERROR'){estado('estado-wa',S.metaErr+(d.data&&d.data.error_message?' Meta: '+String(d.data.error_message).slice(0,160):''),'error');$('btn-wa').disabled=false;}
 });
-function terminarWA(){
-  if(enviado||!codigo||!waba)return; enviado=true;
+// Si Meta entrega el permiso pero no el aviso con la cuenta, el servidor le pregunta a Meta qué cuenta se autorizó.
+function terminarWA(sinCuenta){
+  if(enviado||!codigo||(!waba&&!sinCuenta))return; enviado=true;
   estado('estado-wa',S.saving);
   enviar({accion:'whatsapp',code:codigo,waba_id:waba,phone_number_id:numero}).then(function(r){
     if(r&&r.ok){guardar(okWa,'1');estado('estado-wa',S.waOk+(r.telefono?' ('+r.telefono+')':'')+'.','ok');}
@@ -175,7 +176,7 @@ $('btn-wa').addEventListener('click',function(){
   $('btn-wa').disabled=true; estado('estado-wa',S.follow);
   FB.login(function(resp){
     if(resp&&resp.authResponse&&resp.authResponse.code){codigo=resp.authResponse.code;
-      if(waba)terminarWA(); else setTimeout(function(){if(!waba&&!enviado){estado('estado-wa',S.noData,'error');$('btn-wa').disabled=false;}},15000);}
+      if(waba)terminarWA(); else setTimeout(function(){if(!enviado)terminarWA(true);},4000);}
     else{$('btn-wa').disabled=false; if(!waba)estado('estado-wa',S.notDone,'error');}
   },{config_id:CONFIG_ID,response_type:'code',override_default_response_type:true,extras:{setup:{},featureType:'whatsapp_business_app_onboarding',sessionInfoVersion:'3'}});
 });
