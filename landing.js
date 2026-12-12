@@ -70,7 +70,7 @@ var waInfo = waHref(waText('info'));
 var demoHref = '/demo.html?pais=' + loc.code;
 var payChipsHtml = pay.chips.map(function (chip) { return '<span class="fia-chip">' + esc(chip) + '</span>'; }).join('');
 var payCtaHtml = pay.ctaLabel ? '<a class="fia-pay-btn" href="' + esc(pay.ctaHref) + '">' + esc(pay.ctaLabel) + '</a>' : '';
-var faqHtml = T.faq.map(function (qa) {
+var faqHtml = T.faq.map(function (qa) { return loc.faqOverride && loc.faqOverride[qa[0]] ? [qa[0], loc.faqOverride[qa[0]]] : qa; }).map(function (qa) {
   return '<div class="fia-faq-item"><h3>' + esc(qa[0]) + '</h3><p>' + esc(fill(qa[1], { phone: phone, pay: loc.faqPay })) + '</p></div>';
 }).join('');
 var langSwitch = loc.switchTo ? '<a class="fia-nav-link" href="/' + loc.switchTo.code + '/" data-switch="' + loc.switchTo.code + '" lang="' + (loc.switchTo.code === 'us' ? 'en' : 'es') + '">' + esc(loc.switchTo.label) + '</a>' : '';
@@ -120,7 +120,7 @@ var html = '' +
     '<a class="fia-link-green" style="margin-top:6px" href="#precio">' + esc(T.seePlans) + '</a>' +
   '</div>' +
   '<div class="fia-hero-actions"><a class="fia-btn-primary" href="' + demoHref + '">' + esc(T.demoCta) + '</a><a class="fia-link-green" href="' + waInfo + '">' + esc(T.advisor) + '</a></div>' +
-  '<p class="fia-small">' + esc(T.small) + '</p>' +
+  '<p class="fia-small">' + esc(loc.small || T.small) + '</p>' +
 '</section>' +
 
 '<section class="fia-bg-alt"><div class="fia-sec">' +
@@ -149,7 +149,7 @@ var html = '' +
     '<p class="fia-pay-desc">' + pay.description + '</p>' +
     '<div class="fia-chips">' + payChipsHtml + '</div>' +
     payCtaHtml +
-    '<p style="font-size:14px;color:#6E6E73">' + esc(pay.note) + ' ' + esc(T.refundNote) + ' <a href="' + LEGAL.refunds + '">' + esc(T.footer.refunds) + ' ›</a></p>' +
+    '<p style="font-size:14px;color:#6E6E73">' + esc(pay.note) + ' ' + esc(loc.refundNote || T.refundNote) + ' <a href="' + LEGAL.refunds + '">' + esc(T.footer.refunds) + ' ›</a></p>' +
   '</div>' +
   (loc.finalPrices ? '' : '<p class="fia-tax-footnote">' + esc(T.taxNote) + '</p>') +
 '</div></section>' +
