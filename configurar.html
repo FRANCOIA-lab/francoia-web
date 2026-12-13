@@ -49,7 +49,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid #0A7D38;outline-offset
 .dia .nom{font-weight:500}
 .dia .tramos{margin-top:8px}
 .tramo{display:flex;align-items:center;gap:8px;margin-top:6px}
-.tramo input{margin-top:0;padding:10px}
+.tramo input{margin-top:0;padding:10px;min-width:0;flex:1}
+#dia-semana .chips{gap:6px}#dia-semana .chip{padding:8px 12px;font-size:14px}
 .tramo span{color:#6E6E73;font-size:14px}
 .sw{position:relative;width:48px;height:28px;flex:none}
 .sw input{opacity:0;width:0;height:0}
@@ -111,7 +112,7 @@ footer{background:#F5F5F7}
 <h2 data-t="horT">Horario</h2>
 <p class="sub" data-t="horSub">El asistente solo ofrece citas en estos horarios.</p>
 <div id="dias"></div>
-<div class="mini"><button type="button" class="link" id="copiarLunes" data-t="copiarLunes">Usar el horario del lunes en todos los días abiertos</button></div>
+<div class="mini"><button type="button" class="link" id="copiarLunes"></button></div>
 <div id="zonaBox" hidden><label class="campo" for="zona" data-t="zonaL">Zona horaria</label><select id="zona"></select></div>
 <div id="festBox" hidden><label class="campo" for="festivos" data-t="festL">Días festivos</label>
 <select id="festivos"><option value="abre" data-t="festAbre">Atiendo en mi horario normal</option><option value="cierra" data-t="festCierra">No atiendo</option><option value="domingo" data-t="festDom">Atiendo en horario de domingo</option></select></div>
@@ -164,7 +165,7 @@ var ES={cargando:'Cargando…',agregar:'+ Agregar servicio',marcarTodos:'Marcar 
  srvSub:'Elige tu tipo de negocio y te cargamos los servicios más comunes con su duración. Escribe tu precio en los que haces y desmarca los demás.',
  srvOtro:'Agrega tus servicios con su precio y duración.',nomSrv:'Servicio',precio:'Precio',min:'min',quitar:'Quitar',
  contador:function(n){return n===1?'1 servicio marcado.':n+' servicios marcados.';},
- dias:['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'],cerrado:'Cerrado',pausa:'+ Agregar pausa (ej. almuerzo)',a:'a',
+ dias:['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'],diasCortos:['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'],cerrado:'Cerrado',lav:'Lunes a viernes',lavSub:'Toca un día para cerrarlo (por ejemplo, si descansas los lunes).',porDia:'Prefiero un horario distinto para cada día',simple:'Volver al horario simple',pausa:'+ Agregar pausa (ej. almuerzo)',a:'a',
  idiomas:[['es','Español'],['en','Inglés']],guardar:'Guardar y activar',guardando:'Guardando…',offline:'Sin conexión. Intenta de nuevo.',error:'Algo falló de nuestro lado. Intenta de nuevo en unos minutos.',
  faltaNicho:'Elige tu tipo de negocio o agrega tus servicios.',
  okT:'¡Listo! Tu asistente quedó configurado.',okP:'Te acabamos de escribir por WhatsApp con los siguientes pasos.',okPrueba:function(d){return 'Tu asistente ya está atendiendo: tienes '+d+' días gratis con el servicio completo. Revisa tu WhatsApp.';},volver:'Volver a WhatsApp',
@@ -179,9 +180,9 @@ var EN={h1:'Set up your assistant.',intro:'Review and adjust these details. When
  srvSub:'Choose your type of business and we load the most common services with their duration. Enter your price for the ones you offer and unselect the rest.',
  srvOtro:'Add your services with their price and duration.',nomSrv:'Service',precio:'Price',min:'min',quitar:'Remove',
  contador:function(n){return n===1?'1 service selected.':n+' services selected.';},
- horT:'Hours',horSub:'The assistant only offers appointments within these hours.',copiarLunes:'Use Monday’s hours on every open day',zonaL:'Time zone',
+ horT:'Hours',horSub:'The assistant only offers appointments within these hours.',zonaL:'Time zone',
  festL:'Public holidays',festAbre:'Open as usual',festCierra:'Closed',festDom:'Sunday hours',
- dias:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],cerrado:'Closed',pausa:'+ Add a break (e.g. lunch)',a:'to',
+ dias:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],diasCortos:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],cerrado:'Closed',lav:'Monday to Friday',lavSub:'Tap a day to close it (for example, if you’re closed on Mondays).',porDia:'I’d rather set different hours for each day',simple:'Back to simple hours',pausa:'+ Add a break (e.g. lunch)',a:'to',
  prosT:'Your team',prosSub:'Write each professional’s name, separated by commas. If it’s just you, leave it empty.',
  citasT:'On every confirmation',dirL:'Business address (optional)',indL:'Something the assistant should always say (optional)',
  persT:'Your personal number',persSub:'Another number of yours, different from the business one. From there you test your assistant, get new-appointment alerts and manage it with buttons.',
@@ -282,34 +283,63 @@ $('agregar').addEventListener('click',function(){
   var ins=$('lista').querySelectorAll('.srv');ins[ins.length-1].querySelector('input[type=text]').focus();borrador();
 });
 
-// Horario: lunes a sábado 8:00–18:00 por defecto.
-var ORDEN=[1,2,3,4,5,6,0];
+// Horario. Modo simple (por defecto): lunes a viernes con un mismo horario (cada día se puede cerrar), sábado y domingo aparte.
+// Modo por día: cada día con su horario. Ambos guardan lo mismo: horario[día] = [[abre, cierra], …].
+var ORDEN=[1,2,3,4,5,6,0], modo='grupo', semana=[['08:00','18:00']], abiertos={1:true,2:true,3:true,4:true,5:true};
+function copia(tr){return tr.map(function(t){return [t[0],t[1]];});}
+function sincronizar(){if(modo==='grupo')[1,2,3,4,5].forEach(function(d){horario[d]=abiertos[d]?copia(semana):[];});}
+function cambio(){sincronizar();borrador();}
+function editorTramos(tr,nombre){
+  var cuerpo=el('div',{'class':'tramos'});
+  tr.forEach(function(t,k){
+    var a=el('input',{type:'time',step:'900','aria-label':nombre});a.value=t[0];
+    var z=el('input',{type:'time',step:'900','aria-label':nombre});z.value=t[1];
+    a.addEventListener('change',function(){t[0]=a.value;cambio();});z.addEventListener('change',function(){t[1]=z.value;cambio();});
+    var fila=el('div',{'class':'tramo'},[a,el('span',{text:S.a}),z]);
+    if(k>0){var x=el('button',{type:'button','class':'x',title:S.quitar,'aria-label':S.quitar,text:'×'});x.addEventListener('click',function(){tr.splice(k,1);cambio();pintarHorario();});fila.appendChild(x);}
+    cuerpo.appendChild(fila);
+  });
+  if(tr.length===1){var p=el('button',{type:'button','class':'link',text:S.pausa});p.addEventListener('click',function(){
+    var fin=tr[0][1];tr[0][1]='12:00';if(tr[0][0]>='12:00')tr[0][1]=fin;tr.push(['14:00',fin>'14:00'?fin:'18:00']);cambio();pintarHorario();});cuerpo.appendChild(p);}
+  return cuerpo;
+}
+function bloqueDia(d,titulo,porDefecto){
+  var tr=horario[d]||(horario[d]=[]);
+  var sw=el('input',{type:'checkbox','aria-label':titulo});sw.checked=tr.length>0;
+  sw.addEventListener('change',function(){horario[d]=sw.checked?copia(porDefecto):[];cambio();pintarHorario();});
+  return el('div',{'class':'dia',id:'dia-'+d},[el('div',{'class':'top'},[el('span',{'class':'nom',text:titulo}),el('label',{'class':'sw'},[sw,el('i')])]),
+    tr.length?editorTramos(tr,titulo):el('span',{'class':'cerrado',text:S.cerrado})]);
+}
 function pintarHorario(){
   var c=$('dias');c.innerHTML='';
-  ORDEN.forEach(function(d){
-    var tr=horario[d]||[];
-    var sw=el('input',{type:'checkbox','aria-label':S.dias[d]});sw.checked=tr.length>0;
-    var top=el('div',{'class':'top'},[el('span',{'class':'nom',text:S.dias[d]}),el('label',{'class':'sw'},[sw,el('i')])]);
-    var cuerpo=el('div',{'class':'tramos'});
-    if(!tr.length)cuerpo.appendChild(el('span',{'class':'cerrado',text:S.cerrado}));
-    tr.forEach(function(t,k){
-      var a=el('input',{type:'time',step:'900','aria-label':S.dias[d]});a.value=t[0];
-      var z=el('input',{type:'time',step:'900','aria-label':S.dias[d]});z.value=t[1];
-      a.addEventListener('change',function(){t[0]=a.value;borrador();});z.addEventListener('change',function(){t[1]=z.value;borrador();});
-      var fila=el('div',{'class':'tramo'},[a,el('span',{text:S.a}),z]);
-      if(k>0){var x=el('button',{type:'button','class':'x',title:S.quitar,'aria-label':S.quitar,text:'×'});x.addEventListener('click',function(){tr.splice(k,1);pintarHorario();borrador();});fila.appendChild(x);}
-      cuerpo.appendChild(fila);
+  if(modo==='grupo'){
+    var chips=el('div',{'class':'chips'});
+    [1,2,3,4,5].forEach(function(d){
+      var b=el('button',{type:'button','class':'chip','aria-pressed':String(!!abiertos[d]),text:S.diasCortos[d]});
+      b.addEventListener('click',function(){abiertos[d]=!abiertos[d];cambio();pintarHorario();});chips.appendChild(b);
     });
-    if(tr.length===1){var p=el('button',{type:'button','class':'link',text:S.pausa});p.addEventListener('click',function(){
-      var fin=tr[0][1];tr[0][1]='12:00';if(tr[0][0]>='12:00')tr[0][1]=fin;tr.push(['14:00',fin>'14:00'?fin:'18:00']);pintarHorario();borrador();});cuerpo.appendChild(p);}
-    sw.addEventListener('change',function(){horario[d]=sw.checked?[['08:00','18:00']]:[];pintarHorario();borrador();});
-    c.appendChild(el('div',{'class':'dia',id:'dia-'+d},[top,cuerpo]));
-  });
+    var hay=[1,2,3,4,5].some(function(d){return abiertos[d];});
+    c.appendChild(el('div',{'class':'dia',id:'dia-semana'},[el('div',{'class':'top'},[el('span',{'class':'nom',text:S.lav})]),
+      el('p',{'class':'sub',text:S.lavSub}),chips,hay?editorTramos(semana,S.lav):el('span',{'class':'cerrado',text:S.cerrado})]));
+    c.appendChild(bloqueDia(6,S.dias[6],semana));
+    c.appendChild(bloqueDia(0,S.dias[0],[['09:00','14:00']]));
+  } else ORDEN.forEach(function(d){c.appendChild(bloqueDia(d,S.dias[d],[['08:00','18:00']]));});
+  $('copiarLunes').textContent=modo==='grupo'?S.porDia:S.simple;
 }
 $('copiarLunes').addEventListener('click',function(){
-  var l=horario[1]||[];if(!l.length)return;
-  ORDEN.forEach(function(d){if(d!==1&&(horario[d]||[]).length)horario[d]=l.map(function(t){return [t[0],t[1]];});});pintarHorario();borrador();
+  if(modo==='grupo'){modo='dia';}
+  else{ // vuelve al modo simple con el horario del primer día abierto entre semana
+    var base=[1,2,3,4,5].filter(function(d){return (horario[d]||[]).length;})[0];
+    semana=base?copia(horario[base]):[['08:00','18:00']];[1,2,3,4,5].forEach(function(d){abiertos[d]=!!(horario[d]||[]).length;});modo='grupo';sincronizar();}
+  pintarHorario();borrador();
 });
+// Al cargar: si entre semana todos los días abiertos tienen el mismo horario, se usa el modo simple.
+function modoDesde(h){
+  var dias=[1,2,3,4,5].filter(function(d){return (h[d]||[]).length;});
+  var iguales=dias.every(function(d){return JSON.stringify(h[d])===JSON.stringify(h[dias[0]]);});
+  if(!iguales){modo='dia';return;}
+  modo='grupo';if(dias.length)semana=copia(h[dias[0]]);[1,2,3,4,5].forEach(function(d){abiertos[d]=dias.indexOf(d)>=0;});
+}
 
 function pintarIdiomas(){
   var c=$('idiomas');c.innerHTML='';
@@ -346,6 +376,7 @@ llamar({accion:'leer'}).then(function(r){
   if(b&&b.horario&&Object.keys(b.horario).length)horario=b.horario;
   else if(a.f_horario)horario=JSON.parse(JSON.stringify(a.f_horario));
   else{horario={};[1,2,3,4,5,6].forEach(function(d){horario[d]=[['08:00','18:00']];});horario[0]=[];}
+  modoDesde(horario);
   // Zona horaria y festivos
   if(r.zonas.length){$('zonaBox').hidden=false;var z=$('zona');z.appendChild(el('option',{value:'',text:'—'}));
     r.zonas.forEach(function(x){z.appendChild(el('option',{value:x.tz,text:x.nombre}));});
