@@ -167,7 +167,7 @@ var ES={cargando:'Cargando…',agregar:'+ Agregar servicio',marcarTodos:'Marcar 
  dias:['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'],cerrado:'Cerrado',pausa:'+ Agregar pausa (ej. almuerzo)',a:'a',
  idiomas:[['es','Español'],['en','Inglés']],guardar:'Guardar y activar',guardando:'Guardando…',offline:'Sin conexión. Intenta de nuevo.',error:'Algo falló de nuestro lado. Intenta de nuevo en unos minutos.',
  faltaNicho:'Elige tu tipo de negocio o agrega tus servicios.',
- okT:'¡Listo! Tu asistente quedó configurado.',okP:'Te acabamos de escribir por WhatsApp con los siguientes pasos.',okPrueba:'Tu asistente ya está atendiendo: tienes 7 días gratis con el servicio completo. Revisa tu WhatsApp.',volver:'Volver a WhatsApp',
+ okT:'¡Listo! Tu asistente quedó configurado.',okP:'Te acabamos de escribir por WhatsApp con los siguientes pasos.',okPrueba:function(d){return 'Tu asistente ya está atendiendo: tienes '+d+' días gratis con el servicio completo. Revisa tu WhatsApp.';},volver:'Volver a WhatsApp',
  vencT:'Este link ya venció.',vencP:'Escríbele «web» al chat de Franco IA y te mandamos uno nuevo.',escribir:'Escribir a Franco IA',
  conT:'Primero conecta tu negocio.',conP:'Conecta tu WhatsApp y tu Google Calendar; luego vuelves aquí para configurar tu asistente.',conBtn:'Conectar mi negocio',
  listoT:'Tu asistente ya está configurado.',listoP:'Para cambiar servicios, precios u horario, escríbele «Hola» a tu WhatsApp de negocio desde tu número personal y usa tu menú de dueño.',
@@ -188,7 +188,7 @@ var EN={h1:'Set up your assistant.',intro:'Review and adjust these details. When
  datosT:'Your account details',datosSub:'We only use them for your account and payments; your customers never see them.',titL:'Your full name',corL:'Your email',ciuL:'Your city',
  idiomas:[['en','English'],['es','Spanish']],guardar:'Save and activate',guardando:'Saving…',offline:'No connection. Please try again.',error:'Something went wrong on our side. Please try again in a few minutes.',
  faltaNicho:'Choose your type of business or add your services.',
- okT:'Done! Your assistant is set up.',okP:'We just messaged you on WhatsApp with the next steps.',okPrueba:'Your assistant is already answering: you have 7 free days with the full service. Check your WhatsApp.',volver:'Back to WhatsApp',
+ okT:'Done! Your assistant is set up.',okP:'We just messaged you on WhatsApp with the next steps.',okPrueba:function(d){return 'Your assistant is already answering: you have '+d+' free days with the full service. Check your WhatsApp.';},volver:'Back to WhatsApp',
  vencT:'This link has expired.',vencP:'Send “web” to the Franco IA chat and we’ll send you a new one.',escribir:'Message Franco IA',
  conT:'First, connect your business.',conP:'Connect your WhatsApp and your Google Calendar, then come back here to set up your assistant.',conBtn:'Connect my business',
  listoT:'Your assistant is already set up.',listoP:'To change services, prices or hours, send “Hi” to your business WhatsApp from your personal number and use your owner menu.',
@@ -388,7 +388,7 @@ $('guardar').addEventListener('click',function(){
     btn.disabled=false;
     if(r&&r.ok){try{localStorage.removeItem(BORRADOR);}catch(e){}
       $('h1').textContent='';$('intro').textContent='';
-      aviso(S.okT,r.prueba?S.okPrueba:S.okP,S.volver,WA310);
+      aviso(S.okT,r.prueba?S.okPrueba(r.prueba):S.okP,S.volver,WA310);
       $('aviso').insertBefore(el('div',{'class':'ok-ico',text:'🎉'}),$('aviso').firstChild);return;}
     if(r&&r.motivo==='vencido')return aviso(S.vencT,S.vencP,S.escribir,WA310+'?text=web');
     if(r&&r.motivo==='listo')return aviso(S.listoT,S.listoP,S.volver,WA310);
