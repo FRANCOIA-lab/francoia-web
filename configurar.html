@@ -136,6 +136,8 @@ footer{background:#F5F5F7}
 <h2 data-t="persT">Tu número personal</h2>
 <p class="sub" data-t="persSub">Otro número tuyo, distinto al del negocio. Desde ahí pruebas tu asistente, recibes los avisos de citas nuevas y lo manejas con botones.</p>
 <input type="tel" id="personal" maxlength="20" autocomplete="tel" inputmode="tel">
+<label class="chk"><input type="checkbox" id="solo"><span id="soloTxt">Solo tengo este número (el mismo del negocio)</span></label>
+<p class="sub" id="soloNota" hidden>Sin problema: manejas tu asistente desde tu panel web, entrando con este mismo número (el código te llega por el chat de Franco IA). Las citas nuevas también te aparecen en tu Google Calendar.</p>
 </section>
 
 <section class="card" id="c-datos">
@@ -194,13 +196,13 @@ var EN={h1:'Set up your assistant.',intro:'Review and adjust these details. When
  conT:'First, connect your business.',conP:'Connect your WhatsApp and your Google Calendar, then come back here to set up your assistant.',conBtn:'Connect my business',
  listoT:'Your assistant is already set up.',listoP:'To change services, prices or hours, send “Hi” to your business WhatsApp from your personal number and use your owner menu.',
  placeNombre:'Kings Cut Barbershop',placeDir:'123 Main St, Miami, FL',placeInd:'E.g.: Please arrive 5 minutes early. Cash or card.',placePers:'+1 786 555 1234',placePersInt:'+1 786 555 1234',placeTit:'Laura Smith',placeCiu:'Miami',placeCor:'laura@gmail.com',
- terms:'Terms of Service',privacy:'Privacy Policy',acepta:'I accept the <a href="/en/privacy.html" target="_blank" rel="noopener">privacy policy</a>.'};
+ terms:'Terms of Service',soloTxt:'I only have this number (the same as the business)',soloNota:'No problem: you manage your assistant from your web panel, signing in with this same number (the code arrives in the Franco IA chat). New appointments also show up in your Google Calendar.',privacy:'Privacy Policy',acepta:'I accept the <a href="/en/privacy.html" target="_blank" rel="noopener">privacy policy</a>.'};
 var S=ES;
 function idioma(l){
   LANG=l; S=l==='en'?Object.assign({},ES,EN):ES;
   if(l==='en'){document.documentElement.lang='en';document.title='Set up your assistant — Franco IA';
     [].forEach.call(document.querySelectorAll('[data-t]'),function(e){var v=EN[e.getAttribute('data-t')];if(v)e.textContent=v;});
-    $('h1').textContent=EN.h1;$('intro').textContent=EN.intro;$('aceptaTxt').innerHTML=EN.acepta;
+    $('h1').textContent=EN.h1;$('soloTxt').textContent=EN.soloTxt;$('soloNota').textContent=EN.soloNota;$('intro').textContent=EN.intro;$('aceptaTxt').innerHTML=EN.acepta;
     $('lnk-terms').textContent=EN.terms;$('lnk-terms').href='/en/terms.html';$('lnk-privacy').textContent=EN.privacy;$('lnk-privacy').href='/en/privacy.html';}
   $('cargandoTxt').textContent=S.cargando;
 }
@@ -384,6 +386,7 @@ llamar({accion:'leer'}).then(function(r){
   if(r.festivos){$('festBox').hidden=false;$('festivos').value=(b&&b.festivos)||a.f_festivos||'abre';}
   if(r.idiomaBot){$('idiomaBox').hidden=false;pintarIdiomas();}
   if(r.plan==='pro'){$('c-pros').hidden=false;$('pros').value=(b&&b.pros)||(a.f_pros||[]).join(', ');}
+  $('solo').addEventListener('change',function(){var on=$('solo').checked;$('personal').hidden=on;$('soloNota').hidden=!on;});
   $('direccion').value=(b&&b.direccion)||a.f_direccion||'';
   $('indicaciones').value=(b&&b.indicaciones)||a.f_indicaciones||'';
   $('personal').value=(b&&b.personal)||(a.f_personal?'+'+a.f_personal:'');
@@ -412,7 +415,7 @@ $('guardar').addEventListener('click',function(){
     servicios:lista.map(function(s){return {nombre:s.nombre,precio:s.precio,duracion:Number(s.duracion),cat:s.cat||undefined};}),
     horario:hor,tz:$('zona').value||undefined,festivos:$('festivos').value,
     pros:$('pros').value.split(/,|\n|\s+y\s+|\s+and\s+/i).map(function(x){return x.trim();}).filter(Boolean),
-    direccion:$('direccion').value,indicaciones:$('indicaciones').value,personal:$('personal').value,
+    direccion:$('direccion').value,indicaciones:$('indicaciones').value,personal:$('personal').value,solo_numero:$('solo').checked,
     datos:{nombre:$('titular').value,correo:$('correo').value,ciudad:$('ciudad').value},acepta:$('acepta').checked};
   var btn=$('guardar');btn.disabled=true;marcar(null,S.guardando);
   llamar(datos).then(function(r){
