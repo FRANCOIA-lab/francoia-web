@@ -355,6 +355,7 @@ header{flex:none;display:flex;align-items:center;gap:8px;padding:6px 12px 7px 6p
 
   // Seguridad: misma sesión que el panel; se cierra tras 5 minutos sin actividad.
   function terminar(texto) {
+    if (token) { try { fetch(BASE + slug + "?panel=salir", { method: "POST", headers: { "content-type": "application/json", "x-fia-panel": token }, body: "{}", keepalive: true }).catch(() => {}); } catch {} }
     try { localStorage.removeItem(LLAVE); sessionStorage.removeItem(HIST); } catch {}
     token = null;
     const f = document.createElement("div"); f.className = "fin";
