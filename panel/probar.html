@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#F6F6F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1C1C1E" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Chat de prueba</title>
+<style>
+:root{
+  --barra:#F6F6F6; --linea:#D1D1D6; --texto:#000; --gris:#8E8E93; --acento:#1DAA61; --link:#027EB5;
+  --fondo:#EFEAE2; --in:#FFFFFF; --out:#D9FDD3; --hora:#667781; --hora-out:#5F7F63; --check:#53BDEB;
+  --sistema:#FFF3C4; --sistema-t:#54656F; --chip:#FFFFFF; --cita:rgba(11,20,26,.05); --cita-barra:#06CF9C; --campo:#FFFFFF;
+  --hoja:#F2F2F7; --fila:#FFFFFF; --sombra:0 1px .5px rgba(11,20,26,.13);
+  --doodle:rgba(84,101,111,.045);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --barra:#1C1C1E; --linea:#38383A; --texto:#FFF; --gris:#8E8E93; --acento:#21C063; --link:#53BDEB;
+    --fondo:#0B141A; --in:#1F2C34; --out:#005C4B; --hora:#8696A0; --hora-out:#99BEB7; --check:#53BDEB;
+    --sistema:#1F2C34; --sistema-t:#FFD279; --chip:#1F2C34; --cita:rgba(255,255,255,.06); --campo:#2C2C2E;
+    --hoja:#1C1C1E; --fila:#2C2C2E; --sombra:0 1px .5px rgba(0,0,0,.3); --doodle:rgba(255,255,255,.028);
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#000}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--texto);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+/* Teléfono: en celular ocupa toda la pantalla; en computador se ve dentro de un iPhone. */
+.marco{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#E9E9EE}
+@media (prefers-color-scheme: dark){.marco{background:#000}}
+.iphone{position:relative;width:100%;height:100%;display:flex;flex-direction:column;background:var(--fondo);overflow:hidden}
+.estatus{display:none}
+@media (min-width:600px) and (min-height:700px){
+  .iphone{width:393px;height:min(852px,calc(100vh - 40px));border-radius:55px;box-shadow:0 0 0 11px #1A1A1C,0 0 0 13px #3A3A3C,0 30px 80px rgba(0,0,0,.35)}
+  .estatus{display:flex;flex:none;height:54px;padding:18px 34px 0 46px;justify-content:space-between;align-items:flex-start;background:var(--barra);font-weight:600;font-size:17px;letter-spacing:-.2px}
+  .estatus .isla{position:absolute;left:50%;top:11px;width:126px;height:37px;margin-left:-63px;background:#000;border-radius:20px}
+  .estatus .ico{display:flex;gap:6px;align-items:center;padding-top:2px}
+  .home{position:absolute;bottom:8px;left:50%;width:140px;height:5px;margin-left:-70px;border-radius:3px;background:var(--texto);opacity:.85;z-index:9}
+}
+@media (max-width:599px),(max-height:699px){.home{display:none}}
+/* Cabecera */
+header{flex:none;display:flex;align-items:center;gap:8px;padding:6px 12px 7px 6px;padding-top:max(6px,env(safe-area-inset-top));background:var(--barra);border-bottom:.5px solid var(--linea);position:relative;z-index:3;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.atras{display:flex;align-items:center;color:var(--link);height:44px;padding:0 2px;font-size:17px;gap:2px}
+.atras svg{width:13px;height:21px}
+.atras .num{min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--link);color:#fff;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;margin-left:2px}
+@media (prefers-color-scheme: dark){.atras .num{background:#3A3A3C;color:#fff}}
+.contacto{flex:1;min-width:0;display:flex;align-items:center;gap:9px;text-align:left}
+.avatar{flex:none;width:36px;height:36px;border-radius:50%;background:#DFE5E7;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+@media (prefers-color-scheme: dark){.avatar{background:#6B7C85}}
+.avatar svg{width:30px;height:30px}
+.quien{min-width:0}
+.quien .n{font-size:16.5px;font-weight:600;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.quien .s{font-size:12.5px;color:var(--gris);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acciones{display:flex;gap:20px;color:var(--link);padding-right:4px}
+.acciones svg{width:26px;height:26px;display:block}
+/* Chat */
+.chat{flex:1;overflow-y:auto;overflow-x:hidden;padding:8px 0 10px;position:relative;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  background-color:var(--fondo);background-image:var(--papel);background-size:300px 300px}
+.dia{display:flex;justify-content:center;margin:6px 0 10px}
+.dia span{background:var(--chip);color:var(--sistema-t);font-size:12.5px;font-weight:500;padding:5px 12px;border-radius:8px;box-shadow:var(--sombra)}
+@media (prefers-color-scheme: dark){.dia span{color:#8696A0}}
+.sis{display:flex;justify-content:center;padding:3px 16px 8px}
+.sis div{max-width:330px;background:var(--sistema);color:#54656F;font-size:12.5px;line-height:1.35;text-align:center;padding:6px 10px 7px;border-radius:8px;box-shadow:var(--sombra);white-space:pre-wrap}
+@media (prefers-color-scheme: dark){.sis div{color:var(--sistema-t)}}
+.sis.dueno div{background:var(--chip);color:var(--sistema-t);text-align:left}
+.sis.dueno b{display:block;margin-bottom:2px;color:var(--acento);font-size:12px}
+.m{display:flex;flex-direction:column;padding:0 16px 0 14px;margin-top:2px}
+.m.sep{margin-top:8px}
+.m.out{align-items:flex-end;padding:0 14px 0 16px}
+.caja{display:flex;flex-direction:column;max-width:min(80%,320px);min-width:96px}
+.b{position:relative;background:var(--in);border-radius:17px;padding:6px 9px 7px 11px;box-shadow:var(--sombra);font-size:16.5px;line-height:1.3;letter-spacing:-.2px;word-wrap:break-word;overflow-wrap:anywhere}
+.out .b{background:var(--out)}
+.b .cola{position:absolute;bottom:0;width:10px;height:16px;display:none}
+.m.ult .b .cola{display:block}
+.in .b .cola{left:-5px}
+.out .b .cola{right:-5px}
+.m.ult.in .b{border-bottom-left-radius:4px}
+.m.ult.out .b{border-bottom-right-radius:4px}
+.txt{white-space:pre-wrap}
+.txt a{color:var(--link);text-decoration:underline}
+.esp{display:inline-block;width:64px;height:10px}
+.out .esp{width:80px}
+.cuerpo{position:relative}
+.meta{position:absolute;right:-2px;bottom:-3px;font-size:11px;color:var(--hora);display:flex;align-items:center;gap:3px;white-space:nowrap}
+.out .meta{color:var(--hora-out)}
+.meta svg{width:16px;height:11px}
+.foto{margin:-3px -6px 6px -8px;border-radius:13px;overflow:hidden;background:rgba(0,0,0,.06)}
+.foto img{display:block;width:100%;max-height:320px;object-fit:cover}
+.boton-int{display:flex;align-items:center;justify-content:center;gap:7px;margin:8px -9px -7px -11px;padding:11px 10px 12px;border-top:.5px solid var(--linea);color:var(--acento);font-size:16px;font-weight:500;width:calc(100% + 20px)}
+.boton-int svg{width:19px;height:19px}
+.resp{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:3px;background:var(--in);border-radius:12px;padding:11px 10px;color:var(--acento);font-size:16px;font-weight:500;box-shadow:var(--sombra);text-align:center}
+.resp svg{width:17px;height:17px;flex:none}
+.resp:active,.boton-int:active{opacity:.55}
+.cita{display:block;margin:-1px -4px 5px -6px;background:var(--cita);border-radius:8px;border-left:4px solid var(--cita-barra);padding:5px 8px 6px;font-size:14px;line-height:1.3}
+.cita .cn{display:flex;justify-content:space-between;gap:10px;font-weight:600;color:var(--cita-barra);font-size:13.5px}
+.cita .cn i{font-style:normal;font-weight:400;color:var(--gris);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.cita .ct{color:var(--gris);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap}
+.m.nueva{animation:entra .18s ease-out}
+@keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* Barra de escribir */
+.pie{flex:none;display:flex;align-items:flex-end;gap:10px;padding:6px 10px 7px 8px;padding-bottom:max(7px,env(safe-area-inset-bottom));background:var(--barra);border-top:.5px solid var(--linea)}
+@media (min-width:600px) and (min-height:700px){.pie{padding-bottom:26px}}
+.pie .ic{flex:none;width:32px;height:36px;display:flex;align-items:center;justify-content:center;color:var(--link)}
+.pie .ic svg{width:26px;height:26px}
+.campo{flex:1;min-width:0;display:flex;align-items:flex-end;background:var(--campo);border:.5px solid var(--linea);border-radius:18px;min-height:36px;padding:0 6px 0 12px}
+.campo textarea{flex:1;min-width:0;border:none;outline:none;background:none;resize:none;font:inherit;font-size:17px;line-height:22px;padding:6px 0 7px;max-height:110px;color:var(--texto)}
+.campo textarea::placeholder{color:var(--gris)}
+.campo .sticker{flex:none;width:28px;height:35px;display:flex;align-items:center;justify-content:center;color:var(--link)}
+.campo .sticker svg{width:22px;height:22px}
+.enviar{flex:none;width:34px;height:34px;margin:1px 0;border-radius:50%;background:var(--acento);color:#fff;display:none;align-items:center;justify-content:center}
+.enviar svg{width:17px;height:17px;margin-left:2px}
+.pie.escribiendo .enviar{display:flex}
+.pie.escribiendo .oculta{display:none}
+/* Hoja de la lista */
+.velo{position:absolute;inset:0;background:rgba(0,0,0,.35);z-index:20;opacity:0;pointer-events:none;transition:opacity .25s}
+.velo.on{opacity:1;pointer-events:auto}
+.hoja{position:absolute;left:0;right:0;bottom:0;max-height:78%;display:flex;flex-direction:column;background:var(--hoja);border-radius:12px 12px 0 0;z-index:21;transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.hoja.on{transform:none}
+.hoja .tope{display:flex;align-items:center;justify-content:center;position:relative;height:56px;flex:none;font-size:17px;font-weight:600}
+.hoja .tope button{position:absolute;left:12px;top:12px;width:32px;height:32px;border-radius:50%;background:rgba(118,118,128,.12);color:var(--gris);display:flex;align-items:center;justify-content:center}
+.hoja .tope button svg{width:13px;height:13px}
+.hoja .filas{overflow-y:auto;padding:0 16px 16px}
+.hoja .grupo{background:var(--fila);border-radius:10px;overflow:hidden}
+.hoja .sec{font-size:13px;color:var(--gris);text-transform:uppercase;padding:14px 16px 6px}
+.op{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 16px;position:relative}
+.op+.op:before{content:"";position:absolute;top:0;left:16px;right:0;border-top:.5px solid var(--linea)}
+.op .t{flex:1;min-width:0}
+.op .t1{font-size:17px;letter-spacing:-.3px}
+.op .t2{font-size:14px;color:var(--gris);margin-top:1px}
+.op .radio{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid #C7C7CC}
+.op.sel .radio{border:6.5px solid var(--acento)}
+.hoja .enviarL{flex:none;display:flex;justify-content:flex-end;padding:10px 16px max(14px,env(safe-area-inset-bottom))}
+.hoja .enviarL button{width:52px;height:52px;border-radius:50%;background:var(--acento);color:#fff;display:flex;align-items:center;justify-content:center;opacity:.35;transition:opacity .15s}
+.hoja .enviarL button svg{width:22px;height:22px;margin-left:3px}
+.hoja .enviarL button.listo{opacity:1}
+/* Menú del contacto */
+.menu .filas{padding:4px 16px 8px}
+.menu .op{justify-content:center;color:var(--link);font-size:17px}
+.menu .op.rojo{color:#FF3B30}
+.fin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:30px;text-align:center;background:var(--fondo);z-index:30;font-size:16px}
+.fin a{color:var(--link);font-weight:600}
+.oculto{display:none!important}
+</style>
+</head>
+<body>
+<div class="marco"><div class="iphone" id="tel">
+  <div class="estatus" aria-hidden="true"><span id="reloj">9:41</span><div class="isla"></div>
+    <span class="ico"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.6c2.2 0 4.2.9 5.7 2.3l1.1-1.1C13 2 10.6 1 8 1S3 2 1.2 3.8l1.1 1.1C3.8 3.5 5.8 2.6 8 2.6zm0 3.2c1.3 0 2.5.5 3.4 1.3l1.1-1.1C11.3 4.9 9.7 4.2 8 4.2s-3.3.7-4.5 1.8l1.1 1.1c.9-.8 2.1-1.3 3.4-1.3zM8 9l2-2c-.5-.5-1.2-.8-2-.8s-1.5.3-2 .8l2 2z" fill="currentColor"/></svg>
+    <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="9" rx="2" fill="currentColor"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2z" fill="currentColor" opacity=".45"/></svg></span></div>
+  <header>
+    <button class="atras" id="atras" type="button" aria-label="Atrás"><svg viewBox="0 0 13 21"><path d="M11 2 2.5 10.5 11 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="num">7</span></button>
+    <button class="contacto" id="contacto" type="button">
+      <span class="avatar"><svg viewBox="0 0 30 30"><circle cx="15" cy="11" r="6" fill="#fff"/><path d="M3 30c0-7 5.4-11 12-11s12 4 12 11z" fill="#fff"/></svg></span>
+      <span class="quien"><div class="n" id="nombre">…</div><div class="s" id="sub">Cuenta de empresa</div></span>
+    </button>
+    <div class="acciones" aria-hidden="true">
+      <svg viewBox="0 0 26 26"><rect x="1.8" y="7" width="15" height="12.5" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m17 12 6-3.6v9.2L17 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <svg viewBox="0 0 26 26"><path d="M7.2 3.4c.6-.4 1.4-.3 1.8.3l2.4 3.4c.4.6.3 1.3-.2 1.8l-1.6 1.4c1.2 2.5 3.1 4.4 5.6 5.6l1.4-1.6c.5-.5 1.2-.6 1.8-.2l3.4 2.4c.6.4.7 1.2.3 1.8l-1.3 2c-.7 1-1.9 1.5-3.1 1.2C10.9 20 5.9 15 4.5 8.4c-.3-1.2.2-2.4 1.2-3.1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    </div>
+  </header>
+  <div class="chat" id="chat" role="log" aria-live="polite"></div>
+  <form class="pie" id="pie">
+    <button class="ic" type="button" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 26 26"><path d="M13 4v18M4 13h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <label class="campo"><textarea id="msj" rows="1" enterkeyhint="send" autocomplete="off"></textarea>
+      <span class="sticker oculta" aria-hidden="true"><svg viewBox="0 0 22 22"><path d="M14.5 20.5H7A5.5 5.5 0 0 1 1.5 15V7A5.5 5.5 0 0 1 7 1.5h8A5.5 5.5 0 0 1 20.5 7v7.5z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M20.5 13.5h-3a4 4 0 0 0-4 4v3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></label>
+    <button class="ic oculta" type="button" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 26 26"><path d="M3 9.2c0-1.4 1.1-2.4 2.4-2.4h2.4l1.6-2.4h7.2l1.6 2.4h2.4c1.3 0 2.4 1 2.4 2.4v9.4c0 1.4-1.1 2.4-2.4 2.4H5.4C4.1 21 3 20 3 18.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="13" cy="13.6" r="3.9" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+    <button class="ic oculta" type="button" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 26 26"><rect x="9" y="2.5" width="8" height="13.5" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 12a7.5 7.5 0 0 0 15 0M13 19.5V23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <button class="enviar" type="submit" aria-label="Enviar"><svg viewBox="0 0 17 17"><path d="M2 8.5h11M8.5 3l5.5 5.5L8.5 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </form>
+  <div class="velo" id="velo"></div>
+  <div class="hoja" id="hoja" role="dialog" aria-modal="true"></div>
+  <div class="home" aria-hidden="true"></div>
+</div></div>
+<script>
+(() => {
+  "use strict";
+  const BASE = "https://xbtzxugiyhmwgsomlnmh.supabase.co/functions/v1/";
+  const $ = (id) => document.getElementById(id);
+  const slug = new URLSearchParams(location.search).get("b") || "";
+  const LLAVE = "fia_panel_" + slug, LLAVE_ACT = "fia_act_" + slug, INACTIVO = 5 * 60 * 1000, HIST = "fia_sim_" + slug;
+  const T = {
+    es: { sub: "Cuenta de empresa", escribiendo: "escribiendo…", ph: "", hoy: "Hoy",
+      nota: "🧪 Chat de prueba de tu asistente. Nada de lo que hagas aquí se agenda, se guarda ni se le envía a nadie. Toca el nombre arriba para empezar de nuevo.",
+      dueno: "Esto te llegaría a ti (al dueño)", callado: "El asistente no respondió: este chat quedó para que lo atiendas tú, como pasa en la vida real. Toca el nombre arriba y elige «Empezar de nuevo».",
+      error: "No pude conectar. Revisa tu internet e inténtalo de nuevo.", reiniciar: "Empezar de nuevo", cerrar: "Volver al panel", cancelar: "Cancelar",
+      fin: "Tu sesión se cerró por seguridad.", finL: "Entrar de nuevo al panel", sinSesion: "Para probar tu asistente, entra primero a tu panel.", enviar: "Enviar" },
+    en: { sub: "Business account", escribiendo: "typing…", ph: "", hoy: "Today",
+      nota: "🧪 Test chat with your assistant. Nothing you do here is booked, saved or sent to anyone. Tap the name above to start over.",
+      dueno: "You (the owner) would get this", callado: "The assistant didn't reply: this chat was left for you to answer, just like in real life. Tap the name above and choose “Start over”.",
+      error: "I couldn't connect. Check your internet and try again.", reiniciar: "Start over", cerrar: "Back to the panel", cancelar: "Cancel",
+      fin: "Your session was closed for security.", finL: "Sign in to the panel again", sinSesion: "To try your assistant, sign in to your panel first.", enviar: "Send" },
+  };
+  let L = /^en\b/i.test(navigator.language || "") ? T.en : T.es, idioma = "es", negocio = "";
+  let token = null; try { token = localStorage.getItem(LLAVE); } catch {}
+  const ultimaAct = () => { try { return Number(localStorage.getItem(LLAVE_ACT)) || 0; } catch { return 0; } };
+  const marcarAct = () => { try { localStorage.setItem(LLAVE_ACT, String(Date.now())); } catch {} };
+  const panelUrl = "/panel/?b=" + encodeURIComponent(slug);
+
+  // Papel tapiz con dibujos sencillos (propios), como el fondo del chat.
+  const doodle = getComputedStyle(document.documentElement).getPropertyValue("--doodle").trim() || "rgba(84,101,111,.07)";
+  const svgPapel = `<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'><g fill='none' stroke='${doodle}' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'>
+    <circle cx='40' cy='40' r='14'/><path d='M34 40h12M40 34v12'/><path d='M110 30l8 16 18 2-13 12 3 18-16-9-16 9 3-18-13-12 18-2z'/>
+    <path d='M200 34c8-12 26-4 18 10l-18 18-18-18c-8-14 10-22 18-10z'/><rect x='250' y='22' width='30' height='22' rx='5'/><path d='M256 32h18M256 38h10'/>
+    <path d='M30 120c10-14 30-14 40 0'/><circle cx='42' cy='112' r='2'/><circle cx='58' cy='112' r='2'/><path d='M120 100l20 20M140 100l-20 20'/><circle cx='130' cy='110' r='16'/>
+    <path d='M190 100h40v30h-40zM190 100l20 16 20-16'/><path d='M262 96v34M248 112h28'/><circle cx='262' cy='112' r='20'/>
+    <path d='M28 200l14-24 14 24z'/><path d='M100 180c0 10 20 10 20 0s20-10 20 0'/><circle cx='110' cy='205' r='6'/><circle cx='135' cy='205' r='6'/>
+    <rect x='185' y='178' width='40' height='30' rx='15'/><path d='M195 193h20'/><path d='M255 180l20 10-20 10z'/><path d='M250 215h30'/>
+    <circle cx='40' cy='265' r='16'/><path d='M40 255v10l7 5'/><path d='M100 250h40l-6 30h-28z'/><path d='M104 250c0-10 32-10 32 0'/>
+    <path d='M190 255c0-14 30-14 30 0s-30 26-30 26 0-12 0-26z'/><path d='M250 255l12-10 12 10v20h-24z'/><path d='M258 275v-10h8v10'/></g></svg>`;
+  document.documentElement.style.setProperty("--papel", "url(\"data:image/svg+xml," + encodeURIComponent(svgPapel) + "\")");
+
+  const chat = $("chat"), msj = $("msj"), pie = $("pie");
+  let historial = []; try { historial = JSON.parse(sessionStorage.getItem(HIST) || "[]"); } catch {}
+  const guardarHist = () => { try { sessionStorage.setItem(HIST, JSON.stringify(historial.slice(-120))); } catch {} };
+  const ahora = () => new Date().toLocaleTimeString(idioma === "en" ? "en-US" : "es-CO", { hour: "numeric", minute: "2-digit" }).replace(/\s/g, " ");
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  // Formato de WhatsApp: *negrita*, _cursiva_, ~tachado~ y enlaces.
+  const formato = (s) => esc(s)
+    .replace(/(^|[\s(])\*([^*\n]+)\*(?=$|[\s.,!?:;)])/g, "$1<b>$2</b>")
+    .replace(/(^|[\s(])_([^_\n]+)_(?=$|[\s.,!?:;)])/g, "$1<i>$2</i>")
+    .replace(/(^|[\s(])~([^~\n]+)~(?=$|[\s.,!?:;)])/g, "$1<s>$2</s>")
+    .replace(/\bhttps?:\/\/[^\s<]+[^\s<.,!?:;)]/g, (u) => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
+  const COLA_IN = `<svg class="cola" viewBox="0 0 10 16"><path d="M10 0v16H1.5C4.5 14.5 6.6 11.8 7.4 8.6 8 6 8.3 3 10 0z" fill="var(--in)"/></svg>`;
+  const COLA_OUT = `<svg class="cola" viewBox="0 0 10 16"><path d="M0 0v16h8.5C5.5 14.5 3.4 11.8 2.6 8.6 2 6 1.7 3 0 0z" fill="var(--out)"/></svg>`;
+  const CHECKS = `<svg viewBox="0 0 16 11"><path d="M1 5.8 4.2 9 10.6 1.6M6.4 8.2 7.2 9l6.4-7.4" fill="none" stroke="var(--check)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const I_LISTA = `<svg viewBox="0 0 19 19"><path d="M6.5 4.5h10M6.5 9.5h10M6.5 14.5h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="2.6" cy="4.5" r="1.2" fill="currentColor"/><circle cx="2.6" cy="9.5" r="1.2" fill="currentColor"/><circle cx="2.6" cy="14.5" r="1.2" fill="currentColor"/></svg>`;
+  const I_LINK = `<svg viewBox="0 0 19 19"><path d="M11 2.5h5.5V8M16.5 2.5 9 10M14 11v4.2c0 .7-.6 1.3-1.3 1.3H3.8c-.7 0-1.3-.6-1.3-1.3V6.3c0-.7.6-1.3 1.3-1.3H8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const I_RESP = `<svg viewBox="0 0 17 17"><path d="M7 3 2 8l5 5M2.5 8H10c3 0 5 2 5 5v1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+  let ultimoLado = null, ultimoNodo = null;
+  function nodoMsg(m, nueva) {
+    if (m.tipo === "dia") { const d = document.createElement("div"); d.className = "dia"; d.innerHTML = `<span>${esc(L.hoy)}</span>`; ultimoLado = null; return d; }
+    if (m.tipo === "nota" || m.tipo === "dueno") {
+      const d = document.createElement("div"); d.className = "sis" + (m.tipo === "dueno" ? " dueno" : "");
+      d.innerHTML = `<div>${m.tipo === "dueno" ? "<b>" + esc(L.dueno) + "</b>" : ""}${esc(m.texto)}</div>`; ultimoLado = null; return d;
+    }
+    const lado = m.tipo === "yo" ? "out" : "in";
+    const d = document.createElement("div");
+    d.className = "m " + lado + " ult" + (ultimoLado && ultimoLado !== lado ? " sep" : "") + (nueva ? " nueva" : "");
+    if (ultimoLado === lado && ultimoNodo) ultimoNodo.classList.remove("ult");
+    ultimoLado = lado; ultimoNodo = d;
+    let h = "";
+    if (m.cita) h += `<span class="cita"><span class="cn"><span>${esc(negocio)}</span><i>${esc(m.cita.boton || "")}</i></span><span class="ct">${formato(m.cita.texto)}</span></span>`;
+    if (m.foto) h += `<div class="foto"><img src="${esc(m.foto)}" alt="" loading="lazy"></div>`;
+    h += `<div class="cuerpo">${m.texto ? `<span class="txt">${formato(m.texto)}</span>` : ""}<span class="esp"></span><span class="meta">${esc(m.hora || "")}${lado === "out" ? CHECKS : ""}</span></div>`;
+    if (m.lista) h += `<button type="button" class="boton-int" data-a="lista">${I_LISTA}<span>${esc(m.lista.boton || "Ver")}</span></button>`;
+    if (m.enlace) h += `<button type="button" class="boton-int" data-a="link">${I_LINK}<span>${esc(m.enlace[0])}</span></button>`;
+    h += lado === "out" ? COLA_OUT : COLA_IN;
+    const caja = document.createElement("div"); caja.className = "caja";
+    const b = document.createElement("div"); b.className = "b"; b.innerHTML = h; caja.append(b);
+    for (const [id, t] of m.botones || []) {
+      const r = document.createElement("button"); r.type = "button"; r.className = "resp"; r.innerHTML = I_RESP + `<span>${esc(t)}</span>`;
+      r.addEventListener("click", () => enviar({ id, titulo: t }, t, { texto: m.texto, boton: t }));
+      caja.append(r);
+    }
+    b.querySelector('[data-a="lista"]')?.addEventListener("click", () => abrirLista(m));
+    b.querySelector('[data-a="link"]')?.addEventListener("click", () => window.open(m.enlace[1], "_blank", "noopener"));
+    d.append(caja);
+    return d;
+  }
+  const bajar = () => { chat.scrollTop = chat.scrollHeight; };
+  function agregar(m, guardar = true) {
+    chat.append(nodoMsg(m, guardar));
+    if (guardar) { historial.push(m); guardarHist(); }
+    bajar();
+  }
+
+  // Lista de opciones: hoja que sube desde abajo, se elige una y se envía.
+  const velo = $("velo"), hoja = $("hoja");
+  const cerrarHoja = () => { velo.classList.remove("on"); hoja.classList.remove("on"); };
+  velo.addEventListener("click", cerrarHoja);
+  const X = `<svg viewBox="0 0 13 13"><path d="M1.5 1.5l10 10M11.5 1.5l-10 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`;
+  function abrirLista(m) {
+    let sel = null;
+    hoja.className = "hoja";
+    hoja.innerHTML = `<div class="tope"><button type="button" aria-label="${esc(L.cancelar)}">${X}</button>${esc(m.lista.boton || "")}</div><div class="filas"><div class="grupo"></div></div>
+      <div class="enviarL"><button type="button" aria-label="${esc(L.enviar)}"><svg viewBox="0 0 22 22"><path d="M2 11h14M10.5 4.5 17 11l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`;
+    const grupo = hoja.querySelector(".grupo"), env = hoja.querySelector(".enviarL button");
+    for (const [id, t, desc] of m.lista.filas) {
+      const o = document.createElement("button"); o.type = "button"; o.className = "op";
+      o.innerHTML = `<span class="t"><div class="t1">${esc(t)}</div>${desc ? `<div class="t2">${esc(desc)}</div>` : ""}</span><span class="radio"></span>`;
+      o.addEventListener("click", () => { grupo.querySelectorAll(".op").forEach((x) => x.classList.remove("sel")); o.classList.add("sel"); sel = { id, t, desc }; env.classList.add("listo"); });
+      grupo.append(o);
+    }
+    hoja.querySelector(".tope button").addEventListener("click", cerrarHoja);
+    env.addEventListener("click", () => { if (!sel) return; cerrarHoja(); enviar({ id: sel.id, titulo: sel.t, lista: true }, sel.t + (sel.desc ? "\n" + sel.desc : ""), { texto: m.texto, boton: m.lista.boton }); });
+    velo.classList.add("on"); requestAnimationFrame(() => hoja.classList.add("on"));
+  }
+  function menuContacto() {
+    hoja.className = "hoja menu";
+    hoja.innerHTML = `<div class="tope">${esc(negocio)}</div><div class="filas"><div class="grupo">
+      <button type="button" class="op" data-a="r">${esc(L.reiniciar)}</button><button type="button" class="op" data-a="p">${esc(L.cerrar)}</button></div>
+      <div class="grupo" style="margin-top:8px"><button type="button" class="op" data-a="c" style="font-weight:600">${esc(L.cancelar)}</button></div></div>`;
+    hoja.querySelector('[data-a="r"]').addEventListener("click", () => { cerrarHoja(); empezar(); });
+    hoja.querySelector('[data-a="p"]').addEventListener("click", volver);
+    hoja.querySelector('[data-a="c"]').addEventListener("click", cerrarHoja);
+    velo.classList.add("on"); requestAnimationFrame(() => hoja.classList.add("on"));
+  }
+  const volver = () => { try { if (window.opener) { window.close(); return; } } catch {} location.href = panelUrl; };
+  $("atras").addEventListener("click", volver);
+  $("contacto").addEventListener("click", menuContacto);
+
+  // Conversación con el asistente (modo prueba del bot).
+  let ocupado = false, reiniciar = historial.length === 0;
+  async function api(accion, cuerpo) {
+    const r = await fetch(BASE + slug + "?panel=" + accion, { method: cuerpo ? "POST" : "GET", headers: { "content-type": "application/json", "x-fia-panel": token || "" }, body: cuerpo ? JSON.stringify(cuerpo) : undefined });
+    if (r.status === 401) { terminar(L.fin); throw new Error("sesion"); }
+    return r.json().catch(() => ({ ok: false }));
+  }
+  const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+  async function enviar(mensaje, mostrar, cita) {
+    if (ocupado || !token) return;
+    ocupado = true; marcarAct();
+    agregar({ tipo: "yo", texto: mostrar, hora: ahora(), cita: cita && cita.texto ? cita : undefined });
+    const t0 = Date.now();
+    await espera(350);
+    $("sub").textContent = L.escribiendo;
+    let r;
+    try { r = await api("simular", { mensaje, reiniciar }); } catch (e) { ocupado = false; $("sub").textContent = L.sub; if (e.message !== "sesion") agregar({ tipo: "nota", texto: L.error }); return; }
+    reiniciar = false;
+    await espera(Math.max(0, 900 - (Date.now() - t0)));
+    if (!r.ok) { $("sub").textContent = L.sub; ocupado = false; agregar({ tipo: "nota", texto: L.error }); return; }
+    const ms = r.mensajes || [];
+    for (let i = 0; i < ms.length; i++) {
+      if (i) { $("sub").textContent = L.escribiendo; await espera(650); }
+      const x = ms[i];
+      agregar({ tipo: "bot", texto: x.texto, foto: x.foto || "", botones: x.botones || [], lista: x.lista && x.lista.filas && x.lista.filas.length ? x.lista : null, enlace: x.enlace || null, hora: ahora() });
+    }
+    $("sub").textContent = L.sub;
+    for (const a of r.avisos || []) { await espera(300); agregar({ tipo: "dueno", texto: a }); }
+    if (!ms.length && !(r.avisos || []).length) agregar({ tipo: "nota", texto: L.callado });
+    ocupado = false;
+  }
+  function empezar() {
+    historial = []; guardarHist(); chat.replaceChildren(); ultimoLado = null; reiniciar = true;
+    agregar({ tipo: "dia" }); agregar({ tipo: "nota", texto: L.nota });
+    msj.focus();
+  }
+  // Barra de escribir: crece con el texto; el micrófono cambia por el botón de enviar.
+  const ajustar = () => { msj.style.height = "auto"; msj.style.height = Math.min(msj.scrollHeight, 110) + "px"; pie.classList.toggle("escribiendo", !!msj.value.trim()); };
+  msj.addEventListener("input", ajustar);
+  msj.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !/iPhone|iPad|Android/i.test(navigator.userAgent)) { e.preventDefault(); pie.requestSubmit(); } });
+  pie.addEventListener("submit", (e) => { e.preventDefault(); const t = msj.value.trim(); if (!t || ocupado) return; msj.value = ""; ajustar(); enviar({ texto: t.slice(0, 500) }, t); msj.focus(); });
+  // En iPhone el teclado tapa la pantalla: se ajusta el alto al área visible.
+  if (window.visualViewport) {
+    const tel = $("tel");
+    const vv = () => { if (innerWidth < 600) { tel.style.height = visualViewport.height + "px"; window.scrollTo(0, 0); bajar(); } };
+    visualViewport.addEventListener("resize", vv); vv();
+  }
+
+  // Seguridad: misma sesión que el panel; se cierra tras 5 minutos sin actividad.
+  function terminar(texto) {
+    try { localStorage.removeItem(LLAVE); sessionStorage.removeItem(HIST); } catch {}
+    token = null;
+    const f = document.createElement("div"); f.className = "fin";
+    f.innerHTML = `<div>${esc(texto)}</div><a href="${panelUrl}">${esc(L.finL)}</a>`;
+    $("tel").append(f);
+  }
+  let ultMarca = 0;
+  for (const ev of ["pointerdown", "keydown", "touchstart", "scroll"]) addEventListener(ev, () => { if (token && Date.now() - ultMarca > 5000) { ultMarca = Date.now(); marcarAct(); } }, { passive: true, capture: true });
+  const revisar = () => { if (token && Date.now() - ultimaAct() > INACTIVO) terminar(L.fin); };
+  setInterval(revisar, 10000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) revisar(); });
+  const reloj = () => { $("reloj").textContent = new Date().toLocaleTimeString("es-CO", { hour: "numeric", minute: "2-digit", hour12: true }).replace(/\s?[ap]\.?\s?m\.?/i, ""); };
+  reloj(); setInterval(reloj, 30000);
+
+  (async () => {
+    if (!/^bot-[a-z0-9-]{3,48}$/.test(slug) || !token) { terminar(L.sinSesion); return; }
+    if (Date.now() - ultimaAct() > INACTIVO) { terminar(L.fin); return; }
+    marcarAct();
+    let e; try { e = await api("estado"); } catch { return; }
+    if (!e.ok) { terminar(L.sinSesion); return; }
+    idioma = e.idioma === "en" ? "en" : "es"; L = T[idioma]; negocio = e.negocio || "";
+    document.documentElement.lang = idioma; document.title = negocio;
+    $("nombre").textContent = negocio; $("sub").textContent = L.sub;
+    if (historial.length) { const h = historial; historial = []; for (const m of h) { chat.append(nodoMsg(m, false)); historial.push(m); } bajar(); }
+    else empezar();
+  })();
+})();
+</script>
+</body>
+</html>
