@@ -75,6 +75,11 @@ input:focus,select:focus{outline:2px solid #0A7D38;outline-offset:1px}
 #hoja h2{font-size:18px;margin-bottom:4px}
 #hoja .botones{display:flex;flex-direction:column;gap:8px;margin-top:14px}
 #hoja .botones .btn{min-height:48px;font-size:16px}
+.mini{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:none;background:#F0F0F2}
+.fila.prod{justify-content:flex-start}
+.fila.prod .txt{flex:1}
+.foto{display:block;width:100%;max-height:220px;object-fit:contain;border-radius:12px;background:#F5F5F7;margin-top:8px}
+textarea{width:100%;padding:12px 14px;border:1px solid #D2D2D7;border-radius:12px;font:inherit;font-size:16px;resize:vertical;min-height:72px}
 .chk{display:flex;align-items:center;gap:10px;padding:10px 0;font-size:16px;margin:0;color:#1D1D1F}
 .chk input{width:20px;height:20px;flex:none}
 .diaH{padding:12px 0;border-top:1px solid #F0F0F2}
@@ -104,7 +109,7 @@ input:focus,select:focus{outline:2px solid #0A7D38;outline-offset:1px}
 (() => {
   const BASE = "https://xbtzxugiyhmwgsomlnmh.supabase.co/functions/v1/";
   const T = {
-    es: { horarioBtn: "Horario", horarioDe: "Horario de ", igualNegocio: "Igual al del negocio", horarioPropio: "Horario propio", usaNegocio: "Trabaja en el horario del negocio.", horPropioN: "Solo se le ofrecen citas en estos días y horas (y nunca cuando el negocio está cerrado).", horProG: "Listo, guardé el horario de ", inicio: "Inicio", hoyN: "Citas hoy", semN: "Próximos 7 días", deBot: "Por tu asistente", proxima: "Próxima cita", sinProxima: "No tienes citas en los próximos 7 días.", tuAsistente: "Tu asistente", respondiendo: "Respondiendo a tus clientes", enPausa: "En pausa: no está respondiendo", proxCerrado: "Próximo día cerrado", atajos: "Atajos", verCitas: "Ver citas", cerrarUnDia: "Cerrar un día", ponerUnaPromo: "Poner una promoción", compartirRes: "Copiar mi enlace de reservas", hoyMin: "hoy", citas: "Citas", dias: "Días cerrados", promo: "Promoción", srv: "Servicios", hor: "Horario", pros: "Profesionales", cuenta: "Cuenta", on: "Encendido", off: "Pausado", hoy: "Hoy", sem: "7 días", mes: "30 días",
+    es: { prod: "Productos", tusProd: "Tus productos", prodNota: "Tus clientes los ven en «Ver productos». Si alguno toca «Lo quiero», te aviso por WhatsApp para que acuerdes el pago y la entrega.", sinProd: "Aún no tienes productos. Si vendes algo (cremas, gafas, accesorios…), agrégalo aquí.", agregarProd: "Agregar producto", editarProd: "Editar producto", nombreProd: "Nombre del producto", descProd: "Descripción corta (opcional)", fotoProd: "Foto (opcional)", elegirFoto: "Elegir foto", cambiarFoto: "Cambiar foto", quitarFoto: "Quitar foto", subiendo: "Subiendo foto…", eNombreProd: "Escribe el nombre del producto.", ePrecioProd: "Revisa el precio.", eRepProd: "Ya tienes un producto con ese nombre.", eMaxProd: "Máximo 30 productos.", eFoto: "No pude subir esa foto. Prueba con otra (JPG o PNG).", pedidos: "Pedidos recientes", sinPedidos: "Todavía no hay pedidos.", quitarProdQ: "¿Quitar este producto? Tus clientes ya no lo verán.", horarioBtn: "Horario", horarioDe: "Horario de ", igualNegocio: "Igual al del negocio", horarioPropio: "Horario propio", usaNegocio: "Trabaja en el horario del negocio.", horPropioN: "Solo se le ofrecen citas en estos días y horas (y nunca cuando el negocio está cerrado).", horProG: "Listo, guardé el horario de ", inicio: "Inicio", hoyN: "Citas hoy", semN: "Próximos 7 días", deBot: "Por tu asistente", proxima: "Próxima cita", sinProxima: "No tienes citas en los próximos 7 días.", tuAsistente: "Tu asistente", respondiendo: "Respondiendo a tus clientes", enPausa: "En pausa: no está respondiendo", proxCerrado: "Próximo día cerrado", atajos: "Atajos", verCitas: "Ver citas", cerrarUnDia: "Cerrar un día", ponerUnaPromo: "Poner una promoción", compartirRes: "Copiar mi enlace de reservas", hoyMin: "hoy", citas: "Citas", dias: "Días cerrados", promo: "Promoción", srv: "Servicios", hor: "Horario", pros: "Profesionales", cuenta: "Cuenta", on: "Encendido", off: "Pausado", hoy: "Hoy", sem: "7 días", mes: "30 días",
       sinCitas: "Sin citas.", todoDia: "Todo el día", cancelar: "Cancelar", whatsapp: "WhatsApp", cambiarPro: "Cambiar profesional", conQuien: "¿Con quién queda la cita?", avisarCliente: "Avisarle al cliente por WhatsApp",
       msgCambio: "Hola {n}, te escribimos de {neg}: tu cita de {s} del {f} a las {h} ahora será con {p}. ¡Te esperamos!",
       noHace: "{p} no hace ese servicio.", noTrabaja: "{p} no trabaja a esa hora.", ocupadoPro: "{p} ya tiene algo a esa hora.",
@@ -128,7 +133,7 @@ input:focus,select:focus{outline:2px solid #0A7D38;outline-offset:1px}
       recuperarT: "Crear o recuperar contraseña", paso1: "1. Pide tu código: escríbele CLAVE a tu bot desde tu WhatsApp de dueño.", pedirCodigo: "Pedir código por WhatsApp", paso2: "2. Escribe el código que te llegó y tu contraseña nueva.", codigo: "Código de 6 dígitos", guardarEntrar: "Guardar y entrar", yaTengo: "Ya tengo contraseña",
       eDatos: "Número o contraseña incorrectos.", eSinBot: "Este número no tiene un asistente de Franco IA.", promoSinBot: "¿Quieres que tu WhatsApp responda y agende citas solo, las 24 horas?", promoBtn: "Adquiere tu asistente aquí", eSinClave: "Ese número aún no tiene contraseña. Créala con un código de WhatsApp.", eBloqueado: "Demasiados intentos. Espera 15 minutos e inténtalo de nuevo.", eCorta: "La contraseña debe tener mínimo 8 caracteres, al menos una mayúscula, letras y números.", eNoCoinciden: "Las contraseñas no coinciden.", eCodigo: "Código incorrecto.", eVencido: "El código venció o ya se usó. Pide uno nuevo escribiendo CLAVE a tu bot.",
       sesion: "Tu sesión terminó. Vuelve a entrar.", error: "No pudimos conectar. Revisa tu internet e inténtalo de nuevo.", google: "No pude leer tu Google Calendar. Revisa que siga conectado.", cargando: "Cargando…", pausarQ: "¿Pausar el bot? No responderá a tus clientes hasta que lo enciendas.", encenderQ: "¿Encender el bot?", pausar: "Pausar", encender: "Encender", min: "min", noExiste: "Este enlace no es válido." },
-    en: { horarioBtn: "Schedule", horarioDe: "Schedule for ", igualNegocio: "Same as the business", horarioPropio: "Own schedule", usaNegocio: "Works during the business hours.", horPropioN: "Appointments are only offered on these days and times (and never when the business is closed).", horProG: "Done, I saved the schedule for ", inicio: "Home", hoyN: "Today", semN: "Next 7 days", deBot: "By your assistant", proxima: "Next appointment", sinProxima: "You have no appointments in the next 7 days.", tuAsistente: "Your assistant", respondiendo: "Answering your customers", enPausa: "Paused: not answering", proxCerrado: "Next closed day", atajos: "Shortcuts", verCitas: "See appointments", cerrarUnDia: "Close a day", ponerUnaPromo: "Add a promotion", compartirRes: "Copy my booking link", hoyMin: "today", citas: "Appointments", dias: "Closed days", promo: "Promotion", srv: "Services", hor: "Hours", pros: "Staff", cuenta: "Account", on: "On", off: "Paused", hoy: "Today", sem: "7 days", mes: "30 days",
+    en: { prod: "Products", tusProd: "Your products", prodNota: "Your customers see them under “See products”. If someone taps “I want it”, I'll let you know on WhatsApp so you can arrange payment and delivery.", sinProd: "You have no products yet. If you sell something (creams, glasses, accessories…), add it here.", agregarProd: "Add product", editarProd: "Edit product", nombreProd: "Product name", descProd: "Short description (optional)", fotoProd: "Photo (optional)", elegirFoto: "Choose photo", cambiarFoto: "Change photo", quitarFoto: "Remove photo", subiendo: "Uploading photo…", eNombreProd: "Enter the product name.", ePrecioProd: "Check the price.", eRepProd: "You already have a product with that name.", eMaxProd: "Up to 30 products.", eFoto: "I couldn't upload that photo. Try another one (JPG or PNG).", pedidos: "Recent orders", sinPedidos: "No orders yet.", quitarProdQ: "Remove this product? Your customers won't see it anymore.", horarioBtn: "Schedule", horarioDe: "Schedule for ", igualNegocio: "Same as the business", horarioPropio: "Own schedule", usaNegocio: "Works during the business hours.", horPropioN: "Appointments are only offered on these days and times (and never when the business is closed).", horProG: "Done, I saved the schedule for ", inicio: "Home", hoyN: "Today", semN: "Next 7 days", deBot: "By your assistant", proxima: "Next appointment", sinProxima: "You have no appointments in the next 7 days.", tuAsistente: "Your assistant", respondiendo: "Answering your customers", enPausa: "Paused: not answering", proxCerrado: "Next closed day", atajos: "Shortcuts", verCitas: "See appointments", cerrarUnDia: "Close a day", ponerUnaPromo: "Add a promotion", compartirRes: "Copy my booking link", hoyMin: "today", citas: "Appointments", dias: "Closed days", promo: "Promotion", srv: "Services", hor: "Hours", pros: "Staff", cuenta: "Account", on: "On", off: "Paused", hoy: "Today", sem: "7 days", mes: "30 days",
       sinCitas: "No appointments.", todoDia: "All day", cancelar: "Cancel", whatsapp: "WhatsApp", cambiarPro: "Change staff", conQuien: "Who should take this appointment?", avisarCliente: "Let the customer know on WhatsApp",
       msgCambio: "Hi {n}, this is {neg}: your {s} appointment on {f} at {h} will now be with {p}. See you soon!",
       noHace: "{p} doesn't do that service.", noTrabaja: "{p} doesn't work at that time.", ocupadoPro: "{p} already has something at that time.",
@@ -339,7 +344,7 @@ input:focus,select:focus{outline:2px solid #0A7D38;outline-offset:1px}
   function pintarEstado() { $("estado").classList.toggle("off", est.pausado); $("estadoTxt").textContent = est.pausado ? L.off : L.on; }
   $("estado").addEventListener("click", () => abrirHoja(el("p", { cls: "msg" }, est.pausado ? L.encenderQ : L.pausarQ),
     el("div", { cls: "botones" }, btn(est.pausado ? L.encender : L.pausar, () => menu([{ op: est.pausado ? "adm_activar" : "adm_pausar" }]), est.pausado ? "ok" : "mal"), btn(L.volver, cerrarHoja))));
-  const VISTAS = () => [["inicio", L.inicio, vInicio], ["citas", L.citas, vCitas], ["dias", L.dias, vDias], ["promo", L.promo, vPromo], ["srv", L.srv, vSrv], ["hor", L.hor, vHor], ["nores", L.noResp, vNoResp], ...(est.plan === "pro" ? [["pros", L.pros, vPros]] : []), ["cuenta", L.cuenta, vCuenta]];
+  const VISTAS = () => [["inicio", L.inicio, vInicio], ["citas", L.citas, vCitas], ["dias", L.dias, vDias], ["promo", L.promo, vPromo], ["srv", L.srv, vSrv], ["prod", L.prod, vProd], ["hor", L.hor, vHor], ["nores", L.noResp, vNoResp], ...(est.plan === "pro" ? [["pros", L.pros, vPros]] : []), ["cuenta", L.cuenta, vCuenta]];
   async function recargar() {
     let r;
     try { r = await api("estado"); } catch (e) { return false; }
@@ -588,6 +593,68 @@ input:focus,select:focus{outline:2px solid #0A7D38;outline-offset:1px}
       el("label", {}, L.servicios), est.servicios.map((s, i) => el("label", { cls: "chk" }, marcas[i], s.nombre)),
       btn(L.guardar, () => { const sel = marcas.map((m, i) => m.checked ? i + 1 : 0).filter(Boolean); if (!sel.length) return; menu([{ paso: "adm_es", datos: { pid: p.id }, escrito: sel.length === est.servicios.length ? (est.idioma === "en" ? "all" : "todos") : sel.join(" ") }]); }, "pri ancho"),
       btn(L.quitarP, () => menu([{ op: "adm_ex:" + p.id }]), "mal ancho"), btn(L.volver, cerrarHoja, "ancho"));
+  }
+
+  // Productos: se manejan solo aquí. La foto se reduce en el teléfono (máximo 800 px, JPEG) antes de subirla.
+  async function reducirFoto(archivo) {
+    const img = await new Promise((ok, mal) => { const u = URL.createObjectURL(archivo), i = new Image(); i.onload = () => { URL.revokeObjectURL(u); ok(i); }; i.onerror = mal; i.src = u; });
+    const k = Math.min(1, 800 / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement("canvas"); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+    const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+    for (const q of [0.8, 0.65, 0.5]) {
+      const b64 = c.toDataURL("image/jpeg", q).split(",")[1];
+      if (b64.length * 0.75 < 380 * 1024) return b64;
+    }
+    return null;
+  }
+  function editarProd(p) {
+    const nom = el("input", { maxlength: "60", placeholder: L.nombreProd, value: p ? p.nombre : "" });
+    const pr = el("input", { inputmode: "decimal", placeholder: est.pais === "co" ? "25000" : "25", value: p ? (p.precio || "").replace(/[^\d.,]/g, "") : "" });
+    const de = el("textarea", { maxlength: "200", placeholder: L.descProd }); de.value = p ? p.desc || "" : "";
+    const err = el("p", { cls: "error" });
+    let foto = p ? p.foto || "" : "";
+    const vista = el("div", {});
+    const entrada = el("input", { type: "file", accept: "image/*", cls: "oculto" });
+    function pintarFoto() {
+      vista.replaceChildren(foto ? el("img", { cls: "foto", src: foto, alt: "" }) : null,
+        el("div", { cls: "acc", style: "margin-top:8px" }, btn(foto ? L.cambiarFoto : L.elegirFoto, () => entrada.click()), foto ? btn(L.quitarFoto, () => { foto = ""; pintarFoto(); }, "mal") : null));
+    }
+    entrada.addEventListener("change", async () => {
+      const a = entrada.files && entrada.files[0]; entrada.value = "";
+      if (!a) return;
+      err.textContent = L.subiendo;
+      let datos = null; try { datos = await reducirFoto(a); } catch (e) {}
+      if (!datos) { err.textContent = L.eFoto; return; }
+      let r; try { r = await api("foto", { datos }); } catch (e) { return; }
+      if (!r.ok) { err.textContent = r.motivo === "maximo" ? L.eMaxProd : L.eFoto; return; }
+      err.textContent = ""; foto = r.foto; pintarFoto();
+    });
+    pintarFoto();
+    const guardar = async () => {
+      err.textContent = "";
+      if (nom.value.trim().length < 2) { err.textContent = L.eNombreProd; return; }
+      let r; try { r = await api("producto", { producto: { id: p ? p.id : undefined, nombre: nom.value, precio: pr.value, desc: de.value, foto } }); } catch (e) { return; }
+      if (!r.ok) { err.textContent = { nombre: L.eNombreProd, precio: L.ePrecioProd, repetido: L.eRepProd, maximo: L.eMaxProd, foto: L.eFoto }[r.motivo] || L.error; return; }
+      est.productos = r.productos; cerrarHoja(); vProd();
+    };
+    const quitar = () => abrirHoja(el("p", { cls: "msg" }, L.quitarProdQ), el("div", { cls: "botones" },
+      btn(L.quitar, async () => { let r; try { r = await api("producto", { quitar: p.id }); } catch (e) { return; } if (r.ok) est.productos = r.productos; cerrarHoja(); vProd(); }, "mal"), btn(L.volver, () => editarProd(p))));
+    abrirHoja(el("h2", {}, p ? L.editarProd : L.agregarProd), el("label", {}, L.nombreProd), nom, el("label", {}, L.precio), pr, el("label", {}, L.descProd), de,
+      el("label", {}, L.fotoProd), vista, entrada, err, btn(L.guardar, guardar, "pri ancho"), p ? btn(L.quitar, quitar, "mal ancho") : null, btn(L.volver, cerrarHoja, "ancho"));
+  }
+  function vProd() {
+    const ps = est.productos || [], pe = est.pedidos || [];
+    const fechaP = (iso) => { try { const d = new Date(iso); if (isNaN(d)) return ""; return d.toLocaleString(est.idioma === "en" ? "en-US" : "es-CO", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZone: est.tz || undefined }); } catch (e) { return ""; } };
+    $("main").replaceChildren(
+      el("div", { cls: "card" }, el("h2", {}, L.tusProd + " (" + ps.length + ")"), el("p", { cls: "nota" }, L.prodNota),
+        ps.length ? ps.map((p) => el("div", { cls: "fila prod" }, p.foto ? el("img", { cls: "mini", src: p.foto, alt: "", loading: "lazy" }) : el("div", { cls: "mini" }),
+          el("div", { cls: "txt" }, el("div", { cls: "t1" }, p.nombre), el("div", { cls: "t2" }, p.precio || L.sinPrecio)), btn(L.editar, () => editarProd(p))))
+          : el("p", { cls: "vacio" }, L.sinProd),
+        ps.length < 30 ? btn(L.agregarProd, () => editarProd(null), "pri ancho") : el("p", { cls: "nota" }, L.eMaxProd)),
+      el("div", { cls: "card" }, el("h2", {}, L.pedidos),
+        pe.length ? pe.map((x) => el("div", { cls: "fila" }, el("div", { cls: "txt" }, el("div", { cls: "t1" }, x.producto + (x.precio ? " · " + x.precio : "")), el("div", { cls: "t2" }, [x.nombre, fechaP(x.creado)].filter(Boolean).join(" · "))),
+          /^\d+$/.test(x.contacto) ? el("a", { cls: "btn", href: "https://wa.me/" + x.contacto, target: "_blank", rel: "noopener" }, L.whatsapp) : null))
+          : el("p", { cls: "vacio" }, L.sinPedidos)));
   }
 
   // No responder: familia, amigos, pareja… (el bot se queda callado con ellos).
