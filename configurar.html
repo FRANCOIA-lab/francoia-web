@@ -38,6 +38,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #0A7D38;outline-offset
 .srv .fila input{margin-top:0}
 .srv .cat{grid-column:2;font-size:12px;color:#6E6E73;margin-top:-2px}
 .srv .grp{grid-column:2;display:grid;grid-template-columns:1fr 1fr;gap:8px}.srv .grp input{margin-top:0;padding:9px 12px;font-size:14px}
+.val{grid-column:2;display:flex;align-items:center;gap:8px;font-size:13px;color:#6E6E73;cursor:pointer}.val input{width:18px;height:18px;margin:0;accent-color:#0A7D38}
 .opc[hidden]{display:none}.opc{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;background:#FFFFFF;border-radius:14px;padding:12px 14px}.opc b{font-weight:500;font-size:15px}.opc small{display:block;color:#6E6E73;font-size:13px;margin-top:2px}
 .pg{margin-top:10px;background:#FFFFFF;border-radius:14px;padding:12px 14px}.pg .nom{font-weight:500}.pg .chips{margin-top:8px;gap:6px}.pg .chip{padding:7px 12px;font-size:14px}
 .pre{position:relative}
@@ -171,7 +172,7 @@ function leerLS(k){try{return localStorage.getItem(k);}catch(e){return null;}}
 function guardarLS(k,v){try{localStorage.setItem(k,v);}catch(e){}}
 var q=new URLSearchParams(location.search), N=(q.get('n')||'').slice(0,12), T=(q.get('t')||'').slice(0,80);
 var LANG=(q.get('lang')||'').toLowerCase()==='en'?'en':'es';
-var ES={grupo:'Grupo',subgrupo:'Subgrupo',faltaGrupo:function(n){return 'Ponle un grupo a «'+n+'».';},cargando:'Cargando…',agregar:'+ Agregar servicio',marcarTodos:'Marcar todos',quitarTodos:'Desmarcar todos',otro:'Otro tipo de negocio',
+var ES={valora:'Precio según valoración (lo define el profesional al ver al cliente)',valoraPre:'Según valoración',grupo:'Grupo',subgrupo:'Subgrupo',faltaGrupo:function(n){return 'Ponle un grupo a «'+n+'».';},cargando:'Cargando…',agregar:'+ Agregar servicio',marcarTodos:'Marcar todos',quitarTodos:'Desmarcar todos',otro:'Otro tipo de negocio',
  srvSubCo:'Elige tu tipo de negocio y te cargamos los servicios más comunes con precios de referencia. Desmarca los que no haces y ajusta precios y duración.',
  srvSub:'Elige tu tipo de negocio y te cargamos los servicios más comunes con su duración. Escribe tu precio en los que haces y desmarca los demás.',
  srvOtro:'Agrega tus servicios con su precio y duración.',nomSrv:'Servicio',precio:'Precio',min:'min',quitar:'Quitar',
@@ -184,7 +185,7 @@ var ES={grupo:'Grupo',subgrupo:'Subgrupo',faltaGrupo:function(n){return 'Ponle u
  conT:'Primero conecta tu negocio.',conP:'Conecta tu WhatsApp y tu Google Calendar; luego vuelves aquí para configurar tu asistente.',conBtn:'Conectar mi negocio',
  listoT:'Tu asistente ya está configurado.',listoP:'Para cambiar servicios, precios u horario, entra a tu panel web: escríbele «Hola» a Franco IA y toca «Entrar al panel».',
  placeNombre:'Barbería El Parche',placeDir:'Cra 10 # 20-30, Medellín',placeInd:'Ej.: Llega 5 minutos antes. Se paga en efectivo o Nequi.',placePers:'300 123 4567',placePersInt:'+52 55 1234 5678',placeTit:'Laura Frabe',placeCiu:'Medellín',placeCor:'divina@gmail.com'};
-var EN={grupo:'Group',subgrupo:'Subgroup',faltaGrupo:function(n){return 'Choose a group for “'+n+'”.';},grpL:'Organize my services into groups',grpN:'E.g.: Brows, Lashes, Nails. Your customers pick the group first, then the service.',subL:'Use subgroups',subN:'E.g.: inside Nails → Acrylic, Gel polish. Optional.',pgSub:'Tap the groups each person handles. If you don’t tap any, they handle all of them.',h1:'Set up your assistant.',intro:'Review and adjust these details. When you save, your assistant is ready and we message you on WhatsApp.',cargando:'Loading…',
+var EN={valora:'Price after assessment (set by the professional when they see the customer)',valoraPre:'After assessment',grupo:'Group',subgrupo:'Subgroup',faltaGrupo:function(n){return 'Choose a group for “'+n+'”.';},grpL:'Organize my services into groups',grpN:'E.g.: Brows, Lashes, Nails. Your customers pick the group first, then the service.',subL:'Use subgroups',subN:'E.g.: inside Nails → Acrylic, Gel polish. Optional.',pgSub:'Tap the groups each person handles. If you don’t tap any, they handle all of them.',h1:'Set up your assistant.',intro:'Review and adjust these details. When you save, your assistant is ready and we message you on WhatsApp.',cargando:'Loading…',
  negT:'Your business',nombreL:'Business name, exactly as you want the assistant to say it',idiomaL:'Which language should your assistant use with your customers?',
  srvT:'Services and prices',agregar:'+ Add service',marcarTodos:'Select all',quitarTodos:'Unselect all',otro:'Other type of business',
  srvSubCo:'Choose your type of business and we load the most common services with reference prices. Unselect what you don’t offer and adjust prices and durations.',
@@ -272,6 +273,10 @@ function pintarServicios(){
     var x=el('button',{type:'button','class':'x','aria-label':S.quitar,title:S.quitar,text:'×'});
     var fila=el('div',{'class':'fila'},[el('div',{'class':'nomsrv'},[nom]),el('div',{'class':'pre'},[el('span',{text:D.region.simbolo}),pre]),el('div',{'class':'min'},[dur,el('span',{text:S.min})]),x]);
     var box=el('div',{'class':'srv'+(s.on===false?' off':'')},[chk,fila]);
+    var vc=el('input',{type:'checkbox'});vc.checked=s.valoracion===true;
+    var ponVal=function(){pre.disabled=vc.checked;pre.placeholder=vc.checked?S.valoraPre:S.precio;if(vc.checked)pre.value='';};ponVal();
+    vc.addEventListener('change',function(){s.valoracion=vc.checked;if(vc.checked)s.precio='';ponVal();borrador();});
+    box.appendChild(el('label',{'class':'val'},[vc,el('span',{text:S.valora})]));
     if(usaGrupos){
       var g=el('input',{type:'text',maxlength:'24',list:'dl-grupos',placeholder:S.grupo,'aria-label':S.grupo});g.value=s.cat||'';
       var sb=el('input',{type:'text',maxlength:'24',list:'dl-subs',placeholder:S.subgrupo,'aria-label':S.subgrupo});sb.value=s.sub||'';
@@ -407,7 +412,7 @@ llamar({accion:'leer'}).then(function(r){
   fIdioma=(b&&b.f_idioma)||a.f_idioma||(r.idiomaBot?null:null);
   $('nombre').value=(b&&b.nombre)||a.nombre||'';
   if(b&&b.servicios&&b.servicios.length){servicios=b.servicios;nicho=b.nicho;}
-  else if((a.f_servicios||[]).length){servicios=a.f_servicios.map(function(x){return {nombre:x.nombre,precio:precioNum(x.precio),duracion:x.duracion,cat:x.cat||'',sub:x.sub||'',on:true};});
+  else if((a.f_servicios||[]).length){servicios=a.f_servicios.map(function(x){return {nombre:x.nombre,precio:precioNum(x.precio),duracion:x.duracion,cat:x.cat||'',sub:x.sub||'',valoracion:x.valoracion===true,on:true};});
     nicho=(r.nichos.filter(function(n){return n.nombre===a.nicho||n.cod===a.nicho;})[0]||{}).cod||(a.nicho==='otro'?'otro':null);
     if(!nicho)nicho=r.nichos.length?null:'otro'; if(!nicho&&servicios.length)nicho='otro';}
   if(b&&b.horario&&Object.keys(b.horario).length)horario=b.horario;
@@ -452,7 +457,7 @@ $('guardar').addEventListener('click',function(){
   if(usaGrupos){var sin=lista.filter(function(s){return !String(s.cat||'').trim();})[0];if(sin)return marcar('servicios',S.faltaGrupo(sin.nombre));}
   var hor={};ORDEN.forEach(function(d){if((horario[d]||[]).length)hor[d]=horario[d];});
   var datos={accion:'guardar',nombre:$('nombre').value,f_idioma:fIdioma,nicho:nicho,
-    servicios:lista.map(function(s){return {nombre:s.nombre,precio:s.precio,duracion:Number(s.duracion),cat:s.cat||undefined,sub:usaSub&&s.sub?s.sub:undefined};}),grupos:usaGrupos,subgrupos:usaSub,prosGrupos:usaGrupos?prosGrupos:undefined,
+    servicios:lista.map(function(s){return {nombre:s.nombre,precio:s.valoracion?'':s.precio,valoracion:s.valoracion===true||undefined,duracion:Number(s.duracion),cat:s.cat||undefined,sub:usaSub&&s.sub?s.sub:undefined};}),grupos:usaGrupos,subgrupos:usaSub,prosGrupos:usaGrupos?prosGrupos:undefined,
     horario:hor,tz:$('zona').value||undefined,festivos:$('festivos').value,
     pros:$('pros').value.split(/,|\n|\s+y\s+|\s+and\s+/i).map(function(x){return x.trim();}).filter(Boolean),
     direccion:$('direccion').value,indicaciones:$('indicaciones').value,personal:$('personal').value,solo_numero:true,
