@@ -53,6 +53,9 @@ input:focus,select:focus{outline:2px solid #0A7D38;outline-offset:1px}
 .seg button{flex:1;padding:9px;border:none;background:none;border-radius:10px;font:inherit;font-size:14px;cursor:pointer;color:#424245}
 .seg button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.1);font-weight:600;color:#1D1D1F}
 .pasada{opacity:.5}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:42px;padding:0 14px;border-radius:999px;border:1px solid #D2D2D7;background:#fff;color:#1D1D1F;font:inherit;font-size:15px;cursor:pointer}
+.chip[aria-pressed=true]{border-color:#0A7D38;background:#E8F5EC;color:#0A7D38;font-weight:600}
 .ajeno .t1{color:#6E6E73;font-weight:400}
 .fila.cita{flex-wrap:wrap;row-gap:8px}
 .fila.cita .acc{width:100%;padding-left:86px}
@@ -146,7 +149,7 @@ textarea{width:100%;padding:12px 14px;border:1px solid #D2D2D7;border-radius:12p
       plan: "Tu plan", basico: "Plan Básico", pro: "Plan Pro", pagadoHasta: "Pagado hasta el ", pruebaHasta: "En prueba hasta el ", pagar: "Pagar mi plan", pagarIntl: "Te enviamos tu link de pago por WhatsApp antes de cada vencimiento.", reporte: "Ver reporte del mes",
       admins: "Quién recibe los avisos", adminsNota: "Estos números reciben el resumen del día y las alertas, y pueden manejar el bot desde su WhatsApp y este panel.", tu: "Tú", numero: "Número con indicativo (ej. 57 300 123 4567)", maxAdmins: "Máximo 5 números.", yaEsta: "Ese número ya está.", numeroMal: "Escribe el número completo con el indicativo del país.",
       reservas: "Tu página de reservas", copiar: "Copiar enlace", copiado: "¡Copiado!", excl: "Contactos excluidos", exclNota: "El bot no les responde, para que los atiendas tú.",
-      cambiarClave: "Cambiar contraseña", nuevaClave: "Contraseña nueva", llaveT: "Face ID / huella", llaveNota: "Entra al panel con la cara o la huella de este teléfono, sin escribir la contraseña. Tu cara y tu huella nunca salen del teléfono.", llaveActivar: "Activar en este teléfono", llaveEntrar: "Entrar con Face ID / huella", llaveO: "o con tu contraseña", llaveSinClave: "Primero crea tu contraseña (más abajo) y luego activa Face ID / huella.", llaveNoDisp: "Este navegador no permite Face ID / huella. Abre francoia.com/panel en Safari (iPhone) o Chrome (Android).", llaveLista: "Teléfonos con Face ID / huella activado", llaveLista0: "Todavía no lo has activado en ningún teléfono.", llaveActivada: "Listo: la próxima vez entras con Face ID / huella.", llaveYa: "Este teléfono ya tenía Face ID / huella activado.", llaveError: "No se pudo activar. Intenta de nuevo.", llaveCancelada: "Se canceló. Puedes intentarlo cuando quieras.", llaveFalla: "No reconocimos esa llave. Entra con tu contraseña y vuelve a activar Face ID / huella en Cuenta.", llaveOfrecer: "¿Quieres entrar la próxima vez con Face ID o tu huella, sin escribir la contraseña?", ahoraNo: "Ahora no", llaveQuitarQ: "¿Quitar Face ID / huella de este teléfono? Para volver a usarlo, lo activas de nuevo.", llaveDesde: "desde el ",
+      cambiarClave: "Cambiar contraseña", nuevaClave: "Contraseña nueva", llaveT: "Face ID / huella", llaveNota: "Entra al panel con la cara o la huella de este teléfono, sin escribir la contraseña. Tu cara y tu huella nunca salen del teléfono.", llaveActivar: "Activar en este teléfono", llaveEntrar: "Entrar con Face ID / huella", llaveO: "o con tu contraseña", llaveSinClave: "Primero crea tu contraseña (más abajo) y luego activa Face ID / huella.", llaveNoDisp: "Este navegador no permite Face ID / huella. Abre francoia.com/panel en Safari (iPhone) o Chrome (Android).", llaveLista: "Teléfonos con Face ID / huella activado", llaveLista0: "Todavía no lo has activado en ningún teléfono.", llaveActivada: "Listo: la próxima vez entras con Face ID / huella.", llaveYa: "Este teléfono ya tenía Face ID / huella activado.", llaveError: "No se pudo activar. Intenta de nuevo.", llaveCancelada: "Se canceló. Puedes intentarlo cuando quieras.", llaveFalla: "No reconocimos esa llave. Entra con tu contraseña y vuelve a activar Face ID / huella en Cuenta.", llaveOfrecer: "¿Quieres entrar la próxima vez con Face ID o tu huella, sin escribir la contraseña?", ahoraNo: "Ahora no", llaveQuitarQ: "¿Quitar Face ID / huella de este teléfono? Para volver a usarlo, lo activas de nuevo.", llaveDesde: "desde el ", agBtn: "+ Agendar cita", agT: "Agendar una cita", agNota: "Para el cliente que se va con su próxima cita, o el que te llama. Solo aparecen las horas libres.", agSrv: "Servicio", agPro: "Con quién", agCualquiera: "Cualquiera", agDia: "Día", agHora: "Hora", agElige: "Elige el servicio y el día para ver las horas libres.", agSinHoras: "No hay horas libres ese día. Prueba otro día.", agNombre: "Nombre del cliente", agTel: "WhatsApp del cliente (opcional)", agTelNota: "Si lo pones, le envías la confirmación desde tu WhatsApp con un toque, y el asistente lo reconoce cuando escriba.", agTelNotaPro: "Si lo pones, le envías la confirmación desde tu WhatsApp con un toque, y le llega el recordatorio el día antes.", agListo: "Agendar", agHecha: "✅ Cita agendada", agEnviar: "Enviarle la confirmación por WhatsApp", agOtra: "Agendar otra", agSinTel: "No pusiste su WhatsApp: recuérdale tú la cita.", agEOcupado: "Esa hora acaba de ocuparse. Elige otra.", agENombre: "Escribe el nombre del cliente.", agENumero: "Revisa el WhatsApp: debe tener entre 8 y 15 dígitos.", agEGoogle: "No pude guardar la cita en tu Google Calendar. Revisa que siga conectado e inténtalo de nuevo.",
       rLargo: "Mínimo 8 caracteres", rMayus: "Al menos una mayúscula", rLetras: "Letras", rNumeros: "Números", rExtra: "Símbolos como # o ! (opcional, la hacen más fuerte)", nivel: ["Muy débil", "Débil", "Aceptable", "Fuerte", "Muy fuerte"],
       otroNumero: "Usar otro número", ultimos: "Últimos 4 dígitos de tu WhatsApp", seguir: "Continuar", primeraLink: "¿Primera vez? Entra con los últimos 4 dígitos de tu WhatsApp", olvideLink: "¿Olvidaste tu contraseña?", eUltimos: "El número o los 4 dígitos no coinciden. Usa tu WhatsApp de dueño.", eYaTiene: "Ese número ya tiene contraseña. Entra con ella o recupérala con un código de WhatsApp.", crearAhoraN: "Último paso: confirma con el código que te llega por WhatsApp y crea tu contraseña. Desde ahora entrarás con ella.",
       noResp: "No responder", noRespT: "Personas a las que el bot no les responde", noRespN: "Familia, amigos, pareja… Cuando te escriban, el bot se queda callado para que les respondas tú. Si quitas a alguien, el bot le vuelve a responder.", nombreOpc: "Nombre (opcional: Mamá, Pareja…)", noRespBtn: "No responderle", responderle: "Que el bot le responda", ninguno2: "Todavía no has agregado a nadie.", eEsAdmin: "Ese número es de los que reciben los avisos: el bot nunca les responde como a clientes.", confirmar: "Repítela", claveGuardada: "✅ Contraseña guardada.", salir: "Cerrar sesión", salirCorto: "Cerrar sesión", inactivo: "Cerramos tu sesión porque pasaron 5 minutos sin actividad. Vuelve a entrar.", saliste: "Cerraste sesión.",
@@ -170,7 +173,7 @@ textarea{width:100%;padding:12px 14px;border:1px solid #D2D2D7;border-radius:12p
       plan: "Your plan", basico: "Basic plan", pro: "Pro plan", pagadoHasta: "Paid until ", pruebaHasta: "On trial until ", pagar: "Pay my plan", pagarIntl: "We send your payment link on WhatsApp before each due date.", reporte: "See monthly report",
       admins: "Who gets the notifications", adminsNota: "These numbers get the daily summary and alerts, and can manage the assistant from their WhatsApp and this panel.", tu: "You", numero: "Number with country code (e.g. 1 305 555 0123)", maxAdmins: "Up to 5 numbers.", yaEsta: "That number is already there.", numeroMal: "Write the full number with the country code.",
       reservas: "Your booking page", copiar: "Copy link", copiado: "Copied!", excl: "Excluded contacts", exclNota: "The assistant doesn't reply to them, so you can talk to them yourself.",
-      cambiarClave: "Change password", nuevaClave: "New password", llaveT: "Face ID / fingerprint", llaveNota: "Sign in to the panel with this phone’s face or fingerprint, without typing your password. Your face and fingerprint never leave the phone.", llaveActivar: "Turn on for this phone", llaveEntrar: "Sign in with Face ID / fingerprint", llaveO: "or with your password", llaveSinClave: "Create your password first (below), then turn on Face ID / fingerprint.", llaveNoDisp: "This browser doesn’t support Face ID / fingerprint. Open francoia.com/panel in Safari (iPhone) or Chrome (Android).", llaveLista: "Phones with Face ID / fingerprint on", llaveLista0: "You haven’t turned it on for any phone yet.", llaveActivada: "Done: next time you can sign in with Face ID / fingerprint.", llaveYa: "This phone already had Face ID / fingerprint on.", llaveError: "It couldn’t be turned on. Please try again.", llaveCancelada: "Canceled. You can try again anytime.", llaveFalla: "We didn’t recognize that key. Sign in with your password and turn on Face ID / fingerprint again in Account.", llaveOfrecer: "Would you like to sign in next time with Face ID or your fingerprint, without typing your password?", ahoraNo: "Not now", llaveQuitarQ: "Remove Face ID / fingerprint from this phone? To use it again, just turn it on again.", llaveDesde: "since ",
+      cambiarClave: "Change password", nuevaClave: "New password", llaveT: "Face ID / fingerprint", llaveNota: "Sign in to the panel with this phone’s face or fingerprint, without typing your password. Your face and fingerprint never leave the phone.", llaveActivar: "Turn on for this phone", llaveEntrar: "Sign in with Face ID / fingerprint", llaveO: "or with your password", llaveSinClave: "Create your password first (below), then turn on Face ID / fingerprint.", llaveNoDisp: "This browser doesn’t support Face ID / fingerprint. Open francoia.com/panel in Safari (iPhone) or Chrome (Android).", llaveLista: "Phones with Face ID / fingerprint on", llaveLista0: "You haven’t turned it on for any phone yet.", llaveActivada: "Done: next time you can sign in with Face ID / fingerprint.", llaveYa: "This phone already had Face ID / fingerprint on.", llaveError: "It couldn’t be turned on. Please try again.", llaveCancelada: "Canceled. You can try again anytime.", llaveFalla: "We didn’t recognize that key. Sign in with your password and turn on Face ID / fingerprint again in Account.", llaveOfrecer: "Would you like to sign in next time with Face ID or your fingerprint, without typing your password?", ahoraNo: "Not now", llaveQuitarQ: "Remove Face ID / fingerprint from this phone? To use it again, just turn it on again.", llaveDesde: "since ", agBtn: "+ Book appointment", agT: "Book an appointment", agNota: "For the customer who leaves with their next appointment, or who calls you. Only free times are shown.", agSrv: "Service", agPro: "With", agCualquiera: "Anyone", agDia: "Day", agHora: "Time", agElige: "Choose the service and the day to see free times.", agSinHoras: "No free times that day. Try another day.", agNombre: "Customer name", agTel: "Customer WhatsApp (optional)", agTelNota: "If you add it, you can send them the confirmation from your WhatsApp in one tap, and the assistant will recognize them when they write.", agTelNotaPro: "If you add it, you can send them the confirmation from your WhatsApp in one tap, and they get a reminder the day before.", agListo: "Book", agHecha: "✅ Appointment booked", agEnviar: "Send them the confirmation on WhatsApp", agOtra: "Book another", agSinTel: "You didn’t add their WhatsApp: remind them yourself.", agEOcupado: "That time was just taken. Choose another.", agENombre: "Type the customer’s name.", agENumero: "Check the WhatsApp number: it must have 8 to 15 digits.", agEGoogle: "I couldn’t save the appointment in your Google Calendar. Check it’s still connected and try again.",
       rLargo: "At least 8 characters", rMayus: "At least one capital letter", rLetras: "Letters", rNumeros: "Numbers", rExtra: "Symbols like # or ! (optional, they make it stronger)", nivel: ["Very weak", "Weak", "Fair", "Strong", "Very strong"],
       otroNumero: "Use another number", ultimos: "Last 4 digits of your WhatsApp", seguir: "Continue", primeraLink: "First time? Sign in with the last 4 digits of your WhatsApp", olvideLink: "Forgot your password?", eUltimos: "The number or the 4 digits don't match. Use your owner WhatsApp.", eYaTiene: "That number already has a password. Sign in with it or reset it with a WhatsApp code.", crearAhoraN: "Last step: confirm with the code you get on WhatsApp and create your password. From now on you'll sign in with it.",
       noResp: "Don't reply", noRespT: "People the assistant doesn't reply to", noRespN: "Family, friends, partner… When they write, the assistant stays quiet so you can answer them yourself. If you remove someone, the assistant replies to them again.", nombreOpc: "Name (optional: Mom, Partner…)", noRespBtn: "Don't reply", responderle: "Let the assistant reply", ninguno2: "You haven't added anyone yet.", eEsAdmin: "That number gets the notifications: the assistant never treats it as a customer.", confirmar: "Repeat it", claveGuardada: "✅ Password saved.", salir: "Sign out", salirCorto: "Sign out", inactivo: "We signed you out after 5 minutes of inactivity. Please sign in again.", saliste: "You signed out.",
@@ -477,6 +480,7 @@ textarea{width:100%;padding:12px 14px;border:1px solid #D2D2D7;border-radius:12p
   }
   function recargarVista() {
     [...$("tabs").children].forEach((b) => b.setAttribute("aria-selected", String(b.dataset.k === vista)));
+    if (vista === "agendar") return vAgendar();
     VISTAS().find(([k]) => k === vista)[2]();
   }
   const hora = (m) => { const h = Math.floor(m / 60), mm = String(m % 60).padStart(2, "0"); return ((h + 11) % 12 + 1) + ":" + mm + (est.idioma === "en" ? (h < 12 ? " AM" : " PM") : (h < 12 ? " a. m." : " p. m.")); };
@@ -496,7 +500,7 @@ textarea{width:100%;padding:12px 14px;border:1px solid #D2D2D7;border-radius:12p
       el("div", { cls: "fila" }, el("div", { cls: "txt" }, el("div", { cls: "t1" }, est.promo ? "🎁 " + est.promo.texto : L.sinPromo), est.promo ? el("div", { cls: "t2" }, L.promoAct) : null)),
       cerr ? el("div", { cls: "fila" }, el("div", { cls: "txt" }, el("div", { cls: "t1" }, fechaCorta(cerr.fecha)), el("div", { cls: "t2" }, L.proxCerrado))) : null);
     const atajos = el("div", { cls: "card" }, el("h2", {}, L.atajos), el("div", { cls: "atajos" },
-      btn(L.verCitas, () => ir("citas")), btn(L.cerrarUnDia, () => ir("dias")), btn(L.ponerUnaPromo, () => ir("promo")),
+      btn(L.agBtn, () => ir("agendar"), "pri"), btn(L.verCitas, () => ir("citas")), btn(L.cerrarUnDia, () => ir("dias")), btn(L.ponerUnaPromo, () => ir("promo")),
       est.slug ? btn(L.compartirRes, (e) => { navigator.clipboard?.writeText(link); e.target.textContent = L.copiado; try { localStorage.setItem("fia_compartio_" + slug, "1"); } catch {} }) : null));
     const mesC = el("div", { cls: "card" }, el("h2", {}, L.mesT), el("p", { cls: "vacio" }, L.cargando));
     const pasos = el("div");
@@ -545,10 +549,74 @@ textarea{width:100%;padding:12px 14px;border:1px solid #D2D2D7;border-radius:12p
   }
 
   // Citas
+  // Agendar a mano: el dueño elige servicio, día y hora libre, y escribe el nombre (y el WhatsApp si lo tiene).
+  const agSel = { srv: "", pro: "", fecha: "", min: null };
+  async function vAgendar() {
+    [...$("tabs").children].forEach((b) => b.setAttribute("aria-selected", String(b.dataset.k === "citas")));
+    const main = $("main");
+    main.replaceChildren(el("p", { cls: "vacio" }, L.cargando));
+    let info; try { info = await api("agendar_info"); } catch (e) { return; }
+    if (vista !== "agendar") return;
+    if (!info.ok) { main.replaceChildren(el("div", { cls: "card" }, info.motivo === "google" ? L.google : L.error)); return; }
+    const pros = est.plan === "pro" ? info.profesionales : [];
+    if (!info.servicios.some((x) => x.id === agSel.srv)) agSel.srv = info.servicios.length === 1 ? info.servicios[0].id : "";
+    if (!info.dias.some((d) => d.fecha === agSel.fecha)) agSel.fecha = info.dias[0]?.fecha ?? "";
+    agSel.min = null;
+    const chip = (texto, activo, on) => el("button", { type: "button", cls: "chip", "aria-pressed": String(activo), on }, texto);
+    const cSrv = el("div", { cls: "chips" }), cPro = el("div"), cDia = el("div", { cls: "chips" }), cHora = el("div");
+    const nombre = el("input", { type: "text", maxlength: "40", autocomplete: "off", autocapitalize: "words", placeholder: L.agNombre });
+    const tel = el("input", { type: "tel", inputmode: "tel", maxlength: "20", autocomplete: "off", placeholder: est.pais === "co" ? "300 123 4567" : "+1 555 123 4567" });
+    const err = el("p", { cls: "error" });
+    const bOk = el("button", { type: "button", cls: "btn pri ancho" }, L.agListo);
+    const listo = () => { bOk.disabled = !(agSel.srv && agSel.fecha && agSel.min !== null && nombre.value.trim().length >= 2); };
+    nombre.addEventListener("input", listo);
+    let pedido = 0;
+    async function horas() {
+      agSel.min = null; listo();
+      if (!agSel.srv || !agSel.fecha) { cHora.replaceChildren(el("p", { cls: "nota" }, L.agElige)); return; }
+      const yo = ++pedido;
+      cHora.replaceChildren(el("p", { cls: "vacio" }, L.cargando));
+      let r; try { r = await api("agendar_horas", null, "&srv=" + encodeURIComponent(agSel.srv) + "&fecha=" + agSel.fecha + (agSel.pro ? "&pro=" + encodeURIComponent(agSel.pro) : "")); } catch (e) { return; }
+      if (yo !== pedido) return;
+      if (!r.ok) { cHora.replaceChildren(el("p", { cls: "nota" }, r.motivo === "google" ? L.google : L.error)); return; }
+      if (!r.horas.length) { cHora.replaceChildren(el("p", { cls: "nota" }, L.agSinHoras)); return; }
+      const caja = el("div", { cls: "chips" });
+      const pintar = () => caja.replaceChildren(...r.horas.map((h) => chip(h.texto, agSel.min === h.min, () => { agSel.min = h.min; pintar(); listo(); })));
+      pintar(); cHora.replaceChildren(caja);
+    }
+    function pintarSrv() { cSrv.replaceChildren(...info.servicios.map((x) => chip(x.nombre + (x.precio ? " · " + x.precio : ""), agSel.srv === x.id, () => { agSel.srv = x.id; agSel.pro = ""; pintarSrv(); pintarPro(); horas(); }))); }
+    function pintarPro() {
+      const ps = pros.filter((p) => !p.servicios?.length || p.servicios.includes(agSel.srv));
+      if (!agSel.srv || ps.length < 2) { cPro.replaceChildren(); return; }
+      cPro.replaceChildren(el("label", {}, L.agPro), el("div", { cls: "chips" }, chip(L.agCualquiera, !agSel.pro, () => { agSel.pro = ""; pintarPro(); horas(); }),
+        ...ps.map((p) => chip(p.nombre, agSel.pro === p.id, () => { agSel.pro = p.id; pintarPro(); horas(); }))));
+    }
+    function pintarDia() { cDia.replaceChildren(...info.dias.map((d) => chip(d.titulo, agSel.fecha === d.fecha, () => { agSel.fecha = d.fecha; pintarDia(); horas(); }))); }
+    bOk.addEventListener("click", async () => {
+      err.textContent = ""; bOk.disabled = true;
+      let r; try { r = await api("agendar", { srv: agSel.srv, pro: agSel.pro, fecha: agSel.fecha, min: agSel.min, nombre: nombre.value, tel: tel.value }); } catch (e) { bOk.disabled = false; return; }
+      if (!r.ok) {
+        err.textContent = r.motivo === "ocupado" ? L.agEOcupado : r.motivo === "nombre" ? L.agENombre : r.motivo === "numero" ? L.agENumero : r.motivo === "google" ? L.agEGoogle : L.error;
+        if (r.motivo === "ocupado") horas(); else listo();
+        return;
+      }
+      main.replaceChildren(el("div", { cls: "card" }, el("h2", {}, L.agHecha), el("p", { cls: "msg" }, nombre.value.trim() + " · " + r.resumen),
+        r.wa ? el("a", { cls: "btn ok ancho", href: r.wa, target: "_blank", rel: "noopener" }, L.agEnviar) : el("p", { cls: "nota" }, L.agSinTel),
+        btn(L.agOtra, () => { agSel.min = null; vAgendar(); }, "ancho"), btn(L.verCitas, () => { vista = "citas"; recargarVista(); }, "ancho")));
+    });
+    pintarSrv(); pintarPro(); pintarDia(); horas();
+    main.replaceChildren(el("div", { cls: "card" }, el("h2", {}, L.agT), el("p", { cls: "nota" }, L.agNota),
+      el("label", {}, L.agSrv), cSrv, cPro, el("label", {}, L.agDia), cDia, el("label", {}, L.agHora), cHora,
+      el("label", {}, L.agNombre), nombre, el("label", {}, L.agTel), tel, el("p", { cls: "nota", style: "margin-top:6px" }, est.plan === "pro" ? L.agTelNotaPro : L.agTelNota),
+      bOk, err),
+      btn(L.volver, () => { vista = "citas"; recargarVista(); }, "ancho"));
+  }
   async function vCitas() {
     const main = $("main");
     const seg = el("div", { cls: "seg" }, [[1, L.hoy], [7, L.sem], [30, L.mes]].map(([d, t]) => el("button", { type: "button", "aria-pressed": String(rango === d), on: () => { rango = d; vCitas(); } }, t)));
-    main.replaceChildren(banner(), seg, el("p", { cls: "vacio" }, L.cargando));
+    const bAg = btn(L.agBtn, () => { vista = "agendar"; recargarVista(); }, "pri ancho");
+    bAg.style.margin = "0 0 12px";
+    main.replaceChildren(banner(), bAg, seg, el("p", { cls: "vacio" }, L.cargando));
     let r;
     try { r = await api("citas", null, "&dias=" + rango); } catch (e) { return; }
     if (vista !== "citas") return;
@@ -570,7 +638,7 @@ textarea{width:100%;padding:12px 14px;border:1px solid #D2D2D7;border-radius:12p
             conPros ? btn(L.cambiarPro, () => cambiarPro(e)) : null, btn(L.cancelar, () => cancelar(e), "mal")) : null)].filter(Boolean))
         : el("p", { cls: "vacio" }, L.sinCitas))];
     }).filter(Boolean);
-    main.replaceChildren(banner(), seg, ...(bloques.length ? bloques.flat() : [el("div", { cls: "card" }, el("p", { cls: "vacio" }, L.sinCitas))]));
+    main.replaceChildren(banner(), bAg, seg, ...(bloques.length ? bloques.flat() : [el("div", { cls: "card" }, el("p", { cls: "vacio" }, L.sinCitas))]));
   }
   function cancelar(e) {
     const hacer = async (modo) => {
