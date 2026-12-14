@@ -1154,7 +1154,10 @@ textarea{width:100%;padding:12px 14px;border:1px solid #D2D2D7;border-radius:12p
   async function arrancar() {
     $("main").replaceChildren(el("div", { cls: "aviso" }, L.cargando));
     if (!token) { pantallaEntrar(); return; }
-    if (await recargar()) { recargarVista(); if (ofrecerLlave) { try { sessionStorage.removeItem("fia_ofrecer_llave"); } catch {} invitarLlave(); } }
+    // Enlace directo del menú del 310 (?v=agendar): abre de una vez «+ Agendar cita».
+    const directo = new URLSearchParams(location.search).get("v");
+    if (directo) { try { const u = new URL(location.href); u.searchParams.delete("v"); history.replaceState(null, "", u.pathname + u.search + u.hash); } catch {} }
+    if (await recargar()) { if (directo === "agendar") { agSel.mover = null; vista = "agendar"; } recargarVista(); if (ofrecerLlave) { try { sessionStorage.removeItem("fia_ofrecer_llave"); } catch {} invitarLlave(); } }
   }
   arrancar();
 })();

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Franco IA</title>
+<style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;color:#1D1D1F;text-align:center;padding:24px}a{color:#0A7D38}</style>
+</head>
+<body>
+<p id="m">Abriendo tu panel…</p>
+<script>
+// Botones del menú del 310 (WhatsApp): k = negocio~vista~llave. Lleva al panel con la llave en el «#»
+// (no viaja al servidor) y borra la llave de esta dirección y del historial.
+(function(){
+  var k = new URLSearchParams(location.search).get('k') || '';
+  var p = k.split('~');
+  var slug = p[0] || '', vista = p[1] || '', llave = p.slice(2).join('~');
+  var ok = /^bot-[a-z0-9-]{3,40}$/.test(slug) && /^(|agendar)$/.test(vista) && /^[0-9]{8,15}\.[0-9]{9,11}\.m\.[A-Za-z0-9_-]{20,}$/.test(llave);
+  var en = /^en/i.test(navigator.language || '');
+  if (en) document.getElementById('m').textContent = 'Opening your panel…';
+  if (!ok) { document.getElementById('m').innerHTML = en ? 'This link isn’t valid. Send “Hi” to Franco IA on WhatsApp and I’ll send you a new one.<br><br><a href="https://wa.me/573106272323?text=Hi">Message Franco IA</a>'
+    : 'Este enlace no es válido. Escríbele «Hola» a Franco IA por WhatsApp y te mando uno nuevo.<br><br><a href="https://wa.me/573106272323?text=Hola">Escribir a Franco IA</a>'; return; }
+  location.replace('/panel/?b=' + encodeURIComponent(slug) + (vista ? '&v=' + vista : '') + '#t=' + llave);
+})();
+</script>
+</body>
+</html>
