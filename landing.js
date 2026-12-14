@@ -116,6 +116,7 @@ var html = '' +
   '<div class="fia-niche-block"><span class="fia-niche-label">' + esc(T.idealFor) + '</span><div class="fia-niche-strip">' + nichePills() + '</div></div>' +
   '<div class="fia-hero-price-block">' +
     '<p class="fia-price"><span class="fia-price-light">' + esc(T.from) + '</span> ' + esc(p.heroFrom) + ' <span class="fia-price-light">' + esc(p.heroUnit) + '</span></p>' +
+    (p.heroDia ? '<p class="fia-dia" style="display:inline-block;margin:2px 0 10px;padding:6px 14px;border-radius:999px;background:#E8F5EC;color:#0A7D38;font-size:17px;font-weight:600">' + esc(p.heroDia) + '</p>' : '') +
     '<p style="font-size:17px;color:#6E6E73">' + esc(p.heroSub) + '</p>' +
     '<a class="fia-link-green" style="margin-top:6px" href="#precio">' + esc(T.seePlans) + '</a>' +
   '</div>' +
