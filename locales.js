@@ -52,7 +52,7 @@ var UI = {
     demoCta: 'Mira la demo con tu negocio',
     advisor: 'Hablar con un asesor ›',
     chatDemo: 'Chatea con el asistente ›',
-    small: 'Configuración incluida · Lo pruebas antes de encenderlo · Sin permanencia · API oficial de WhatsApp Business',
+    small: 'Configuración incluida · Primer mes gratis con el servicio completo · Sin permanencia · API oficial de WhatsApp Business',
     featuresTitle: 'Atiende por ti.',
     featuresTitle2: 'Sin que mires el {phone}.',
     f1t: 'Responde al instante.', f1p: 'Precios, horarios, ubicación y servicios. No pierdes clientes: nadie se queda esperando, sin importar la hora.',
@@ -64,7 +64,7 @@ var UI = {
     s3t: 'Respondes 8 preguntas.', s3p: 'Servicios, precios y horario, por WhatsApp. Tu asistente queda listo al instante.',
     plansTitle: 'Dos planes. Sin permanencia.',
     basic: 'Básico', pro: 'Pro', setup: 'Configuración incluida', annual: 'Pago anual',
-    basicFeatures: ['Atención en tu mismo número', 'Citas en tu Google Calendar', 'Un profesional o agenda', 'Menú del dueño: promociones y días cerrados', 'Sin cobros aparte por mensajes', 'Cancelas cuando quieras'],
+    basicFeatures: ['Atención en tu mismo número', 'Citas en tu Google Calendar', 'Un profesional o agenda', 'Panel web: promociones, días y horas cerradas', 'Sin cobros aparte por mensajes', 'Cancelas cuando quieras'],
     proFeatures: ['Todo lo del plan Básico', 'Hasta 5 profesionales, cada uno con su agenda', 'Recordatorios de cita a tus clientes', 'Avisos a tus clientes en cualquier momento', 'Reporte mensual de citas y servicios'],
     wantBasic: 'Quiero el plan Básico', wantPro: 'Quiero el plan Pro',
     refundNote: 'Reembolso completo si lo pides dentro de los 14 días siguientes a cualquier pago.',
@@ -74,8 +74,8 @@ var UI = {
       ['¿Puedo atender personalmente a un cliente?', 'Sí. Cuando respondes desde tu WhatsApp, el asistente pausa sus respuestas en esa conversación para que la atiendas tú, sin interrupciones.'],
       ['¿Necesito Facebook?', 'Solo para conectar tu WhatsApp, una vez: Meta pide entrar con el Facebook que ya usas para confirmar que el número es tuyo. Si no tienes, te acompañamos.'],
       ['¿Cómo pago?', '{pay}'],
-      ['¿Cómo cierro uno o varios días?', 'Desde tu menú en WhatsApp, en «Cerrar días», eliges las fechas y el asistente no agenda esos días.'],
-      ['¿Y si no me convence?', 'Te devolvemos el 100 % si lo pides dentro de los 14 días siguientes a cualquier pago, sin preguntas.'],
+      ['¿Cómo cierro uno o varios días?', 'Desde tu panel web, en «Días cerrados», eliges las fechas (o solo unas horas) y el asistente no agenda en ese tiempo.'],
+      ['¿Y si no me convence?', 'Tu primer mes es gratis, con el servicio completo, antes de pagar. Y después de cada pago, te devolvemos el 100 % si lo pides dentro de los 14 días siguientes, sin preguntas.'],
       ['¿Puedo cancelar?', 'Cuando quieras. No hay permanencia ni multas.']
     ],
     ctaTitle: 'Tu negocio no debería depender de que estés pegado al {phone}.',
@@ -105,7 +105,7 @@ var UI = {
     seePlans: 'See pricing ›',
     demoCta: 'Try the demo with your business',
     advisor: 'Talk to us ›',
-    small: 'Setup included · Test it before you go live · No contract · Official WhatsApp Business API',
+    small: 'Setup included · First month free with the full service · No contract · Official WhatsApp Business API',
     featuresTitle: 'It handles your customers.',
     featuresTitle2: 'You don’t have to check your {phone}.',
     f1t: 'Instant replies.', f1p: 'Prices, hours, location and services. No missed customers: nobody is left waiting, day or night.',
@@ -117,7 +117,7 @@ var UI = {
     s3t: 'Answer 8 questions.', s3p: 'Services, prices and hours, right in WhatsApp. Your assistant is ready right away.',
     plansTitle: 'Two plans. No contract.',
     basic: 'Basic', pro: 'Pro', setup: 'Setup included', annual: 'Pay yearly',
-    basicFeatures: ['Works on your existing number', 'Appointments in Google Calendar', 'One staff member or calendar', 'Owner menu: promos and days off', 'No extra charges per message', 'Cancel anytime'],
+    basicFeatures: ['Works on your existing number', 'Appointments in Google Calendar', 'One staff member or calendar', 'Web panel: promos, days and hours off', 'No extra charges per message', 'Cancel anytime'],
     proFeatures: ['Everything in Basic', 'Up to 5 staff, each with their own calendar', 'Appointment reminders for your customers', 'Send updates to customers anytime', 'Monthly report of appointments and services'],
     wantBasic: 'Get the Basic plan', wantPro: 'Get the Pro plan',
     refundNote: 'Full refund if you ask within 14 days of any payment.',
@@ -127,8 +127,8 @@ var UI = {
       ['Can I still answer customers myself?', 'Yes. As soon as you reply from your WhatsApp, the assistant pauses in that chat so you can take over without interruptions.'],
       ['Do I need Facebook?', 'Only once, to connect WhatsApp: Meta asks you to log in with the Facebook account you already use to confirm the number is yours. No account? We’ll walk you through it.'],
       ['How do I pay?', '{pay}'],
-      ['How do I close for a day or more?', 'From your WhatsApp menu, tap “Close days”, pick the dates and the assistant won’t book anything on them.'],
-      ['What if it’s not for me?', 'We refund 100% if you ask within 14 days of any payment. No questions asked.'],
+      ['How do I close for a day or more?', 'From your web panel, open “Closed days”, pick the dates (or just a few hours) and the assistant won’t book anything then.'],
+      ['What if it’s not for me?', 'Your first month is free, with the full service, before you pay anything. And after each payment, we refund 100% if you ask within 14 days. No questions asked.'],
       ['Can I cancel?', 'Anytime. No contract, no cancellation fees.']
     ],
     ctaTitle: 'Your business shouldn’t depend on you being glued to your {phone}.',
@@ -175,8 +175,8 @@ var PADDLE = {
 
 };
 function faqPayPaddle(lang, country) {
-  if (lang === 'es') return 'Pagas el primer mes cuando tu asistente ya está configurado y lo probaste, justo antes de encenderlo para tus clientes. Lo pagas con un link seguro de Paddle que te enviamos por WhatsApp (tarjeta débito o crédito, PayPal, Apple Pay o Google Pay). Después, Paddle renueva tu plan automáticamente cada mes o cada año, y te avisamos antes de cada cobro. Los impuestos aplicables en ' + country + ' se calculan al pagar.';
-  return 'You pay for the first month once your assistant is set up and you’ve tested it, right before it goes live for your customers. You pay through a secure Paddle link we send you on WhatsApp (debit or credit card, PayPal, Apple Pay or Google Pay). After that, Paddle renews your plan automatically every month or year, and we remind you before each charge. Any applicable sales tax is calculated at checkout.';
+  if (lang === 'es') return 'Tu primer mes es gratis, con el servicio completo. Si te gusta, pagas tu plan antes de que termine (si pagas antes, el mes pagado empieza cuando termine el gratis). Lo pagas con un link seguro de Paddle que te enviamos por WhatsApp (tarjeta débito o crédito, PayPal, Apple Pay o Google Pay). Después, Paddle renueva tu plan automáticamente cada mes o cada año, y te avisamos antes de cada cobro. Los impuestos aplicables en ' + country + ' se calculan al pagar.';
+  return 'Your first month is free, with the full service. If you like it, you pay for your plan before it ends (if you pay early, the paid month starts when the free one ends). You pay through a secure Paddle link we send you on WhatsApp (debit or credit card, PayPal, Apple Pay or Google Pay). After that, Paddle renews your plan automatically every month or year, and we remind you before each charge. Any applicable sales tax is calculated at checkout.';
 }
 
 /* ---------- Demo (conversación de ejemplo por país) ---------- */
@@ -255,12 +255,12 @@ var LOCALES = {
       basico: plan('$29.999', 'COP al mes', 'menos de $1.000 COP al día', '$329.989', '$359.988', '1 mes gratis'),
       pro: plan('$49.999', 'COP al mes', 'para negocios con equipo', '$549.989', '$599.988', '1 mes gratis') },
     { gateway: 'Wompi', title: 'Pagos seguros con Wompi', description: 'Cada mes te enviamos por WhatsApp tu link de pago. Lo procesa <strong>Wompi, la pasarela de pagos de Bancolombia</strong>: Franco IA nunca ve ni guarda los datos de tu tarjeta. Apenas se aprueba el pago, tu plan se renueva solo.', chips: ['Tarjeta débito o crédito', 'PSE', 'Nequi', 'Bancolombia'], ctaLabel: '¿Ya eres cliente? Paga tu plan ›', ctaHref: '/pagar.html', note: 'Sin permanencia: cancelas cuando quieras y no se te vuelve a cobrar.' },
-    'Tu asistente queda encendido 7 días gratis con el servicio completo. Si te gusta, pagas tu primer mes antes de que termine la prueba (si pagas antes, el mes empieza cuando termine). Después, cada mes te enviamos por WhatsApp un link de pago seguro de Wompi (la pasarela de Bancolombia): pagas con tarjeta, PSE, Nequi o Bancolombia y tu plan se renueva solo. También puedes pagar cuando quieras en francoia.com/pagar.html.',
+    'Tu primer mes es gratis, con el servicio completo. Si te gusta, pagas tu plan antes de que termine (si pagas antes, el mes pagado empieza cuando termine el gratis). Después, cada mes te enviamos por WhatsApp un link de pago seguro de Wompi (la pasarela de Bancolombia): pagas con tarjeta, PSE, Nequi o Bancolombia y tu plan se renueva solo. También puedes pagar cuando quieras en francoia.com/pagar.html.',
     { finalPrices: true, payPage: true,
-      // Colombia (decisión del 09/12/2026): 7 días gratis con el servicio completo y garantía de 7 días después de cada pago.
-      small: 'Configuración incluida · 7 días gratis con el servicio completo · Sin permanencia · API oficial de WhatsApp Business',
+      // Colombia: primer mes gratis con el servicio completo, como en todos los países (decisión del 12/12/2026), y garantía de 7 días después de cada pago.
+      small: 'Configuración incluida · Primer mes gratis con el servicio completo · Sin permanencia · API oficial de WhatsApp Business',
       refundNote: 'Reembolso completo si lo pides dentro de los 7 días siguientes a cualquier pago.',
-      faqOverride: { '¿Y si no me convence?': 'Lo usas 7 días gratis con el servicio completo antes de pagar. Y después de cada pago, te devolvemos el 100 % si lo pides dentro de los 7 días siguientes, sin preguntas.' } }),
+      faqOverride: { '¿Y si no me convence?': 'Lo usas un mes gratis con el servicio completo antes de pagar. Y después de cada pago, te devolvemos el 100 % si lo pides dentro de los 7 días siguientes, sin preguntas.' } }),
   mx: esLatam('mx', 'México', '🇲🇽', 'es-MX', 'es_MX', 'MX', 'MXN'),
   cl: esLatam('cl', 'Chile', '🇨🇱', 'es-CL', 'es_CL', 'CL', 'CLP'),
   uy: esLatam('uy', 'Uruguay', '🇺🇾', 'es-UY', 'es_UY', 'UY', 'UYU'),
