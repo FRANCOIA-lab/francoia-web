@@ -145,7 +145,7 @@ textarea{width:100%;padding:12px 14px;border:1px solid #D2D2D7;border-radius:12p
       tusSrv: "Tus servicios", editar: "Editar", duracion: "Duración (min)", nombreSrv: "Nombre del servicio", agregarSrv: "Agregar servicio", guardar: "Guardar", sinPrecio: "sin precio",
       abierto: "Abierto", cerradoD: "Cerrado", descanso: "+ Segundo horario (si haces una pausa)", quitarDescanso: "Quitar segundo horario", a: "a", guardarHor: "Guardar horario", horGuardado: "✅ Horario guardado. El asistente ya ofrece citas con este horario; las citas que ya tenías siguen en pie.", horMal: "Revisa el {d}: la hora de cierre debe ser después de la de apertura, y el segundo horario después del primero.", horVacio: "Abre al menos un día.",
       festivos: "Festivos", fAbre: "Horario normal", fDom: "Como domingo", fCierra: "No abro",
-      tusPros: "Tus profesionales", incl: "Tu Plan Pro incluye 5; cada adicional cuesta ", alMes: " al mes.", nuevoPro: "Nombre del nuevo profesional", agregar: "Agregar", renombrar: "Cambiar nombre", servicios: "Servicios", quitarP: "Quitar", todosS: "Todos los servicios", nuevoNombre: "Nuevo nombre",
+      tusPros: "Tus profesionales", incl: "Tu Plan Pro incluye 5; cada adicional cuesta ", alMes: " al mes.", nuevoPro: "Nombre del nuevo profesional", agregar: "Agregar", renombrar: "Cambiar nombre", servicios: "Servicios", quitarP: "Quitar", todosS: "Todos los servicios", proSrvNota: "Marca solo lo que hace esta persona. El asistente la ofrecerá únicamente para esos servicios; si un servicio lo hace una sola persona, agenda directo con ella.", nuevoNombre: "Nuevo nombre",
       plan: "Tu plan", basico: "Plan Básico", pro: "Plan Pro", pagadoHasta: "Pagado hasta el ", pruebaHasta: "En prueba hasta el ", pagar: "Pagar mi plan", pagarIntl: "Te enviamos tu link de pago por WhatsApp antes de cada vencimiento.", reporte: "Ver reporte del mes",
       admins: "Quién recibe los avisos", adminsNota: "Estos números reciben el resumen del día y las alertas, y pueden manejar el bot desde su WhatsApp y este panel.", tu: "Tú", numero: "Número con indicativo (ej. 57 300 123 4567)", maxAdmins: "Máximo 5 números.", yaEsta: "Ese número ya está.", numeroMal: "Escribe el número completo con el indicativo del país.",
       reservas: "Tu página de reservas", copiar: "Copiar enlace", copiado: "¡Copiado!", excl: "Contactos excluidos", exclNota: "El bot no les responde, para que los atiendas tú.",
@@ -169,7 +169,7 @@ textarea{width:100%;padding:12px 14px;border:1px solid #D2D2D7;border-radius:12p
       tusSrv: "Your services", editar: "Edit", duracion: "Duration (min)", nombreSrv: "Service name", agregarSrv: "Add service", guardar: "Save", sinPrecio: "no price",
       abierto: "Open", cerradoD: "Closed", descanso: "+ Second shift (if you take a break)", quitarDescanso: "Remove second shift", a: "to", guardarHor: "Save hours", horGuardado: "✅ Hours saved. The assistant already offers appointments with these hours; existing appointments stay in place.", horMal: "Check {d}: closing time must be after opening time, and the second shift after the first.", horVacio: "Open at least one day.",
       festivos: "Holidays", fAbre: "Regular hours", fDom: "Sunday hours", fCierra: "Closed",
-      tusPros: "Your staff", incl: "Your Pro plan includes 5; each additional one is ", alMes: "/month.", nuevoPro: "New staff member's name", agregar: "Add", renombrar: "Rename", servicios: "Services", quitarP: "Remove", todosS: "All services", nuevoNombre: "New name",
+      tusPros: "Your staff", incl: "Your Pro plan includes 5; each additional one is ", alMes: "/month.", nuevoPro: "New staff member's name", agregar: "Add", renombrar: "Rename", servicios: "Services", quitarP: "Remove", todosS: "All services", proSrvNota: "Check only what this person does. The assistant will offer them only for those services; if just one person does a service, it books straight with them.", nuevoNombre: "New name",
       plan: "Your plan", basico: "Basic plan", pro: "Pro plan", pagadoHasta: "Paid until ", pruebaHasta: "On trial until ", pagar: "Pay my plan", pagarIntl: "We send your payment link on WhatsApp before each due date.", reporte: "See monthly report",
       admins: "Who gets the notifications", adminsNota: "These numbers get the daily summary and alerts, and can manage the assistant from their WhatsApp and this panel.", tu: "You", numero: "Number with country code (e.g. 1 305 555 0123)", maxAdmins: "Up to 5 numbers.", yaEsta: "That number is already there.", numeroMal: "Write the full number with the country code.",
       reservas: "Your booking page", copiar: "Copy link", copiado: "Copied!", excl: "Excluded contacts", exclNota: "The assistant doesn't reply to them, so you can talk to them yourself.",
@@ -230,7 +230,7 @@ textarea{width:100%;padding:12px 14px;border:1px solid #D2D2D7;border-radius:12p
   const hoja = $("hoja");
   const cerrarHoja = () => { hoja.classList.add("oculto"); $("hojaCaja").replaceChildren(); };
   hoja.addEventListener("click", (e) => { if (e.target === hoja) cerrarHoja(); });
-  function abrirHoja(...hijos) { $("hojaCaja").replaceChildren(...hijos); hoja.classList.remove("oculto"); }
+  function abrirHoja(...hijos) { $("hojaCaja").replaceChildren(...hijos.flat(Infinity).filter((x) => x != null && x !== false)); hoja.classList.remove("oculto"); }
   const hojaError = (t) => abrirHoja(el("p", { cls: "msg" }, t), el("div", { cls: "botones" }, btn(L.volver, cerrarHoja, "pri")));
 
   // ---------- Entrar / crear o recuperar contraseña ----------
@@ -885,7 +885,7 @@ textarea{width:100%;padding:12px 14px;border:1px solid #D2D2D7;border-radius:12p
     const nom = el("input", { maxlength: "40", value: p.nombre });
     const marcas = est.servicios.map((s) => el("input", { type: "checkbox", value: s.id, ...(p.servicios.length === 0 || p.servicios.includes(s.id) ? { checked: true } : {}) }));
     abrirHoja(el("h2", {}, p.nombre), el("label", {}, L.nuevoNombre), nom, btn(L.renombrar, () => nom.value.trim() && nom.value.trim() !== p.nombre && menu([{ paso: "adm_en", datos: { pid: p.id }, escrito: nom.value.trim() }]), "ancho"),
-      el("label", {}, L.servicios), est.servicios.map((s, i) => el("label", { cls: "chk" }, marcas[i], s.nombre)),
+      el("label", {}, L.servicios), el("p", { cls: "nota" }, L.proSrvNota), est.servicios.map((s, i) => el("label", { cls: "chk" }, marcas[i], s.nombre)),
       btn(L.guardar, () => { const sel = marcas.map((m, i) => m.checked ? i + 1 : 0).filter(Boolean); if (!sel.length) return; menu([{ paso: "adm_es", datos: { pid: p.id }, escrito: sel.length === est.servicios.length ? (est.idioma === "en" ? "all" : "todos") : sel.join(" ") }]); }, "pri ancho"),
       btn(L.quitarP, () => menu([{ op: "adm_ex:" + p.id }]), "mal ancho"), btn(L.volver, cerrarHoja, "ancho"));
   }
