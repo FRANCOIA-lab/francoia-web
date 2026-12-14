@@ -51,6 +51,7 @@ var UI = {
     seePlans: 'Ver los planes ›',
     demoCta: 'Mira la demo con tu negocio',
     advisor: 'Hablar con un asesor ›',
+    chatDemo: 'Chatea con el asistente ›',
     small: 'Configuración incluida · Lo pruebas antes de encenderlo · Sin permanencia · API oficial de WhatsApp Business',
     featuresTitle: 'Atiende por ti.',
     featuresTitle2: 'Sin que mires el {phone}.',

@@ -133,10 +133,10 @@ footer{background:#F5F5F7}
 </section>
 
 <section class="card" id="c-personal">
-<h2 data-t="persT">Tu número personal</h2>
-<p class="sub" data-t="persSub">Otro número tuyo, distinto al del negocio. Desde ahí pruebas tu asistente, recibes los avisos de citas nuevas y lo manejas con botones.</p>
+<h2 data-t="persT">Tu número personal (recomendado)</h2>
+<p class="sub" data-t="persSub">Los avisos de tu asistente (citas nuevas, pedidos, clientes que quieren hablar contigo) te llegan al WhatsApp de tu negocio, enviados por Franco IA. Te recomendamos agregar también tu número personal: con él entras al panel de todos tus negocios con un solo usuario (si tienes o vas a tener más de uno) y también te llegan los avisos. Si prefieres, déjalo vacío.</p>
 <input type="tel" id="personal" maxlength="20" autocomplete="tel" inputmode="tel">
-<label class="chk"><input type="checkbox" id="solo"><span id="soloTxt">Solo tengo este número (el mismo del negocio)</span></label>
+<label class="chk" hidden><input type="checkbox" id="solo" checked><span id="soloTxt">Solo tengo este número (el mismo del negocio)</span></label>
 <p class="sub" id="soloNota" hidden>Sin problema: manejas tu asistente desde tu panel web, entrando con este mismo número (el código te llega por el chat de Franco IA). Las citas nuevas también te aparecen en tu Google Calendar.</p>
 </section>
 
@@ -173,7 +173,7 @@ var ES={cargando:'Cargando…',agregar:'+ Agregar servicio',marcarTodos:'Marcar 
  okT:'¡Listo! Tu asistente quedó configurado.',okP:'Te acabamos de escribir por WhatsApp con los siguientes pasos.',okPrueba:function(d){return 'Tu asistente ya está atendiendo: tienes '+d+' días gratis con el servicio completo. Revisa tu WhatsApp.';},volver:'Volver a WhatsApp',
  vencT:'Este link ya venció.',vencP:'Escríbele «web» al chat de Franco IA y te mandamos uno nuevo.',escribir:'Escribir a Franco IA',
  conT:'Primero conecta tu negocio.',conP:'Conecta tu WhatsApp y tu Google Calendar; luego vuelves aquí para configurar tu asistente.',conBtn:'Conectar mi negocio',
- listoT:'Tu asistente ya está configurado.',listoP:'Para cambiar servicios, precios u horario, escríbele «Hola» a tu WhatsApp de negocio desde tu número personal y usa tu menú de dueño.',
+ listoT:'Tu asistente ya está configurado.',listoP:'Para cambiar servicios, precios u horario, entra a tu panel web: escríbele «Hola» a Franco IA y toca «Entrar al panel».',
  placeNombre:'Barbería El Parche',placeDir:'Cra 10 # 20-30, Medellín',placeInd:'Ej.: Llega 5 minutos antes. Se paga en efectivo o Nequi.',placePers:'300 123 4567',placePersInt:'+52 55 1234 5678',placeTit:'Laura Frabe',placeCiu:'Medellín',placeCor:'divina@gmail.com'};
 var EN={h1:'Set up your assistant.',intro:'Review and adjust these details. When you save, your assistant is ready and we message you on WhatsApp.',cargando:'Loading…',
  negT:'Your business',nombreL:'Business name, exactly as you want the assistant to say it',idiomaL:'Which language should your assistant use with your customers?',
@@ -187,14 +187,14 @@ var EN={h1:'Set up your assistant.',intro:'Review and adjust these details. When
  dias:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],diasCortos:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],cerrado:'Closed',lav:'Monday to Friday',lavSub:'Tap a day to close it (for example, if you’re closed on Mondays).',porDia:'I’d rather set different hours for each day',simple:'Back to simple hours',pausa:'+ Add a break (e.g. lunch)',a:'to',
  prosT:'Your team',prosSub:'Write each professional’s name, separated by commas. If it’s just you, leave it empty.',
  citasT:'On every confirmation',dirL:'Business address (optional)',indL:'Something the assistant should always say (optional)',
- persT:'Your personal number',persSub:'Another number of yours, different from the business one. From there you test your assistant, get new-appointment alerts and manage it with buttons.',
+ persT:'Your personal number (recommended)',persSub:'Your assistant\'s alerts (new appointments, orders, customers who want to talk to you) reach your business WhatsApp, sent by Franco IA. We recommend adding your personal number too: with it you sign in to the panel of all your businesses with one user (if you have or will have more than one), and you also get the alerts. You can leave it empty.',
  datosT:'Your account details',datosSub:'We only use them for your account and payments; your customers never see them.',titL:'Your full name',corL:'Your email',ciuL:'Your city',
  idiomas:[['en','English'],['es','Spanish']],guardar:'Save and activate',guardando:'Saving…',offline:'No connection. Please try again.',error:'Something went wrong on our side. Please try again in a few minutes.',
  faltaNicho:'Choose your type of business or add your services.',
  okT:'Done! Your assistant is set up.',okP:'We just messaged you on WhatsApp with the next steps.',okPrueba:function(d){return 'Your assistant is already answering: you have '+d+' free days with the full service. Check your WhatsApp.';},volver:'Back to WhatsApp',
  vencT:'This link has expired.',vencP:'Send “web” to the Franco IA chat and we’ll send you a new one.',escribir:'Message Franco IA',
  conT:'First, connect your business.',conP:'Connect your WhatsApp and your Google Calendar, then come back here to set up your assistant.',conBtn:'Connect my business',
- listoT:'Your assistant is already set up.',listoP:'To change services, prices or hours, send “Hi” to your business WhatsApp from your personal number and use your owner menu.',
+ listoT:'Your assistant is already set up.',listoP:'To change services, prices or hours, open your web panel: send “Hi” to Franco IA and tap “Open my panel”.',
  placeNombre:'Kings Cut Barbershop',placeDir:'123 Main St, Miami, FL',placeInd:'E.g.: Please arrive 5 minutes early. Cash or card.',placePers:'+1 786 555 1234',placePersInt:'+1 786 555 1234',placeTit:'Laura Smith',placeCiu:'Miami',placeCor:'laura@gmail.com',
  terms:'Terms of Service',soloTxt:'I only have this number (the same as the business)',soloNota:'No problem: you manage your assistant from your web panel, signing in with this same number (the code arrives in the Franco IA chat). New appointments also show up in your Google Calendar.',privacy:'Privacy Policy',acepta:'I accept the <a href="/en/privacy.html" target="_blank" rel="noopener">privacy policy</a>.'};
 var S=ES;
@@ -386,10 +386,9 @@ llamar({accion:'leer'}).then(function(r){
   if(r.festivos){$('festBox').hidden=false;$('festivos').value=(b&&b.festivos)||a.f_festivos||'abre';}
   if(r.idiomaBot){$('idiomaBox').hidden=false;pintarIdiomas();}
   if(r.plan==='pro'){$('c-pros').hidden=false;$('pros').value=(b&&b.pros)||(a.f_pros||[]).join(', ');}
-  $('solo').addEventListener('change',function(){var on=$('solo').checked;$('personal').hidden=on;$('soloNota').hidden=!on;});
   $('direccion').value=(b&&b.direccion)||a.f_direccion||'';
   $('indicaciones').value=(b&&b.indicaciones)||a.f_indicaciones||'';
-  $('personal').value=(b&&b.personal)||(a.f_personal?'+'+a.f_personal:'');
+  $('personal').value=(b&&b.personal)||(a.f_extra?'+'+a.f_extra:'');
   var dt=a.datos||{};$('titular').value=(b&&b.titular)||dt.nombre||'';$('correo').value=(b&&b.correo)||dt.correo||'';$('ciudad').value=(b&&b.ciudad)||dt.ciudad||'';
   // Ejemplos
   $('nombre').placeholder=S.placeNombre;$('direccion').placeholder=S.placeDir;$('indicaciones').placeholder=S.placeInd;
@@ -415,7 +414,7 @@ $('guardar').addEventListener('click',function(){
     servicios:lista.map(function(s){return {nombre:s.nombre,precio:s.precio,duracion:Number(s.duracion),cat:s.cat||undefined};}),
     horario:hor,tz:$('zona').value||undefined,festivos:$('festivos').value,
     pros:$('pros').value.split(/,|\n|\s+y\s+|\s+and\s+/i).map(function(x){return x.trim();}).filter(Boolean),
-    direccion:$('direccion').value,indicaciones:$('indicaciones').value,personal:$('personal').value,solo_numero:$('solo').checked,
+    direccion:$('direccion').value,indicaciones:$('indicaciones').value,personal:$('personal').value,solo_numero:true,
     datos:{nombre:$('titular').value,correo:$('correo').value,ciudad:$('ciudad').value},acepta:$('acepta').checked};
   var btn=$('guardar');btn.disabled=true;marcar(null,S.guardando);
   llamar(datos).then(function(r){

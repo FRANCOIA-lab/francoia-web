@@ -119,7 +119,7 @@ var html = '' +
     '<p style="font-size:17px;color:#6E6E73">' + esc(p.heroSub) + '</p>' +
     '<a class="fia-link-green" style="margin-top:6px" href="#precio">' + esc(T.seePlans) + '</a>' +
   '</div>' +
-  '<div class="fia-hero-actions"><a class="fia-btn-primary" href="' + demoHref + '">' + esc(T.demoCta) + '</a><a class="fia-link-green" href="' + waInfo + '">' + esc(T.advisor) + '</a></div>' +
+  '<div class="fia-hero-actions"><a class="fia-btn-primary" href="' + demoHref + '">' + esc(T.demoCta) + '</a><a class="fia-link-green" href="' + waInfo + '">' + esc(T.advisor) + '</a>' + (T.chatDemo ? '<a class="fia-link-green" href="/panel/probar.html?demo=1">' + esc(T.chatDemo) + '</a>' : '') + '</div>' +
   '<p class="fia-small">' + esc(loc.small || T.small) + '</p>' +
 '</section>' +
 

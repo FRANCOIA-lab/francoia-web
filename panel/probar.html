@@ -181,19 +181,24 @@ header{flex:none;display:flex;align-items:center;gap:8px;padding:6px 12px 7px 6p
   "use strict";
   const BASE = "https://xbtzxugiyhmwgsomlnmh.supabase.co/functions/v1/";
   const $ = (id) => document.getElementById(id);
-  const slug = new URLSearchParams(location.search).get("b") || "";
+  const qs = new URLSearchParams(location.search), DEMO = qs.get("demo") === "1";
+  const slug = qs.get("b") || (DEMO ? "bot-fia-demo1" : "");
   const LLAVE = "fia_panel_" + slug, LLAVE_ACT = "fia_act_" + slug, INACTIVO = 5 * 60 * 1000, HIST = "fia_sim_" + slug;
   const T = {
     es: { sub: "Cuenta de empresa", escribiendo: "escribiendo…", ph: "", hoy: "Hoy",
       nota: "🧪 Chat de prueba de tu asistente. Nada de lo que hagas aquí se agenda, se guarda ni se le envía a nadie. Toca el nombre arriba para empezar de nuevo.",
       dueno: "Esto te llegaría a ti (al dueño)", callado: "El asistente no respondió: este chat quedó para que lo atiendas tú, como pasa en la vida real. Toca el nombre arriba y elige «Empezar de nuevo».",
       error: "No pude conectar. Revisa tu internet e inténtalo de nuevo.", reiniciar: "Empezar de nuevo", cerrar: "Volver al panel", cancelar: "Cancelar",
-      fin: "Tu sesión se cerró por seguridad.", finL: "Entrar de nuevo al panel", sinSesion: "Para probar tu asistente, entra primero a tu panel.", enviar: "Enviar" },
+      fin: "Tu sesión se cerró por seguridad.", finL: "Entrar de nuevo al panel", sinSesion: "Para probar tu asistente, entra primero a tu panel.", enviar: "Enviar",
+      notaDemo: "👋 Esta es una barbería de demostración atendida por un asistente de Franco IA. Escríbele como si fueras un cliente: pide una cita, pregunta precios o el horario. Es solo una demostración: no se agenda nada de verdad.",
+      duenoDemo: "Al dueño del negocio le llegaría esto", limite: "Llegaste al límite de mensajes de la demostración por hoy. ¿Te gustó? Escríbenos y te lo dejamos funcionando en tu negocio.", quiero: "Quiero uno para mi negocio", volverWeb: "Volver a francoia.com" },
     en: { sub: "Business account", escribiendo: "typing…", ph: "", hoy: "Today",
       nota: "🧪 Test chat with your assistant. Nothing you do here is booked, saved or sent to anyone. Tap the name above to start over.",
       dueno: "You (the owner) would get this", callado: "The assistant didn't reply: this chat was left for you to answer, just like in real life. Tap the name above and choose “Start over”.",
       error: "I couldn't connect. Check your internet and try again.", reiniciar: "Start over", cerrar: "Back to the panel", cancelar: "Cancel",
-      fin: "Your session was closed for security.", finL: "Sign in to the panel again", sinSesion: "To try your assistant, sign in to your panel first.", enviar: "Send" },
+      fin: "Your session was closed for security.", finL: "Sign in to the panel again", sinSesion: "To try your assistant, sign in to your panel first.", enviar: "Send",
+      notaDemo: "👋 This is a demo barbershop answered by a Franco IA assistant. Write to it as a customer: book an appointment, ask about prices or hours. It's only a demo: nothing is actually booked.",
+      duenoDemo: "The business owner would get this", limite: "You've reached today's demo message limit. Like it? Message us and we'll set it up for your business.", quiero: "I want one for my business", volverWeb: "Back to francoia.com" },
   };
   let L = /^en\b/i.test(navigator.language || "") ? T.en : T.es, idioma = "es", negocio = "";
   let token = null; try { token = localStorage.getItem(LLAVE); } catch {}
@@ -237,7 +242,7 @@ header{flex:none;display:flex;align-items:center;gap:8px;padding:6px 12px 7px 6p
     if (m.tipo === "dia") { const d = document.createElement("div"); d.className = "dia"; d.innerHTML = `<span>${esc(L.hoy)}</span>`; ultimoLado = null; return d; }
     if (m.tipo === "nota" || m.tipo === "dueno") {
       const d = document.createElement("div"); d.className = "sis" + (m.tipo === "dueno" ? " dueno" : "");
-      d.innerHTML = `<div>${m.tipo === "dueno" ? "<b>" + esc(L.dueno) + "</b>" : ""}${esc(m.texto)}</div>`; ultimoLado = null; return d;
+      d.innerHTML = `<div>${m.tipo === "dueno" ? "<b>" + esc(DEMO ? L.duenoDemo : L.dueno) + "</b>" : ""}${esc(m.texto)}</div>`; ultimoLado = null; return d;
     }
     const lado = m.tipo === "yo" ? "out" : "in";
     const d = document.createElement("div");
@@ -294,27 +299,35 @@ header{flex:none;display:flex;align-items:center;gap:8px;padding:6px 12px 7px 6p
   function menuContacto() {
     hoja.className = "hoja menu";
     hoja.innerHTML = `<div class="tope">${esc(negocio)}</div><div class="filas"><div class="grupo">
-      <button type="button" class="op" data-a="r">${esc(L.reiniciar)}</button><button type="button" class="op" data-a="p">${esc(L.cerrar)}</button></div>
+      <button type="button" class="op" data-a="r">${esc(L.reiniciar)}</button><button type="button" class="op" data-a="p">${esc(DEMO ? L.volverWeb : L.cerrar)}</button>${DEMO ? `<button type="button" class="op" data-a="q" style="font-weight:600">${esc(L.quiero)}</button>` : ""}</div>
       <div class="grupo" style="margin-top:8px"><button type="button" class="op" data-a="c" style="font-weight:600">${esc(L.cancelar)}</button></div></div>`;
     hoja.querySelector('[data-a="r"]').addEventListener("click", () => { cerrarHoja(); empezar(); });
     hoja.querySelector('[data-a="p"]').addEventListener("click", volver);
     hoja.querySelector('[data-a="c"]').addEventListener("click", cerrarHoja);
+    hoja.querySelector('[data-a="q"]')?.addEventListener("click", () => { location.href = "https://wa.me/573106272323?text=" + encodeURIComponent(idioma === "en" ? "Hi! I tried the demo and I want an assistant for my business." : "¡Hola! Probé la demo y quiero un asistente para mi negocio.") + ""; });
     velo.classList.add("on"); requestAnimationFrame(() => hoja.classList.add("on"));
   }
-  const volver = () => { try { if (window.opener) { window.close(); return; } } catch {} location.href = panelUrl; };
+  const volver = () => { if (DEMO) { location.href = "/" + (idioma === "en" ? "en/" : ""); return; } try { if (window.opener) { window.close(); return; } } catch {} location.href = panelUrl; };
   $("atras").addEventListener("click", volver);
   $("contacto").addEventListener("click", menuContacto);
 
   // Conversación con el asistente (modo prueba del bot).
   let ocupado = false, reiniciar = historial.length === 0;
+  const VID = (() => { try { let v = localStorage.getItem("fia_demo_vid"); if (!v || v.length < 16) { v = Array.from(crypto.getRandomValues(new Uint8Array(16)), (x) => "abcdefghijklmnopqrstuvwxyz0123456789"[x % 36]).join(""); localStorage.setItem("fia_demo_vid", v); } return v; } catch { return "anon" + Date.now() + Math.random().toString(36).slice(2, 10); } })();
   async function api(accion, cuerpo) {
+    if (DEMO) {
+      const r = await fetch(BASE + slug + "?demo=1", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ vid: VID, ...(accion === "estado" ? { info: true } : cuerpo) }) });
+      const j = await r.json().catch(() => ({ ok: false }));
+      if (r.status === 429) j.motivo = "limite";
+      return j;
+    }
     const r = await fetch(BASE + slug + "?panel=" + accion, { method: cuerpo ? "POST" : "GET", headers: { "content-type": "application/json", "x-fia-panel": token || "" }, body: cuerpo ? JSON.stringify(cuerpo) : undefined });
     if (r.status === 401) { terminar(L.fin); throw new Error("sesion"); }
     return r.json().catch(() => ({ ok: false }));
   }
   const espera = (ms) => new Promise((r) => setTimeout(r, ms));
   async function enviar(mensaje, mostrar, cita) {
-    if (ocupado || !token) return;
+    if (ocupado || (!token && !DEMO)) return;
     ocupado = true; marcarAct();
     agregar({ tipo: "yo", texto: mostrar, hora: ahora(), cita: cita && cita.texto ? cita : undefined });
     const t0 = Date.now();
@@ -324,7 +337,7 @@ header{flex:none;display:flex;align-items:center;gap:8px;padding:6px 12px 7px 6p
     try { r = await api("simular", { mensaje, reiniciar }); } catch (e) { ocupado = false; $("sub").textContent = L.sub; if (e.message !== "sesion") agregar({ tipo: "nota", texto: L.error }); return; }
     reiniciar = false;
     await espera(Math.max(0, 900 - (Date.now() - t0)));
-    if (!r.ok) { $("sub").textContent = L.sub; ocupado = false; agregar({ tipo: "nota", texto: L.error }); return; }
+    if (!r.ok) { $("sub").textContent = L.sub; ocupado = false; agregar({ tipo: "nota", texto: r.motivo === "limite" ? L.limite : L.error }); return; }
     const ms = r.mensajes || [];
     for (let i = 0; i < ms.length; i++) {
       if (i) { $("sub").textContent = L.escribiendo; await espera(650); }
@@ -338,7 +351,7 @@ header{flex:none;display:flex;align-items:center;gap:8px;padding:6px 12px 7px 6p
   }
   function empezar() {
     historial = []; guardarHist(); chat.replaceChildren(); ultimoLado = null; reiniciar = true;
-    agregar({ tipo: "dia" }); agregar({ tipo: "nota", texto: L.nota });
+    agregar({ tipo: "dia" }); agregar({ tipo: "nota", texto: DEMO ? L.notaDemo : L.nota });
     msj.focus();
   }
   // Barra de escribir: crece con el texto; el micrófono cambia por el botón de enviar.
@@ -364,17 +377,21 @@ header{flex:none;display:flex;align-items:center;gap:8px;padding:6px 12px 7px 6p
   }
   let ultMarca = 0;
   for (const ev of ["pointerdown", "keydown", "touchstart", "scroll"]) addEventListener(ev, () => { if (token && Date.now() - ultMarca > 5000) { ultMarca = Date.now(); marcarAct(); } }, { passive: true, capture: true });
-  const revisar = () => { if (token && Date.now() - ultimaAct() > INACTIVO) terminar(L.fin); };
+  const revisar = () => { if (!DEMO && token && Date.now() - ultimaAct() > INACTIVO) terminar(L.fin); };
   setInterval(revisar, 10000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) revisar(); });
   const reloj = () => { $("reloj").textContent = new Date().toLocaleTimeString("es-CO", { hour: "numeric", minute: "2-digit", hour12: true }).replace(/\s?[ap]\.?\s?m\.?/i, ""); };
   reloj(); setInterval(reloj, 30000);
 
   (async () => {
-    if (!/^bot-[a-z0-9-]{3,48}$/.test(slug) || !token) { terminar(L.sinSesion); return; }
-    if (Date.now() - ultimaAct() > INACTIVO) { terminar(L.fin); return; }
-    marcarAct();
+    if (DEMO) { if (!/^bot-fia-demo\d$/.test(slug)) return; }
+    else {
+      if (!/^bot-[a-z0-9-]{3,48}$/.test(slug) || !token) { terminar(L.sinSesion); return; }
+      if (Date.now() - ultimaAct() > INACTIVO) { terminar(L.fin); return; }
+      marcarAct();
+    }
     let e; try { e = await api("estado"); } catch { return; }
+    if (DEMO && !e.ok) { agregar({ tipo: "nota", texto: e.motivo === "limite" ? L.limite : L.error }); return; }
     if (!e.ok) { terminar(L.sinSesion); return; }
     idioma = e.idioma === "en" ? "en" : "es"; L = T[idioma]; negocio = e.negocio || "";
     document.documentElement.lang = idioma; document.title = negocio;
