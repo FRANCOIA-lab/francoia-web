@@ -310,7 +310,7 @@ textarea{width:100%;padding:12px 14px;border:1px solid #D2D2D7;border-radius:12p
           if (!claveOk(c1.inp.value)) { err.textContent = L.eCorta; return; }
           if (c1.inp.value !== c2.value) { err.textContent = L.eNoCoinciden; return; }
           enviar.disabled = true;
-          try { const r = await api("nueva", { tel: tel.value, codigo: cod.value, clave: c1.inp.value, equipo: EQUIPO }, "", true); if (r.ok) { clearInterval(tic); entrarCon(r); } else ponerError(err, r.motivo); }
+          try { const r = await api("nueva", { tel: tel.value, codigo: cod.value, clave: c1.inp.value, equipo: EQUIPO }, "", true); if (r.ok) { clearInterval(tic); recordarClave(tel.value, c1.inp.value); entrarCon(r); } else ponerError(err, r.motivo); }
           catch { err.textContent = L.error; } finally { enviar.disabled = false; }
         } }, usuario, el("label", {}, L.codigo), cod, el("label", {}, L.nuevaClave), c1.nodo, el("label", {}, L.confirmar), c2, enviar, err),
         reenviar, el("button", { type: "button", cls: "linkbtn", style: "display:block", on: () => { clearInterval(tic); pantallaEntrar(); } }, L.volverEntrar)].filter(Boolean));
@@ -329,11 +329,16 @@ textarea{width:100%;padding:12px 14px;border:1px solid #D2D2D7;border-radius:12p
     $("main").replaceChildren(el("div", { cls: "login" }, el("h1", {}, L.iniciarSesion), el("p", { cls: "nota" }, ini.negocio),
       el("form", { cls: "card", style: "margin-top:18px", submit: async () => {
         enviar.disabled = true; err.classList.remove("fuerte"); err.textContent = "";
-        try { const r = await api("entrar", { tel: tel.value, clave: cl.value, equipo: EQUIPO }, "", true); if (r.ok) entrarCon(r); else ponerError(err, r.motivo); }
+        try { const r = await api("entrar", { tel: tel.value, clave: cl.value, equipo: EQUIPO }, "", true); if (r.ok) { recordarClave(tel.value, cl.value); entrarCon(r); } else ponerError(err, r.motivo); }
         catch { err.textContent = L.error; } finally { enviar.disabled = false; }
       } }, el("label", {}, L.tuNumero), tel, el("label", {}, L.clave), cl, enviar, err),
       el("button", { type: "button", cls: "linkbtn", style: "display:block", on: () => pantallaCodigo(ini, L.recuperarT, tel.value) }, L.olvide),
       el("button", { type: "button", cls: "linkbtn", style: "display:block;margin-top:6px", on: () => pantallaCodigo(ini, L.crearClaveT, tel.value) }, L.sinClave)));
+  }
+  // Ofrece guardar la contraseña en el navegador (Chrome lo pide con esto aunque el ingreso sea sin recargar la página;
+  // Safari y el llavero de iPhone la detectan por los campos del formulario).
+  function recordarClave(usuario, clave) {
+    try { if (window.PasswordCredential && usuario && clave) navigator.credentials.store(new PasswordCredential({ id: String(usuario).trim(), password: clave, name: est?.negocio || "Franco IA" })).catch(() => {}); } catch {}
   }
   // Contraseña nueva dentro del panel (crearla la primera vez o cambiarla).
   function formClave(titulo, nota, destacada) {
@@ -347,7 +352,7 @@ textarea{width:100%;padding:12px 14px;border:1px solid #D2D2D7;border-radius:12p
       if (c1.value !== c2.value) { err.textContent = L.eNoCoinciden; return; }
       let r; try { r = await api("clave", { clave: c1.value, equipo: EQUIPO }); } catch (e) { return; }
       if (!r.ok) { err.textContent = errorDe(r.motivo); return; }
-      guardarSesion(r.token); est.tieneClave = true;
+      guardarSesion(r.token); est.tieneClave = true; recordarClave(est.yo, c1.value);
       abrirHoja(el("p", { cls: "msg" }, L.claveGuardada), el("div", { cls: "botones" }, btn(L.listo, () => { cerrarHoja(); recargarVista(); }, "pri")));
     } }, el("h2", {}, titulo), nota ? el("p", { cls: "nota" }, nota) : null, usuario, el("label", {}, L.nuevaClave), c1m.nodo, el("label", {}, L.confirmar), c2, el("button", { type: "submit", cls: "btn pri ancho" }, L.guardar), err);
   }
