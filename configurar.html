@@ -37,6 +37,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid #0A7D38;outline-offset
 .srv .fila{display:grid;grid-template-columns:1fr 110px 96px 30px;gap:8px;align-items:center}
 .srv .fila input{margin-top:0}
 .srv .cat{grid-column:2;font-size:12px;color:#6E6E73;margin-top:-2px}
+.srv .grp{grid-column:2;display:grid;grid-template-columns:1fr 1fr;gap:8px}.srv .grp input{margin-top:0;padding:9px 12px;font-size:14px}
+.opc[hidden]{display:none}.opc{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;background:#FFFFFF;border-radius:14px;padding:12px 14px}.opc b{font-weight:500;font-size:15px}.opc small{display:block;color:#6E6E73;font-size:13px;margin-top:2px}
+.pg{margin-top:10px;background:#FFFFFF;border-radius:14px;padding:12px 14px}.pg .nom{font-weight:500}.pg .chips{margin-top:8px;gap:6px}.pg .chip{padding:7px 12px;font-size:14px}
 .pre{position:relative}
 .pre span{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:#6E6E73;font-size:15px;pointer-events:none}
 .pre input{padding-left:24px}
@@ -106,6 +109,11 @@ footer{background:#F5F5F7}
 <div id="lista"></div>
 <div class="mini"><button type="button" class="link" id="agregar" data-t="agregar">+ Agregar servicio</button><button type="button" class="link" id="todos" hidden></button></div>
 <p class="sub" id="contador"></p>
+<div id="gruposBox" hidden>
+<label class="opc"><span><b data-t="grpL">Organizar mis servicios por grupos</b><small data-t="grpN">Ej.: Cejas, Pestañas, Uñas. Tus clientes eligen primero el grupo y luego el servicio.</small></span><span class="sw"><input type="checkbox" id="usaGrupos"><i></i></span></label>
+<label class="opc" id="subBox" hidden><span><b data-t="subL">Usar subgrupos</b><small data-t="subN">Ej.: dentro de Uñas → Acrílica, Semipermanente. Opcional.</small></span><span class="sw"><input type="checkbox" id="usaSub"><i></i></span></label>
+<datalist id="dl-grupos"></datalist><datalist id="dl-subs"></datalist>
+</div>
 </section>
 
 <section class="card" id="c-horario">
@@ -122,6 +130,7 @@ footer{background:#F5F5F7}
 <h2 data-t="prosT">Tu equipo</h2>
 <p class="sub" data-t="prosSub">Escribe el nombre de cada profesional, separados por coma. Si atiendes solo tú, déjalo vacío.</p>
 <input type="text" id="pros" maxlength="300" placeholder="Juan, Pedro, Camila">
+<div id="prosGrupos" hidden><p class="sub" style="margin-top:14px" data-t="pgSub">Toca los grupos que atiende cada uno. Si no marcas ninguno, atiende todos.</p><div id="pgLista"></div></div>
 </section>
 
 <section class="card" id="c-citas">
@@ -162,7 +171,7 @@ function leerLS(k){try{return localStorage.getItem(k);}catch(e){return null;}}
 function guardarLS(k,v){try{localStorage.setItem(k,v);}catch(e){}}
 var q=new URLSearchParams(location.search), N=(q.get('n')||'').slice(0,12), T=(q.get('t')||'').slice(0,80);
 var LANG=(q.get('lang')||'').toLowerCase()==='en'?'en':'es';
-var ES={cargando:'Cargando…',agregar:'+ Agregar servicio',marcarTodos:'Marcar todos',quitarTodos:'Desmarcar todos',otro:'Otro tipo de negocio',
+var ES={grupo:'Grupo',subgrupo:'Subgrupo',faltaGrupo:function(n){return 'Ponle un grupo a «'+n+'».';},cargando:'Cargando…',agregar:'+ Agregar servicio',marcarTodos:'Marcar todos',quitarTodos:'Desmarcar todos',otro:'Otro tipo de negocio',
  srvSubCo:'Elige tu tipo de negocio y te cargamos los servicios más comunes con precios de referencia. Desmarca los que no haces y ajusta precios y duración.',
  srvSub:'Elige tu tipo de negocio y te cargamos los servicios más comunes con su duración. Escribe tu precio en los que haces y desmarca los demás.',
  srvOtro:'Agrega tus servicios con su precio y duración.',nomSrv:'Servicio',precio:'Precio',min:'min',quitar:'Quitar',
@@ -175,7 +184,7 @@ var ES={cargando:'Cargando…',agregar:'+ Agregar servicio',marcarTodos:'Marcar 
  conT:'Primero conecta tu negocio.',conP:'Conecta tu WhatsApp y tu Google Calendar; luego vuelves aquí para configurar tu asistente.',conBtn:'Conectar mi negocio',
  listoT:'Tu asistente ya está configurado.',listoP:'Para cambiar servicios, precios u horario, entra a tu panel web: escríbele «Hola» a Franco IA y toca «Entrar al panel».',
  placeNombre:'Barbería El Parche',placeDir:'Cra 10 # 20-30, Medellín',placeInd:'Ej.: Llega 5 minutos antes. Se paga en efectivo o Nequi.',placePers:'300 123 4567',placePersInt:'+52 55 1234 5678',placeTit:'Laura Frabe',placeCiu:'Medellín',placeCor:'divina@gmail.com'};
-var EN={h1:'Set up your assistant.',intro:'Review and adjust these details. When you save, your assistant is ready and we message you on WhatsApp.',cargando:'Loading…',
+var EN={grupo:'Group',subgrupo:'Subgroup',faltaGrupo:function(n){return 'Choose a group for “'+n+'”.';},grpL:'Organize my services into groups',grpN:'E.g.: Brows, Lashes, Nails. Your customers pick the group first, then the service.',subL:'Use subgroups',subN:'E.g.: inside Nails → Acrylic, Gel polish. Optional.',pgSub:'Tap the groups each person handles. If you don’t tap any, they handle all of them.',h1:'Set up your assistant.',intro:'Review and adjust these details. When you save, your assistant is ready and we message you on WhatsApp.',cargando:'Loading…',
  negT:'Your business',nombreL:'Business name, exactly as you want the assistant to say it',idiomaL:'Which language should your assistant use with your customers?',
  srvT:'Services and prices',agregar:'+ Add service',marcarTodos:'Select all',quitarTodos:'Unselect all',otro:'Other type of business',
  srvSubCo:'Choose your type of business and we load the most common services with reference prices. Unselect what you don’t offer and adjust prices and durations.',
@@ -223,6 +232,7 @@ function llamar(datos){
 // ---------- Estado del formulario ----------
 var D=null, servicios=[], nicho=null, fIdioma=null, horario={};
 var BORRADOR='fia_cfg_'+N;
+var usaGrupos=false,usaSub=false,prosGrupos={};
 function precioNum(p){ // «$30.000» (COP) → 30000 · «$25.50» → 25.5
   if(p==null||p==='')return '';
   var s=String(p).replace(/[^\d.,]/g,'');
@@ -230,7 +240,7 @@ function precioNum(p){ // «$30.000» (COP) → 30000 · «$25.50» → 25.5
   var m=s.match(/[.,](\d{1,2})$/);return (m?s.slice(0,-m[0].length).replace(/[.,]/g,'')+'.'+m[1]:s.replace(/[.,]/g,''));
 }
 function borrador(){
-  var b={nombre:$('nombre').value,f_idioma:fIdioma,nicho:nicho,servicios:servicios,horario:horario,tz:$('zona').value,festivos:$('festivos').value,pros:$('pros').value,
+  var b={nombre:$('nombre').value,f_idioma:fIdioma,nicho:nicho,servicios:servicios,horario:horario,tz:$('zona').value,festivos:$('festivos').value,pros:$('pros').value,usaGrupos:usaGrupos,usaSub:usaSub,prosGrupos:prosGrupos,
     direccion:$('direccion').value,indicaciones:$('indicaciones').value,personal:$('personal').value,titular:$('titular').value,correo:$('correo').value,ciudad:$('ciudad').value};
   guardarLS(BORRADOR,JSON.stringify(b));
 }
@@ -262,7 +272,13 @@ function pintarServicios(){
     var x=el('button',{type:'button','class':'x','aria-label':S.quitar,title:S.quitar,text:'×'});
     var fila=el('div',{'class':'fila'},[el('div',{'class':'nomsrv'},[nom]),el('div',{'class':'pre'},[el('span',{text:D.region.simbolo}),pre]),el('div',{'class':'min'},[dur,el('span',{text:S.min})]),x]);
     var box=el('div',{'class':'srv'+(s.on===false?' off':'')},[chk,fila]);
-    if(s.cat)box.appendChild(el('div',{'class':'cat',text:s.cat}));
+    if(usaGrupos){
+      var g=el('input',{type:'text',maxlength:'24',list:'dl-grupos',placeholder:S.grupo,'aria-label':S.grupo});g.value=s.cat||'';
+      var sb=el('input',{type:'text',maxlength:'24',list:'dl-subs',placeholder:S.subgrupo,'aria-label':S.subgrupo});sb.value=s.sub||'';
+      g.addEventListener('input',function(){s.cat=g.value;borrador();});g.addEventListener('change',function(){listasGrupos();pintarProsGrupos();});
+      sb.addEventListener('input',function(){s.sub=sb.value;borrador();});sb.addEventListener('change',listasGrupos);
+      box.appendChild(el('div',{'class':'grp'},usaSub?[g,sb]:[g]));
+    } else if(s.cat)box.appendChild(el('div',{'class':'cat',text:s.cat}));
     chk.addEventListener('change',function(){s.on=chk.checked;box.className='srv'+(s.on?'':' off');contar();borrador();});
     nom.addEventListener('input',function(){s.nombre=nom.value;borrador();});
     pre.addEventListener('input',function(){s.precio=pre.value;if(pre.value&&!s.on){s.on=true;chk.checked=true;box.className='srv';contar();}borrador();});
@@ -270,7 +286,26 @@ function pintarServicios(){
     x.addEventListener('click',function(){servicios.splice(i,1);pintarServicios();borrador();});
     c.appendChild(box);
   });
-  $('todos').hidden=servicios.length<4; contar();
+  $('todos').hidden=servicios.length<4; contar(); listasGrupos();
+}
+function gruposUsados(){var o=[];servicios.forEach(function(s){var c=String(s.cat||'').trim();if(s.on!==false&&c&&o.indexOf(c)<0)o.push(c);});return o;}
+function listasGrupos(){
+  var dg=$('dl-grupos'),ds=$('dl-subs');if(!dg)return;dg.innerHTML='';ds.innerHTML='';var subs=[];
+  gruposUsados().forEach(function(c){dg.appendChild(el('option',{value:c}));});
+  servicios.forEach(function(s){var x=String(s.sub||'').trim();if(x&&subs.indexOf(x)<0){subs.push(x);ds.appendChild(el('option',{value:x}));}});
+}
+function nombresPros(){return $('pros').value.split(/,|\n|\s+y\s+|\s+and\s+/i).map(function(x){return x.trim();}).filter(Boolean);}
+function pintarProsGrupos(){
+  var box=$('prosGrupos');if(!box)return;var ps=nombresPros(),gs=gruposUsados();
+  box.hidden=!(usaGrupos&&ps.length>=2&&gs.length>=2);if(box.hidden)return;
+  var c=$('pgLista');c.innerHTML='';
+  ps.forEach(function(nom){
+    var sel=(prosGrupos[nom]||[]).filter(function(g){return gs.indexOf(g)>=0;});
+    var chips=el('div',{'class':'chips'});
+    gs.forEach(function(g){var b=el('button',{type:'button','class':'chip','aria-pressed':String(sel.indexOf(g)>=0),text:g});
+      b.addEventListener('click',function(){var a=prosGrupos[nom]||[];var i=a.indexOf(g);if(i>=0)a.splice(i,1);else a.push(g);prosGrupos[nom]=a;pintarProsGrupos();borrador();});chips.appendChild(b);});
+    c.appendChild(el('div',{'class':'pg'},[el('div',{'class':'nom',text:nom}),chips]));
+  });
 }
 function contar(){
   var n=servicios.filter(function(s){return s.on!==false;}).length;
@@ -372,7 +407,7 @@ llamar({accion:'leer'}).then(function(r){
   fIdioma=(b&&b.f_idioma)||a.f_idioma||(r.idiomaBot?null:null);
   $('nombre').value=(b&&b.nombre)||a.nombre||'';
   if(b&&b.servicios&&b.servicios.length){servicios=b.servicios;nicho=b.nicho;}
-  else if((a.f_servicios||[]).length){servicios=a.f_servicios.map(function(x){return {nombre:x.nombre,precio:precioNum(x.precio),duracion:x.duracion,cat:x.cat||'',on:true};});
+  else if((a.f_servicios||[]).length){servicios=a.f_servicios.map(function(x){return {nombre:x.nombre,precio:precioNum(x.precio),duracion:x.duracion,cat:x.cat||'',sub:x.sub||'',on:true};});
     nicho=(r.nichos.filter(function(n){return n.nombre===a.nicho||n.cod===a.nicho;})[0]||{}).cod||(a.nicho==='otro'?'otro':null);
     if(!nicho)nicho=r.nichos.length?null:'otro'; if(!nicho&&servicios.length)nicho='otro';}
   if(b&&b.horario&&Object.keys(b.horario).length)horario=b.horario;
@@ -385,7 +420,12 @@ llamar({accion:'leer'}).then(function(r){
     var tz=(b&&b.tz)||r.region.tz; if(r.zonas.some(function(x){return x.tz===tz;}))z.value=tz;}
   if(r.festivos){$('festBox').hidden=false;$('festivos').value=(b&&b.festivos)||a.f_festivos||'abre';}
   if(r.idiomaBot){$('idiomaBox').hidden=false;pintarIdiomas();}
-  if(r.plan==='pro'){$('c-pros').hidden=false;$('pros').value=(b&&b.pros)||(a.f_pros||[]).join(', ');}
+  if(r.plan==='pro'){$('c-pros').hidden=false;$('pros').value=(b&&b.pros)||(a.f_pros||[]).join(', ');
+    $('gruposBox').hidden=false;usaGrupos=b?b.usaGrupos===true:a.f_grupos===true;usaSub=usaGrupos&&(b?b.usaSub===true:a.f_subgrupos===true);prosGrupos=(b&&b.prosGrupos)||a.f_pros_grupos||{};
+    $('usaGrupos').checked=usaGrupos;$('usaSub').checked=usaSub;$('subBox').hidden=!usaGrupos;
+    $('usaGrupos').addEventListener('change',function(){usaGrupos=this.checked;if(!usaGrupos){usaSub=false;$('usaSub').checked=false;}$('subBox').hidden=!usaGrupos;pintarServicios();pintarProsGrupos();borrador();});
+    $('usaSub').addEventListener('change',function(){usaSub=this.checked;pintarServicios();borrador();});
+    $('pros').addEventListener('input',pintarProsGrupos);}
   $('direccion').value=(b&&b.direccion)||a.f_direccion||'';
   $('indicaciones').value=(b&&b.indicaciones)||a.f_indicaciones||'';
   $('personal').value=(b&&b.personal)||(a.f_extra?'+'+a.f_extra:'');
@@ -393,7 +433,7 @@ llamar({accion:'leer'}).then(function(r){
   // Ejemplos
   $('nombre').placeholder=S.placeNombre;$('direccion').placeholder=S.placeDir;$('indicaciones').placeholder=S.placeInd;
   $('personal').placeholder=r.region.pais==='co'?S.placePers:S.placePersInt;$('titular').placeholder=S.placeTit;$('ciudad').placeholder=S.placeCiu;$('correo').placeholder=S.placeCor;
-  pintarNichos();pintarServicios();pintarHorario();
+  pintarNichos();pintarServicios();pintarHorario();pintarProsGrupos();
   $('cargando').hidden=true;$('form').hidden=false;$('barra').hidden=false;
   ['nombre','direccion','indicaciones','personal','titular','correo','ciudad','pros'].forEach(function(id){$(id).addEventListener('input',borrador);});
   ['zona','festivos'].forEach(function(id){$(id).addEventListener('change',borrador);});
@@ -409,9 +449,10 @@ function marcar(campo,txt){
 $('guardar').addEventListener('click',function(){
   var lista=servicios.filter(function(s){return s.on!==false&&String(s.nombre).trim();});
   if(!lista.length)return marcar('servicios',S.faltaNicho);
+  if(usaGrupos){var sin=lista.filter(function(s){return !String(s.cat||'').trim();})[0];if(sin)return marcar('servicios',S.faltaGrupo(sin.nombre));}
   var hor={};ORDEN.forEach(function(d){if((horario[d]||[]).length)hor[d]=horario[d];});
   var datos={accion:'guardar',nombre:$('nombre').value,f_idioma:fIdioma,nicho:nicho,
-    servicios:lista.map(function(s){return {nombre:s.nombre,precio:s.precio,duracion:Number(s.duracion),cat:s.cat||undefined};}),
+    servicios:lista.map(function(s){return {nombre:s.nombre,precio:s.precio,duracion:Number(s.duracion),cat:s.cat||undefined,sub:usaSub&&s.sub?s.sub:undefined};}),grupos:usaGrupos,subgrupos:usaSub,prosGrupos:usaGrupos?prosGrupos:undefined,
     horario:hor,tz:$('zona').value||undefined,festivos:$('festivos').value,
     pros:$('pros').value.split(/,|\n|\s+y\s+|\s+and\s+/i).map(function(x){return x.trim();}).filter(Boolean),
     direccion:$('direccion').value,indicaciones:$('indicaciones').value,personal:$('personal').value,solo_numero:true,
