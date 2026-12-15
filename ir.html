@@ -17,7 +17,7 @@
   var k = new URLSearchParams(location.search).get('k') || '';
   var p = k.split('~');
   var slug = p[0] || '', vista = p[1] || '', llave = p.slice(2).join('~');
-  var ok = /^bot-[a-z0-9-]{3,40}$/.test(slug) && /^(|agendar)$/.test(vista) && /^[0-9]{8,15}\.[0-9]{9,11}\.m\.[A-Za-z0-9_-]{20,}$/.test(llave);
+  var ok = /^bot-[a-z0-9-]{3,40}$/.test(slug) && /^(|agendar)$/.test(vista) && /^[0-9]{8,15}\.[0-9]{9,11}\.[ma]\.[A-Za-z0-9_-]{20,}$/.test(llave);
   var en = /^en/i.test(navigator.language || '');
   if (en) document.getElementById('m').textContent = 'Opening your panel…';
   if (!ok) { document.getElementById('m').innerHTML = en ? 'This link isn’t valid. Send “Hi” to Franco IA on WhatsApp and I’ll send you a new one.<br><br><a href="https://wa.me/573106272323?text=Hi">Message Franco IA</a>'
