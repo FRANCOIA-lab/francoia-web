@@ -62,7 +62,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #0A7D38;outline-offset
 .sw i:after{content:'';position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#FFF;transition:.15s}
 .sw input:checked+i{background:#0A7D38}.sw input:checked+i:after{left:23px}
 .cerrado{color:#8E8E93;font-size:14px}
-.chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:15px;color:#424245}
+.chk[hidden]{display:none}.chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:15px;color:#424245}
 .chk input{width:20px;height:20px;margin-top:2px;accent-color:#0A7D38;flex:none}
 .barra{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid #E8E8ED;padding:12px 22px calc(12px + env(safe-area-inset-bottom))}
 .barra .in{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:14px}
@@ -184,7 +184,7 @@ var ES={valora:'Precio según valoración (lo define el profesional al ver al cl
  vencT:'Este link ya venció.',vencP:'Escríbele «web» al chat de Franco IA y te mandamos uno nuevo.',escribir:'Escribir a Franco IA',
  conT:'Primero conecta tu negocio.',conP:'Conecta tu WhatsApp y tu Google Calendar; luego vuelves aquí para configurar tu asistente.',conBtn:'Conectar mi negocio',
  listoT:'Tu asistente ya está configurado.',listoP:'Para cambiar servicios, precios u horario, entra a tu panel web: escríbele «Hola» a Franco IA y toca «Entrar al panel».',
- placeNombre:'Barbería El Parche',placeDir:'Cra 10 # 20-30, Medellín',placeInd:'Ej.: Llega 5 minutos antes. Se paga en efectivo o Nequi.',placePers:'300 123 4567',placePersInt:'+52 55 1234 5678',placeTit:'Laura Frabe',placeCiu:'Medellín',placeCor:'divina@gmail.com'};
+ placeNombre:'Barbería El Parche',placeDir:'Cra 10 # 20-30, Medellín',placeInd:'Ej.: Llega 5 minutos antes. Se paga en efectivo o Nequi.',placePers:'300 123 4567',placePersInt:'+52 55 1234 5678',placeTit:'María Gómez',placeCiu:'Medellín',placeCor:'maria@gmail.com'};
 var EN={valora:'Price after assessment (set by the professional when they see the customer)',valoraPre:'After assessment',grupo:'Group',subgrupo:'Subgroup',faltaGrupo:function(n){return 'Choose a group for “'+n+'”.';},grpL:'Organize my services into groups',grpN:'E.g.: Brows, Lashes, Nails. Your customers pick the group first, then the service.',subL:'Use subgroups',subN:'E.g.: inside Nails → Acrylic, Gel polish. Optional.',pgSub:'Tap the groups each person handles. If you don’t tap any, they handle all of them.',h1:'Set up your assistant.',intro:'Review and adjust these details. When you save, your assistant is ready and we message you on WhatsApp.',cargando:'Loading…',
  negT:'Your business',nombreL:'Business name, exactly as you want the assistant to say it',idiomaL:'Which language should your assistant use with your customers?',
  srvT:'Services and prices',agregar:'+ Add service',marcarTodos:'Select all',quitarTodos:'Unselect all',otro:'Other type of business',
