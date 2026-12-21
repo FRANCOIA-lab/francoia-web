@@ -198,7 +198,7 @@ document.body.appendChild(s);
 $('btn-google').addEventListener('click',function(){
   if(EN_APP){estado('estado-google',TXT.enApp,'error');$('abrir').scrollIntoView({behavior:'smooth'});return;}
   var q=new URLSearchParams({client_id:GOOGLE_ID,redirect_uri:REDIRECT,response_type:'code',access_type:'offline',prompt:'consent',
-    scope:'https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/calendar.freebusy',state:sesion});
+    scope:'https://www.googleapis.com/auth/calendar.events.owned https://www.googleapis.com/auth/calendar.freebusy',state:sesion});
   location.href='https://accounts.google.com/o/oauth2/v2/auth?'+q.toString();
 });
 var gcode=params.get('code'), gstate=params.get('state'), gerror=params.get('error');
