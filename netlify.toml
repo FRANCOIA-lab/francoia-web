@@ -1,0 +1,5 @@
+# Netlify en pausa (21/12/2026): la web real se publica en GitHub Pages.
+# Cada publicación en Netlify gasta créditos del plan gratis; con esto Netlify se salta todas las publicaciones automáticas.
+# El día que pasemos francoia.com a Netlify (bitácora #121), se borra esta línea.
+[build]
+  ignore = "exit 0"
