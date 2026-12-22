@@ -138,6 +138,11 @@ footer{background:#F5F5F7}
 <h2 data-t="citasT">Al confirmar cada cita</h2>
 <label class="campo" for="direccion" data-t="dirL">Dirección del negocio (opcional)</label>
 <input type="text" id="direccion" maxlength="150" autocomplete="street-address">
+<label class="campo" for="municipio" data-t="muniL">Municipio o ciudad del local</label>
+<input type="text" id="municipio" maxlength="60" autocomplete="address-level2">
+<label class="campo" for="mapa" data-t="mapaL">Enlace de Google Maps del local (opcional)</label>
+<input type="url" id="mapa" maxlength="300" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="https://maps.app.goo.gl/…">
+<p class="sub" data-t="mapaN">En Google Maps busca tu negocio, toca «Compartir» y copia el enlace. Así tus clientes llegan al punto exacto.</p>
 <label class="campo" for="indicaciones" data-t="indL">Algo que el asistente deba decir siempre (opcional)</label>
 <textarea id="indicaciones" maxlength="300"></textarea>
 </section>
@@ -184,7 +189,7 @@ var ES={valora:'Precio según valoración (lo define el profesional al ver al cl
  vencT:'Este link ya venció.',vencP:'Escríbele «web» al chat de Franco IA y te mandamos uno nuevo.',escribir:'Escribir a Franco IA',
  conT:'Primero conecta tu negocio.',conP:'Conecta tu WhatsApp y tu Google Calendar; luego vuelves aquí para configurar tu asistente.',conBtn:'Conectar mi negocio',
  listoT:'Tu asistente ya está configurado.',listoP:'Para cambiar servicios, precios u horario, entra a tu panel web: escríbele «Hola» a Franco IA y toca «Entrar al panel».',
- placeNombre:'Barbería El Parche',placeDir:'Cra 10 # 20-30, Medellín',placeInd:'Ej.: Llega 5 minutos antes. Se paga en efectivo o Nequi.',placePers:'300 123 4567',placePersInt:'+52 55 1234 5678',placeTit:'María Gómez',placeCiu:'Medellín',placeCor:'maria@gmail.com'};
+ placeNombre:'Barbería El Parche',placeDir:'Cra 10 # 20-30',placeMuni:'Ej.: Medellín',placeInd:'Ej.: Llega 5 minutos antes. Se paga en efectivo o Nequi.',placePers:'300 123 4567',placePersInt:'+52 55 1234 5678',placeTit:'María Gómez',placeCiu:'Medellín',placeCor:'maria@gmail.com'};
 var EN={valora:'Price after assessment (set by the professional when they see the customer)',valoraPre:'After assessment',grupo:'Group',subgrupo:'Subgroup',faltaGrupo:function(n){return 'Choose a group for “'+n+'”.';},grpL:'Organize my services into groups',grpN:'E.g.: Brows, Lashes, Nails. Your customers pick the group first, then the service.',subL:'Use subgroups',subN:'E.g.: inside Nails → Acrylic, Gel polish. Optional.',pgSub:'Tap the groups each person handles. If you don’t tap any, they handle all of them.',h1:'Set up your assistant.',intro:'Review and adjust these details. When you save, your assistant is ready and we message you on WhatsApp.',cargando:'Loading…',
  negT:'Your business',nombreL:'Business name, exactly as you want the assistant to say it',idiomaL:'Which language should your assistant use with your customers?',
  srvT:'Services and prices',agregar:'+ Add service',marcarTodos:'Select all',quitarTodos:'Unselect all',otro:'Other type of business',
@@ -196,7 +201,7 @@ var EN={valora:'Price after assessment (set by the professional when they see th
  festL:'Public holidays',festAbre:'Open as usual',festCierra:'Closed',festDom:'Sunday hours',
  dias:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],diasCortos:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],cerrado:'Closed',lav:'Monday to Friday',lavSub:'Tap a day to close it (for example, if you’re closed on Mondays).',porDia:'I’d rather set different hours for each day',simple:'Back to simple hours',pausa:'+ Add a break (e.g. lunch)',a:'to',
  prosT:'Your team',prosSub:'Write each professional’s name, separated by commas. If it’s just you, leave it empty.',
- citasT:'On every confirmation',dirL:'Business address (optional)',indL:'Something the assistant should always say (optional)',
+ citasT:'On every confirmation',dirL:'Business address (optional)',muniL:'City or town where the business is',mapaL:'Google Maps link of your business (optional)',mapaN:'In Google Maps, find your business, tap “Share” and copy the link. That way your customers arrive at the exact spot.',indL:'Something the assistant should always say (optional)',
  persT:'Your personal number (recommended)',persSub:'Your assistant\'s alerts (new appointments, orders, customers who want to talk to you) reach your business WhatsApp, sent by Franco IA. We recommend adding your personal number too: with it you sign in to the panel of all your businesses with one user (if you have or will have more than one), and you also get the alerts. You can leave it empty.',
  datosT:'Your account details',datosSub:'We only use them for your account and payments; your customers never see them.',titL:'Your full name',corL:'Your email',ciuL:'Your city',
  idiomas:[['en','English'],['es','Spanish']],guardar:'Save and activate',guardando:'Saving…',offline:'No connection. Please try again.',error:'Something went wrong on our side. Please try again in a few minutes.',
@@ -205,7 +210,7 @@ var EN={valora:'Price after assessment (set by the professional when they see th
  vencT:'This link has expired.',vencP:'Send “web” to the Franco IA chat and we’ll send you a new one.',escribir:'Message Franco IA',
  conT:'First, connect your business.',conP:'Connect your WhatsApp and your Google Calendar, then come back here to set up your assistant.',conBtn:'Connect my business',
  listoT:'Your assistant is already set up.',listoP:'To change services, prices or hours, open your web panel: send “Hi” to Franco IA and tap “Open my panel”.',
- placeNombre:'Kings Cut Barbershop',placeDir:'123 Main St, Miami, FL',placeInd:'E.g.: Please arrive 5 minutes early. Cash or card.',placePers:'+1 786 555 1234',placePersInt:'+1 786 555 1234',placeTit:'Laura Smith',placeCiu:'Miami',placeCor:'laura@gmail.com',
+ placeNombre:'Kings Cut Barbershop',placeDir:'123 Main St',placeMuni:'E.g.: Miami, FL',placeInd:'E.g.: Please arrive 5 minutes early. Cash or card.',placePers:'+1 786 555 1234',placePersInt:'+1 786 555 1234',placeTit:'Laura Smith',placeCiu:'Miami',placeCor:'laura@gmail.com',
  terms:'Terms of Service',soloTxt:'I only have this number (the same as the business)',soloNota:'No problem: you manage your assistant from your web panel, signing in with this same number (the code arrives in the Franco IA chat). New appointments also show up in your Google Calendar.',privacy:'Privacy Policy',acepta:'I accept the <a href="/en/privacy.html" target="_blank" rel="noopener">privacy policy</a>.'};
 var S=ES;
 function idioma(l){
@@ -242,7 +247,7 @@ function precioNum(p){ // «$30.000» (COP) → 30000 · «$25.50» → 25.5
 }
 function borrador(){
   var b={nombre:$('nombre').value,f_idioma:fIdioma,nicho:nicho,servicios:servicios,horario:horario,tz:$('zona').value,festivos:$('festivos').value,pros:$('pros').value,usaGrupos:usaGrupos,usaSub:usaSub,prosGrupos:prosGrupos,
-    direccion:$('direccion').value,indicaciones:$('indicaciones').value,personal:$('personal').value,titular:$('titular').value,correo:$('correo').value,ciudad:$('ciudad').value};
+    direccion:$('direccion').value,municipio:$('municipio').value,mapa:$('mapa').value,indicaciones:$('indicaciones').value,personal:$('personal').value,titular:$('titular').value,correo:$('correo').value,ciudad:$('ciudad').value};
   guardarLS(BORRADOR,JSON.stringify(b));
 }
 function catalogo(cod){
@@ -432,20 +437,21 @@ llamar({accion:'leer'}).then(function(r){
     $('usaSub').addEventListener('change',function(){usaSub=this.checked;pintarServicios();borrador();});
     $('pros').addEventListener('input',pintarProsGrupos);}
   $('direccion').value=(b&&b.direccion)||a.f_direccion||'';
+  $('municipio').value=(b&&b.municipio)||a.f_municipio||'';$('mapa').value=(b&&b.mapa)||a.f_mapa||'';
   $('indicaciones').value=(b&&b.indicaciones)||a.f_indicaciones||'';
   $('personal').value=(b&&b.personal)||(a.f_extra?'+'+a.f_extra:'');
   var dt=a.datos||{};$('titular').value=(b&&b.titular)||dt.nombre||'';$('correo').value=(b&&b.correo)||dt.correo||'';$('ciudad').value=(b&&b.ciudad)||dt.ciudad||'';
   // Ejemplos
-  $('nombre').placeholder=S.placeNombre;$('direccion').placeholder=S.placeDir;$('indicaciones').placeholder=S.placeInd;
+  $('nombre').placeholder=S.placeNombre;$('direccion').placeholder=S.placeDir;$('municipio').placeholder=S.placeMuni;$('indicaciones').placeholder=S.placeInd;
   $('personal').placeholder=r.region.pais==='co'?S.placePers:S.placePersInt;$('titular').placeholder=S.placeTit;$('ciudad').placeholder=S.placeCiu;$('correo').placeholder=S.placeCor;
   pintarNichos();pintarServicios();pintarHorario();pintarProsGrupos();
   $('cargando').hidden=true;$('form').hidden=false;$('barra').hidden=false;
-  ['nombre','direccion','indicaciones','personal','titular','correo','ciudad','pros'].forEach(function(id){$(id).addEventListener('input',borrador);});
+  ['nombre','direccion','municipio','mapa','indicaciones','personal','titular','correo','ciudad','pros'].forEach(function(id){$(id).addEventListener('input',borrador);});
   ['zona','festivos'].forEach(function(id){$(id).addEventListener('change',borrador);});
 }).catch(function(){aviso(S.offline,'',null,null);});
 
 // ---------- Guardar ----------
-var CAMPO={nombre:'c-negocio',f_idioma:'c-negocio',servicios:'c-servicios',horario:'c-horario',tz:'c-horario',pros:'c-pros',personal:'c-personal',titular:'c-datos',correo:'c-datos',ciudad:'c-datos',acepta:'c-datos'};
+var CAMPO={nombre:'c-negocio',f_idioma:'c-negocio',servicios:'c-servicios',horario:'c-horario',tz:'c-horario',pros:'c-pros',personal:'c-personal',titular:'c-datos',correo:'c-datos',ciudad:'c-datos',acepta:'c-datos',municipio:'c-citas',mapa:'c-citas'};
 function marcar(campo,txt){
   [].forEach.call(document.querySelectorAll('.err'),function(e){e.classList.remove('err');});
   var m=$('msg');m.textContent=txt||'';m.className='msg'+(campo?' error':'');
@@ -460,7 +466,7 @@ $('guardar').addEventListener('click',function(){
     servicios:lista.map(function(s){return {nombre:s.nombre,precio:s.valoracion?'':s.precio,valoracion:s.valoracion===true||undefined,duracion:Number(s.duracion),cat:s.cat||undefined,sub:usaSub&&s.sub?s.sub:undefined};}),grupos:usaGrupos,subgrupos:usaSub,prosGrupos:usaGrupos?prosGrupos:undefined,
     horario:hor,tz:$('zona').value||undefined,festivos:$('festivos').value,
     pros:$('pros').value.split(/,|\n|\s+y\s+|\s+and\s+/i).map(function(x){return x.trim();}).filter(Boolean),
-    direccion:$('direccion').value,indicaciones:$('indicaciones').value,personal:$('personal').value,solo_numero:true,
+    direccion:$('direccion').value,municipio:$('municipio').value,mapa:$('mapa').value,indicaciones:$('indicaciones').value,personal:$('personal').value,solo_numero:true,
     datos:{nombre:$('titular').value,correo:$('correo').value,ciudad:$('ciudad').value},acepta:$('acepta').checked};
   var btn=$('guardar');btn.disabled=true;marcar(null,S.guardando);
   llamar(datos).then(function(r){
