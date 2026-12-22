@@ -153,8 +153,8 @@ $('btn-precios').href='https://wa.me/573106272323?text='+encodeURIComponent(prec
 if(negocio&&ficha)$('btn-config').href='/configurar.html?n='+encodeURIComponent(negocio)+'&t='+encodeURIComponent(ficha)+(LANG==='en'?'&lang=en':'');
 // Sin código de negocio (por ejemplo, el revisor de Google) la página siempre arranca limpia.
 if(negocio&&leer(okWa)){estado('estado-wa',S.waOk+'.','ok');}else{estado('estado-wa',S.load);}
-// «Calendario conectado» se recuerda solo 30 minutos: quien vuelve después ve la página limpia y puede reconectar.
-if(negocio&&Date.now()-Number(leer(okGo)||0)<30*60*1000){estado('estado-google',S.calOk,'ok');}
+// «Calendario conectado» se recuerda solo 2 minutos (por si recarga justo después): quien vuelve luego ve la página limpia.
+if(negocio&&Date.now()-Number(leer(okGo)||0)<2*60*1000){estado('estado-google',S.calOk,'ok');}
 
 // ----- WhatsApp: registro integrado de Meta (coexistencia) -----
 var waba=null, numero=null, codigo=null, enviado=false, ventanaRU='';
