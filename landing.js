@@ -76,6 +76,7 @@ var faqHtml = T.faq.map(function (qa) { return loc.faqOverride && loc.faqOverrid
 var langSwitch = loc.switchTo ? '<a class="fia-nav-link" href="/' + loc.switchTo.code + '/" data-switch="' + loc.switchTo.code + '" lang="' + (loc.switchTo.code === 'us' ? 'en' : 'es') + '">' + esc(loc.switchTo.label) + '</a>' : '';
 
 var menuLabel = T.legal === 'en' ? 'Menu' : 'Menú';
+var ayudaHref = '/ayuda/' + (T.legal === 'en' ? '?lang=en' : ''), ayudaTxt = T.legal === 'en' ? 'Help videos' : 'Videos de ayuda';
 var countrySelect = function (id) {
   return '<div class="fia-country-wrap"><select id="' + id + '" class="fia-country-select" aria-label="' + esc(T.nav.country) + '">' + countryOptions() + '</select>' +
     '<svg class="fia-country-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></div>';
@@ -89,6 +90,7 @@ var html = '' +
     '<a class="fia-nav-link fia-hide-sm" href="' + demoHref + '">' + esc(T.nav.demo) + '</a>' +
     '<a class="fia-nav-link fia-hide-sm" href="#precio">' + esc(T.nav.plans) + '</a>' +
     '<a class="fia-nav-link fia-hide-sm" href="#preguntas">' + esc(T.nav.faq) + '</a>' +
+    '<a class="fia-nav-link fia-hide-sm" href="' + ayudaHref + '">' + esc(ayudaTxt) + '</a>' +
     (loc.payPage ? '<a class="fia-nav-link" href="/pagar.html">' + esc(T.nav.pay) + '</a>' : '') +
     (langSwitch ? '<span class="fia-hide-sm">' + langSwitch + '</span>' : '') +
     '<span class="fia-hide-sm">' + countrySelect('fia-country-select') + '</span>' +
@@ -102,6 +104,7 @@ var html = '' +
   '<a href="#precio">' + esc(T.nav.plans) + '</a>' +
   '<a href="' + demoHref + '">' + esc(T.nav.demo) + '</a>' +
   '<a href="#preguntas">' + esc(T.nav.faq) + '</a>' +
+  '<a href="' + ayudaHref + '">' + esc(ayudaTxt) + '</a>' +
   langSwitch.replace('class="fia-nav-link"', '') +
   '<a href="' + waInfo + '">' + esc(T.nav.contact) + ' · WhatsApp</a>' +
   '<div class="fia-menu-country">' + countrySelect('fia-country-select-m') + '</div>' +
@@ -165,6 +168,7 @@ var html = '' +
 '<footer class="fia-footer"><div class="fia-footer-inner">' +
   '<span>Franco IA · ' + esc(loc.name) + ' · <a href="mailto:' + CFG.email + '">' + esc(CFG.email) + '</a> · WhatsApp +57 310 627 2323</span>' +
   '<div class="fia-footer-links">' +
+    '<a href="' + ayudaHref + '">' + esc(ayudaTxt) + '</a>' +
     '<a href="' + LEGAL.terms + '">' + esc(T.footer.terms) + '</a>' +
     '<a href="' + LEGAL.privacy + '">' + esc(T.footer.privacy) + '</a>' +
     '<a href="' + LEGAL.refunds + '">' + esc(T.footer.refunds) + '</a>' +
