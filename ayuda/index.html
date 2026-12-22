@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Videos de ayuda — Franco IA</title>
+<meta name="description" content="Mira en video cómo funciona Franco IA: cómo agendan tus clientes, cómo cambian o cancelan, el panel del negocio y los domicilios. Watch how Franco IA works: booking, changes, the owner panel and home visits.">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Franco IA">
+<meta property="og:title" content="Videos de ayuda — Franco IA">
+<meta property="og:image" content="https://francoia.com/og-image.png">
+<link rel="canonical" href="https://francoia.com/ayuda/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23000'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<style>
+body{margin:0;background:#FFFFFF;color:#1D1D1F;font-family:Inter,system-ui,sans-serif}
+.cab{border-bottom:1px solid #E8E8ED}
+.cab>div{max-width:1100px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.cab a{color:#1D1D1F;text-decoration:none}
+.marca{display:flex;align-items:center;gap:10px}
+.idioma{font-size:14px;border:1px solid #D2D2D7;border-radius:999px;padding:7px 14px;background:#fff;cursor:pointer;font-family:inherit;color:#1D1D1F}
+main{max-width:1100px;margin:0 auto;padding:44px 22px 72px}
+.kick{font-size:17px;font-weight:600;color:#0A7D38}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.08;font-weight:600;letter-spacing:-.035em;margin:10px 0 12px;text-wrap:balance}
+.sub{font-size:18px;line-height:1.55;color:#6E6E73;max-width:680px;margin:0}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 8px}
+.filtros button{font-family:inherit;font-size:15px;border:1px solid #D2D2D7;background:#fff;border-radius:999px;padding:9px 16px;cursor:pointer;color:#1D1D1F}
+.filtros button[aria-pressed=true]{background:#1D1D1F;border-color:#1D1D1F;color:#fff}
+.grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:28px;margin-top:22px}
+.vid{display:flex;flex-direction:column;gap:12px}
+.vid[hidden]{display:none}
+.marco{position:relative;border-radius:26px;background:#1D1D1F;padding:8px;box-shadow:0 24px 48px -28px rgba(0,0,0,.4)}
+.marco video{display:block;width:100%;aspect-ratio:9/16;border-radius:19px;background:#0B7A45;object-fit:cover}
+.etq{font-size:13px;font-weight:600;color:#0A7D38;letter-spacing:.01em}
+.vid h2{font-size:20px;line-height:1.25;font-weight:600;letter-spacing:-.01em;margin:0}
+.vid p{font-size:15px;line-height:1.5;color:#6E6E73;margin:0}
+.cierre{margin-top:56px;padding:28px;border-radius:22px;background:#F5F5F7;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.cierre b{font-size:20px;font-weight:600}
+.cierre p{margin:6px 0 0;color:#6E6E73;font-size:15px}
+.cierre a{background:#1D1D1F;color:#fff;text-decoration:none;font-size:16px;font-weight:500;padding:14px 22px;border-radius:999px}
+@media (max-width:640px){main{padding-top:30px}.grilla{grid-template-columns:1fr;max-width:360px;margin-left:auto;margin-right:auto}}
+</style>
+</head>
+<body>
+<header class="cab"><div>
+<a class="marca" href="/" id="inicio"><span class="fia-logo" role="img" aria-label="Franco IA"></span><span class="fia-brand-name">FRANCO IA</span></a>
+<button class="idioma" id="idioma" type="button"></button>
+</div></header>
+<main>
+<span class="kick" id="kick"></span>
+<h1 id="h1"></h1>
+<p class="sub" id="sub"></p>
+<div class="filtros" id="filtros"></div>
+<div class="grilla" id="grilla"></div>
+<div class="cierre"><div><b id="cierreT"></b><p id="cierreP"></p></div><a id="cierreA" href="/demo.html"></a></div>
+</main>
+<script src="/locales.js"></script>
+<script>
+(function () {
+  var TXT = {
+    es: { title: "Videos de ayuda — Franco IA", kick: "Videos de ayuda", h1: "Mira cómo funciona, paso a paso", sub: "Grabaciones reales de la página de citas y del panel, con un negocio de ejemplo. Cada video dura alrededor de un minuto.",
+      todos: "Todos", clientes: "Para clientes", duenos: "Para dueños", otro: "English", cierreT: "¿Quieres verlo con tu negocio?", cierreP: "Prueba la demo y habla con nosotros por WhatsApp.", cierreA: "Probar la demo",
+      v: [["agendar", "clientes", "Para clientes", "Cómo agendar una cita", "Desde el WhatsApp del negocio, en menos de un minuto: servicio, día, hora y confirmación."],
+          ["cambiar", "clientes", "Para clientes", "Cambiar, cancelar o avisar que vas tarde", "Tus clientes manejan sus propias citas sin escribirte ni llamarte."],
+          ["panel", "duenos", "Para dueños", "Tu panel de control", "Inicio, citas, clientes, tu negocio y tu cuenta, todo en un solo lugar."],
+          ["agendarpanel", "duenos", "Para dueños", "Agendar desde el panel", "Cuando un cliente te llama o llega sin cita: solo te muestra horas libres."],
+          ["domicilios", "ambos", "Clientes y dueños", "Servicio a domicilio", "El cliente escribe su dirección y tú la ves en tu agenda, con el tiempo de camino bloqueado."]] },
+    en: { title: "Help videos — Franco IA", kick: "Help videos", h1: "See how it works, step by step", sub: "Real recordings of the booking page and the owner panel, with a sample business. Each video is about a minute long.",
+      todos: "All", clientes: "For customers", duenos: "For owners", otro: "Español", cierreT: "Want to see it with your business?", cierreP: "Try the demo and talk to us on WhatsApp.", cierreA: "Try the demo",
+      v: [["agendar", "clientes", "For customers", "How to book an appointment", "From the business WhatsApp, in under a minute: service, day, time and confirmation."],
+          ["cambiar", "clientes", "For customers", "Change, cancel or say you’re running late", "Customers manage their own appointments without calling or messaging you."],
+          ["panel", "duenos", "For owners", "Your control panel", "Home, appointments, customers, your business and your account, all in one place."],
+          ["agendarpanel", "duenos", "For owners", "Book from the panel", "When a customer calls or walks in: it only shows you free times."],
+          ["domicilios", "ambos", "Customers and owners", "Home visits", "The customer types their address and you see it in your schedule, with travel time blocked."]] }
+  };
+  var q = new URLSearchParams(location.search), lang = q.get("lang");
+  if (lang !== "en" && lang !== "es") {
+    try {
+      var guardado = null; try { guardado = localStorage.getItem("fia_country"); } catch (e) {}
+      var loc = window.FRANCO_LOCALES[window.FRANCO_RESOLVE_COUNTRY(q.get("pais") || guardado || window.FRANCO_DETECT_COUNTRY())];
+      lang = loc && loc.lang === "en" ? "en" : "es";
+    } catch (e) { lang = (navigator.language || "es").slice(0, 2) === "en" ? "en" : "es"; }
+  }
+  var T = TXT[lang], filtro = "todos", $ = function (i) { return document.getElementById(i); };
+  document.documentElement.lang = lang; document.title = T.title;
+  ["kick", "h1", "sub", "cierreT", "cierreP", "cierreA"].forEach(function (k) { $(k).textContent = T[k]; });
+  $("idioma").textContent = T.otro;
+  $("idioma").onclick = function () { var u = new URL(location.href); u.searchParams.set("lang", lang === "en" ? "es" : "en"); location.href = u.toString(); };
+  $("filtros").innerHTML = ["todos", "clientes", "duenos"].map(function (k) { return '<button type="button" data-f="' + k + '" aria-pressed="' + (k === filtro) + '">' + T[k] + "</button>"; }).join("");
+  $("grilla").innerHTML = T.v.map(function (x) {
+    var src = "/ayuda/videos/" + x[0] + "-" + lang;
+    return '<article class="vid" data-tipo="' + x[1] + '"><div class="marco"><video controls playsinline preload="none" poster="' + src + '.jpg"><source src="' + src + '.mp4" type="video/mp4"></video></div>' +
+      '<span class="etq"></span><h2></h2><p></p></article>';
+  }).join("");
+  [].forEach.call(document.querySelectorAll(".vid"), function (a, i) { var x = T.v[i]; a.querySelector(".etq").textContent = x[2]; a.querySelector("h2").textContent = x[3]; a.querySelector("p").textContent = x[4]; });
+  // Un solo video sonando a la vez
+  [].forEach.call(document.querySelectorAll("video"), function (v) { v.addEventListener("play", function () { [].forEach.call(document.querySelectorAll("video"), function (o) { if (o !== v) o.pause(); }); }); });
+  $("filtros").onclick = function (e) {
+    var b = e.target.closest("button"); if (!b) return; filtro = b.dataset.f;
+    [].forEach.call($("filtros").children, function (x) { x.setAttribute("aria-pressed", x.dataset.f === filtro); });
+    [].forEach.call(document.querySelectorAll(".vid"), function (a) { a.hidden = !(filtro === "todos" || a.dataset.tipo === filtro || a.dataset.tipo === "ambos"); });
+  };
+})();
+</script>
+</body>
+</html>
