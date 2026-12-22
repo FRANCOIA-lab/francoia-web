@@ -134,6 +134,7 @@ const T = EN ? {
   ocupadoTarde: "Someone just took that time. Please choose another.", maximo: (m) => "You already have " + m + " upcoming appointments. Change or cancel one to book another.", error: "Something went wrong. Please try again.", ajustada: "The business adjusted this appointment; ask them directly to change it.",
   hecho: "Created with", min: "min", a: " at ", minutos: "minutes", enPunto: "o'clock",
   otraVez: "Again?", otraVezX: (s, p) => s + (p ? " with " + p : "") + " · tap and pick the soonest time", pronto: "⚡ As soon as possible", buscandoP: "Looking for the soonest time…", sinPronto: "No free times in the next 2 weeks. Pick a date on the calendar.",
+  googleCal: "Add to Google Calendar", pubT: "Book in a minute", pubX: "Tap the button, say hi and you'll get your personal link to book, change or cancel. No apps or sign-ups.", pubBtn: "Book on WhatsApp", pubSrv: "Services and prices",
   volverWa: "Back to WhatsApp", limite: (h) => "Changes and cancellations up to " + h + (h === 1 ? " hour" : " hours") + " before the appointment.", limiteCita: (h) => "Less than " + h + (h === 1 ? " hour" : " hours") + " to go: to change it, talk to the business.",
   limiteErr: (h) => "Your appointment is in less than " + h + (h === 1 ? " hour" : " hours") + ", so it can no longer be changed or canceled here. Tap “Talk to someone”.",
 } : {
@@ -155,6 +156,7 @@ const T = EN ? {
   ocupadoTarde: "Alguien acaba de tomar esa hora. Elige otra, por favor.", maximo: (m) => "Ya tienes " + m + " citas próximas. Cambia o cancela alguna para agendar otra.", error: "Algo falló. Intenta de nuevo, por favor.", ajustada: "El negocio ajustó esta cita; para cambiarla, escríbele directamente.",
   hecho: "Creado con", min: "min", a: " a las ", minutos: "minutos", enPunto: "en punto",
   otraVez: "¿Otra vez?", otraVezX: (s, p) => s + (p ? " con " + p : "") + " · toca y te buscamos la hora más pronta", pronto: "⚡ Lo más pronto posible", buscandoP: "Buscando la hora más pronta…", sinPronto: "No hay horas libres en las próximas 2 semanas. Elige una fecha en el calendario.",
+  googleCal: "Agregar a Google Calendar", pubT: "Agenda tu cita en un minuto", pubX: "Toca el botón, saluda y te llega tu enlace personal para agendar, cambiar o cancelar. Sin apps ni registros.", pubBtn: "Agendar por WhatsApp", pubSrv: "Servicios y precios",
   volverWa: "Volver a WhatsApp", limite: (h) => "Puedes cambiar o cancelar hasta " + h + (h === 1 ? " hora" : " horas") + " antes de tu cita.", limiteCita: (h) => "Faltan menos de " + h + (h === 1 ? " hora" : " horas") + ": para cambiarla, habla con el negocio.",
   limiteErr: (h) => "Tu cita es en menos de " + h + (h === 1 ? " hora" : " horas") + ", así que ya no se puede cambiar ni cancelar por aquí. Toca «Hablar con alguien».",
 };
@@ -167,7 +169,9 @@ const pedir = async (accion, cuerpo, extra = "") => {
   const r = await fetch(API + accion + extra + (cuerpo ? "" : "&a=" + encodeURIComponent(acceso)), cuerpo ? { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ a: acceso, ...cuerpo }) } : {});
   return r.json().catch(() => ({ ok: false, motivo: "red" }));
 };
-if (!/^bot-[a-z0-9-]{3,48}$/.test(slug) || !/^[A-Za-z0-9_-]{20,40}$/.test(acceso)) { $app.innerHTML = '<p class="error">' + esc(T.vencido) + "</p>"; return; }
+if (!/^bot-[a-z0-9-]{3,48}$/.test(slug)) { $app.innerHTML = '<p class="error">' + esc(T.vencido) + "</p>"; return; }
+const publico = !acceso;
+if (!publico && !/^[A-Za-z0-9_-]{20,40}$/.test(acceso)) { $app.innerHTML = '<p class="error">' + esc(T.vencido) + "</p>"; return; }
 history.replaceState(null, "", location.pathname + location.search + location.hash);   // sin rastro del acceso en otras páginas
 const pad = (n) => (n < 10 ? "0" : "") + n;
 const h12 = (m) => { const h = Math.floor(m / 60), mm = m % 60; return EN ? ((h % 12) || 12) + ":" + pad(mm) + (h < 12 ? " am" : " pm") : ((h % 12) || 12) + ":" + pad(mm) + (h < 12 ? " a. m." : " p. m."); };
@@ -312,8 +316,15 @@ async function confirmar() {
 function vistaHecha() {
   const c = E.hecha;
   return '<div class="ok">' + icono.ok + '</div><h1 class="centro">' + esc(c.movida ? T.listoCambio(E.nombre) : T.listo(E.nombre)) + '</h1><div class="caja">' + esc(c.servicio + (c.pro ? " · " + c.pro : "")) + "<br><b>" + esc(Mayus(c.texto)) + "</b>" + (c.valor ? "<br>" + esc(c.valor) : "") + (c.direccion ? "<br>" + esc(c.direccion) : "") + "</div>" +
-    '<button class="btn" id="agregarCal" style="margin-top:16px">' + esc(T.agregarCal) + "</button>" + (E.info.mapa ? '<a class="btn2" target="_blank" rel="noopener" href="' + esc(E.info.mapa) + '">' + esc(T.comoLlegar) + "</a>" : "") +
-    '<button class="btn2" id="verMis">' + esc(T.verMis) + "</button>" + volverWa() + '<p class="nota centro">' + esc(T.waConf) + "</p>";
+    '<button class="btn" id="agregarCal" style="margin-top:16px">' + esc(T.agregarCal) + "</button>" + '<a class="btn2" target="_blank" rel="noopener" href="' + esc(enlaceGoogle(c)) + '">' + esc(T.googleCal) + "</a>" + (E.info.mapa ? '<a class="btn2" target="_blank" rel="noopener" href="' + esc(E.info.mapa) + '">' + esc(T.comoLlegar) + "</a>" : "") +
+    '<button class="btn2" id="verMis">' + esc(T.verMis) + "</button>" + volverWa() + (E.info.limite ? '<p class="nota centro">' + esc(T.limite(E.info.limite)) + "</p>" : "") + '<p class="nota centro">' + esc(T.waConf) + "</p>";
+}
+// Enlace «Agregar a Google Calendar» con la hora del negocio (su zona horaria), sin descargar archivos.
+function enlaceGoogle(c) {
+  const s = E.info.servicios.find((x) => x.nombre === c.servicio), dur = (s && s.duracion) || 30;
+  const f = (min) => { const d = new Date(Date.UTC(+c.fecha.slice(0, 4), +c.fecha.slice(5, 7) - 1, +c.fecha.slice(8, 10)) + min * 60000); return d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate()) + "T" + pad(d.getUTCHours()) + pad(d.getUTCMinutes()) + "00"; };
+  return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(c.servicio + " — " + E.info.negocio) + "&dates=" + f(c.min) + "/" + f(c.min + dur) +
+    (E.info.tz ? "&ctz=" + encodeURIComponent(E.info.tz) : "") + (c.direccion ? "&location=" + encodeURIComponent(c.direccion) : "") + "&details=" + encodeURIComponent(c.servicio + (c.pro ? " · " + c.pro : ""));
 }
 const volverWa = () => E.info.numero ? '<a class="btn2" href="https://wa.me/' + esc(String(E.info.numero).replace(/\D/g, "")) + '">' + esc(T.volverWa) + "</a>" : "";
 function agregarCalendario() {
@@ -398,7 +409,26 @@ function abrirReloj() {
   };
   pinta();
 }
-arrancar().catch(() => { $app.innerHTML = '<p class="error">' + esc(T.error) + "</p>"; });
+// Página pública: muestra servicios, precios y ubicación, y el botón para escribirle al negocio (el saludo trae el enlace personal).
+async function paginaPublica() {
+  const info = await fetch(API + "info").then((r) => r.json()).catch(() => null);
+  if (!info || !info.ok) { $app.innerHTML = '<p class="error">' + esc(T.noDisp) + "</p>"; return; }
+  if (!info.pagina) { location.replace("/reservar/?b=" + encodeURIComponent(slug)); return; }
+  E.info = info; document.title = info.negocio;
+  const wa = info.numero ? '<a class="btn" href="https://wa.me/' + esc(String(info.numero).replace(/\D/g, "")) + "?text=" + encodeURIComponent(EN ? "Hi" : "Hola") + '">' + esc(T.pubBtn) + "</a>" : "";
+  const grupos = [...new Set(info.servicios.map((s) => s.grupo || ""))];
+  let lista = "";
+  for (const g of grupos) {
+    if (g) lista += '<p class="nota" style="margin:14px 0 6px;font-weight:600;color:#111">' + esc(g) + "</p>";
+    lista += info.servicios.filter((s) => (s.grupo || "") === g).map((s) => '<div class="op" style="cursor:default"><span><b>' + esc(s.nombre) + "</b>" + (s.duracion ? "<small>" + s.duracion + " " + T.min + "</small>" : "") + '</span><span class="p">' + esc(s.precio || "") + "</span></div>").join("");
+  }
+  $app.innerHTML = cabecera() + '<h1 style="margin-top:14px">' + esc(T.pubT) + '</h1><p style="margin:8px 0 16px;color:#3C4043">' + esc(T.pubX) + "</p>" + wa +
+    "<h2>" + esc(T.pubSrv) + '</h2><div class="lista">' + lista + "</div>" +
+    (info.direccion ? '<div class="caja" style="margin-top:16px"><b>' + esc(T.direccion) + ":</b> " + esc(info.direccion) + "</div>" : "") + (info.mapa ? '<a class="btn2" target="_blank" rel="noopener" href="' + esc(info.mapa) + '">' + esc(T.comoLlegar) + "</a>" : "") +
+    (info.limite ? '<p class="nota">' + esc(T.limite(info.limite)) + "</p>" : "") + '<div style="margin-top:16px">' + wa + "</div>" +
+    '<footer>' + esc(T.hecho) + ' <a href="https://francoia.com" rel="noopener">Franco IA</a></footer>';
+}
+(publico ? paginaPublica() : arrancar()).catch(() => { $app.innerHTML = '<p class="error">' + esc(T.error) + "</p>"; });
 })();
 </script>
 </body>

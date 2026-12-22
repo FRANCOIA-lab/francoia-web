@@ -146,6 +146,8 @@ footer a{color:#86868B}
 
   fetch(API + "info").then((r) => r.json()).then((r) => {
     if (!r.ok) { aviso($("cargando"), r.motivo === "no_disponible" ? L.noDisp : L.noExiste, true); return; }
+    // El negocio usa la página de citas nueva: el cliente va allá (misma información, y agenda por WhatsApp).
+    if (r.pagina === true) { location.replace("/reservar/cita.html?b=" + encodeURIComponent(slug) + (r.idioma === "en" ? "&lang=en" : "")); return; }
     info = r; L = r.idioma === "en" ? T.en : T.es; txt();
     document.documentElement.lang = r.idioma === "en" ? "en" : "es";
     $("titulo").textContent = r.negocio; document.title = L.titulo + r.negocio;
