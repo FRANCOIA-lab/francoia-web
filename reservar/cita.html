@@ -32,6 +32,11 @@ h2{font-size:13px;font-weight:600;color:#5F6368;letter-spacing:.04em;text-transf
 .op b{display:block;font-size:16px;font-weight:600}.op small{display:block;font-size:13px;color:#5F6368}.op span.p{font-weight:600;white-space:nowrap}
 .op[aria-pressed=true]{border:2px solid #0B7A45;background:#F4F8F5}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
+.grupo{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:62px;padding:12px 16px;border:1.5px solid #E3E5E8;border-radius:14px;background:#fff;text-align:left;width:100%}
+.grupo b{display:block;font-size:16px;font-weight:600}.grupo small{display:block;font-size:13px;color:#5F6368}.grupo small.ok{color:#0B7A45;font-weight:600}
+.grupo i{font-style:normal;font-size:18px;color:#5F6368;transition:transform .2s}.grupo[aria-expanded=true]{border-color:#111}.grupo[aria-expanded=true] i{transform:rotate(180deg)}
+.dentro{display:flex;flex-direction:column;gap:8px;padding:2px 0 6px 12px;border-left:3px solid #E3E5E8;margin-left:8px}
+[data-paso]{scroll-margin-top:14px}
 .chip{padding:10px 14px;min-height:44px;border-radius:12px;border:1.5px solid #E3E5E8;background:#fff;font-size:15px}
 .chip[aria-pressed=true]{border:2px solid #0B7A45;background:#F4F8F5;font-weight:600}
 .dias{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
@@ -107,7 +112,7 @@ const T = EN ? {
   cargando: "Loading…", vencido: "This link has expired. Write “Hi” to the business on WhatsApp and you'll get a new one.", abrirWa: "Open WhatsApp", noDisp: "This page isn't available right now.",
   bienvenido: "Welcome!", pideNombre: "To get started, what's your name? We'll remember it next time.", tuNombre: "Your name", ej: "E.g.: Laura", continuar: "Continue", noPerfil: "We don't use your WhatsApp profile name. Only this business sees your name.",
   holaNuevo: (x) => "Hi " + x + "! What would you like to book?", holaVuelve: (x, n) => "Hi " + x + ", great to see you again at " + n + "!",
-  agendar: "Book", mis: "My appointments", info: "Info", servicio: "1 · Choose the service", conQuien: "With whom?", libre: "Whoever is free", dia: "2 · Day and time", otra: "Other", fecha: "date",
+  agendar: "Book", mis: "My appointments", info: "Info", servicio: "1 · Choose the service", opciones: (k) => k + (k === 1 ? " option" : " options"), desde: "from ", conQuien: "With whom?", libre: "Whoever is free", dia: "2 · Day and time", otra: "Other", fecha: "date",
   hoy: "Today", manana: "Tomorrow", dias: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], diasL: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], mesesC: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
   meses: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], sem: ["M", "T", "W", "T", "F", "S", "S"],
   horasDe: (d) => "Free times · " + d, eligeDia: "Choose a day to see free times.", sinHoras: "No free times that day. Choose another day or pick a time on the clock.", cargandoH: "Checking the schedule…",
@@ -125,7 +130,7 @@ const T = EN ? {
   cargando: "Cargando…", vencido: "Este enlace venció. Escríbele «Hola» al negocio por WhatsApp y te llega uno nuevo.", abrirWa: "Abrir WhatsApp", noDisp: "Esta página no está disponible en este momento.",
   bienvenido: "¡Bienvenido!", pideNombre: "Para empezar, ¿cómo te llamas? Así te reconocemos la próxima vez.", tuNombre: "Tu nombre", ej: "Ej.: Laura", continuar: "Continuar", noPerfil: "No usamos el nombre de tu perfil de WhatsApp. Tu nombre solo lo ve este negocio.",
   holaNuevo: (x) => "¡Hola " + x + "! ¿Qué te gustaría agendar?", holaVuelve: (x, n) => "¡Hola " + x + ", qué bueno tenerte de nuevo en " + n + "!",
-  agendar: "Agendar", mis: "Mis citas", info: "Información", servicio: "1 · Elige el servicio", conQuien: "¿Con quién?", libre: "Con quien esté libre", dia: "2 · Día y hora", otra: "Otra", fecha: "fecha",
+  agendar: "Agendar", mis: "Mis citas", info: "Información", servicio: "1 · Elige el servicio", opciones: (k) => k + (k === 1 ? " opción" : " opciones"), desde: "desde ", conQuien: "¿Con quién?", libre: "Con quien esté libre", dia: "2 · Día y hora", otra: "Otra", fecha: "fecha",
   hoy: "Hoy", manana: "Mañana", dias: ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"], diasL: ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"], mesesC: ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"],
   meses: ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"], sem: ["L", "M", "M", "J", "V", "S", "D"],
   horasDe: (d) => "Horas libres · " + d, eligeDia: "Elige un día para ver las horas libres.", sinHoras: "No quedan horas libres ese día. Elige otro día o una hora en el reloj.", cargandoH: "Revisando la agenda…",
@@ -163,7 +168,7 @@ const icono = { atras: '<svg width="20" height="20" viewBox="0 0 24 24" fill="no
   teclado: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>',
   ok: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0B7A45" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>' };
 
-const E = { info: null, nombre: "", citas: [], tardes: new Set(), pant: "agendar", srv: null, pro: "", dia: null, horas: null, sel: null, mover: null, aviso: "", avisoMis: "", hecha: null, cargandoH: false };
+const E = { info: null, nombre: "", citas: [], tardes: new Set(), pant: "agendar", srv: null, pro: "", dia: null, horas: null, sel: null, grupo: null, irA: "", mover: null, aviso: "", avisoMis: "", hecha: null, cargandoH: false };
 const leerHora = (t) => { const m = String(t).toLowerCase().replace(/\s+/g, " ").trim().match(/^(\d{1,2})(?:[:.h ](\d{2}))?\s*(a\.?\s?m\.?|p\.?\s?m\.?|am|pm)?$/); if (!m) return null;
   let h = +m[1]; const mm = m[2] ? +m[2] : 0; if (mm > 59 || h > 23) return null; if (m[3]) { const pm = m[3][0] === "p"; if (h === 12) h = pm ? 12 : 0; else if (pm) h += 12; } else if (h >= 1 && h <= 7) h += 12; return h * 60 + mm; };
 
@@ -200,6 +205,7 @@ function pintar() {
   if (E.pant === "agendar") h += vistaAgendar(); else if (E.pant === "hecha") h += vistaHecha(); else if (E.pant === "mis") h += vistaMis(); else h += vistaInfo();
   h += '<footer>' + esc(T.hecho) + ' <a href="https://francoia.com" rel="noopener">Franco IA</a></footer>';
   $app.innerHTML = h;
+  if (E.irA) { const el = $app.querySelector('[data-paso="' + E.irA + '"]'); E.irA = ""; if (el) requestAnimationFrame(() => el.scrollIntoView({ behavior: "smooth", block: "start" })); }
   $app.querySelectorAll("[data-tab]").forEach((b) => b.onclick = () => { E.pant = b.dataset.tab; E.aviso = ""; E.avisoMis = ""; if (E.pant === "agendar" && E.hecha) { E.hecha = null; } if (E.pant === "mis") refrescar(); pintar(); });
   enlazar();
 }
@@ -208,24 +214,32 @@ const servicio = () => E.info.servicios.find((s) => s.id === E.srv);
 function vistaAgendar() {
   const i = E.info; let h = "";
   if (E.mover) { const c = E.citas.find((x) => x.id === E.mover); if (c) h += '<div class="bien">' + esc(T.cambiando + c.servicio + " · " + Mayus(largo(c.fecha)) + " " + h12(c.min)) + "</div>"; }
-  h += "<h2>" + esc(T.servicio) + '</h2><div class="lista">';
-  const cats = [...new Set(i.servicios.map((s) => s.categoria || ""))];
-  for (const cat of cats) {
-    if (cats.length > 1 && cat) h += '<div class="nota" style="margin:8px 0 0;font-weight:600;color:#111">' + esc(cat) + "</div>";
-    for (const s of i.servicios.filter((x) => (x.categoria || "") === cat)) h += '<button class="op" data-srv="' + esc(s.id) + '" aria-pressed="' + (E.srv === s.id) + '"><span><b>' + esc(s.nombre) + "</b>" + (s.duracion ? "<small>" + s.duracion + " " + T.min + "</small>" : "") + '</span><span class="p">' + esc(s.precio || "") + "</span></button>";
-  }
+  h += '<h2 data-paso="srv">' + esc(T.servicio) + '</h2><div class="lista">';
+  const boton = (s) => '<button class="op" data-srv="' + esc(s.id) + '" aria-pressed="' + (E.srv === s.id) + '"><span><b>' + esc(s.nombre) + "</b>" + (s.duracion ? "<small>" + s.duracion + " " + T.min + "</small>" : "") + '</span><span class="p">' + esc(s.precio || "") + "</span></button>";
+  const grupos = [...new Set(i.servicios.map((s) => s.grupo || ""))];
+  if (grupos.length > 1 && !grupos.includes("") && i.servicios.length > 6) {
+    // Muchos servicios: se muestran por grupos plegables (Cortes, Barba, Combos…) y solo se abre uno a la vez.
+    grupos.forEach((g, k) => {
+      const ss = i.servicios.filter((x) => x.grupo === g), abierto = E.grupo === g, elegido = ss.find((x) => x.id === E.srv);
+      const precios = ss.map((x) => Number(String(x.precio || "").replace(/[^0-9]/g, ""))).filter((x) => x > 0);
+      const min = precios.length ? ss.find((x) => Number(String(x.precio || "").replace(/[^0-9]/g, "")) === Math.min(...precios)).precio : "";
+      h += '<button class="grupo" data-grupo="' + k + '" data-paso="g' + k + '" aria-expanded="' + abierto + '"><span><b>' + esc(g) + "</b>" +
+        (elegido && !abierto ? '<small class="ok">✓ ' + esc(elegido.nombre) + "</small>" : "<small>" + esc(T.opciones(ss.length) + (min ? " · " + T.desde + min : "")) + "</small>") + "</span><i>⌄</i></button>";
+      if (abierto) h += '<div class="dentro">' + ss.map(boton).join("") + "</div>";
+    });
+  } else h += i.servicios.map(boton).join("");
   h += "</div>";
   if (!E.srv) return h;
   const pros = (i.profesionales || []).filter((p) => !p.servicios || !p.servicios.length || p.servicios.includes(E.srv));
-  if (pros.length) h += "<h2>" + esc(T.conQuien) + '</h2><div class="chips"><button class="chip" data-pro="" aria-pressed="' + (!E.pro) + '">' + esc(T.libre) + "</button>" + pros.map((p) => '<button class="chip" data-pro="' + esc(p.id) + '" aria-pressed="' + (E.pro === p.id) + '">' + esc(p.nombre.split(" ")[0]) + "</button>").join("") + "</div>";
-  h += "<h2>" + esc(T.dia) + '</h2><div class="dias">';
+  if (pros.length) h += '<h2 data-paso="pro">' + esc(T.conQuien) + '</h2><div class="chips"><button class="chip" data-pro="" aria-pressed="' + (!E.pro) + '">' + esc(T.libre) + "</button>" + pros.map((p) => '<button class="chip" data-pro="' + esc(p.id) + '" aria-pressed="' + (E.pro === p.id) + '">' + esc(p.nombre.split(" ")[0]) + "</button>").join("") + "</div>";
+  h += '<h2 data-paso="dia">' + esc(T.dia) + '</h2><div class="dias">';
   const hoy = fechaTxt(new Date()), man = fechaTxt(new Date(Date.now() + 86400000));
   const siete = i.dias.slice(0, 7);
   for (const d of siete) { const x = fd(d.fecha); h += '<button class="dia" data-dia="' + d.fecha + '" aria-pressed="' + (E.dia === d.fecha) + '"><span>' + esc(d.fecha === hoy ? T.hoy : d.fecha === man ? T.manana : T.dias[x.getDay()]) + "</span><b>" + x.getDate() + "</b></button>"; }
   const fuera = E.dia && !siete.some((d) => d.fecha === E.dia);
   h += '<button class="dia otra" id="otraFecha" aria-pressed="' + !!fuera + '"><span>' + esc(fuera ? T.dias[fd(E.dia).getDay()] : T.otra) + "</span><b>" + esc(fuera ? String(fd(E.dia).getDate()) : T.fecha) + "</b></button></div>";
   if (E.dia) {
-    h += '<h2 style="text-transform:none;letter-spacing:0;font-size:14px;color:#111">' + esc(T.horasDe(largo(E.dia))) + "</h2>";
+    h += '<h2 data-paso="horas" style="text-transform:none;letter-spacing:0;font-size:14px;color:#111">' + esc(T.horasDe(largo(E.dia))) + "</h2>";
     if (E.cargandoH) h += '<p class="nota">' + esc(T.cargandoH) + "</p>";
     else if (E.horas && E.horas.length) { h += '<div class="horas">' + E.horas.slice(0, 6).map((x) => '<button class="hora" data-min="' + x.min + '" aria-pressed="' + (E.sel === x.min) + '">' + esc(h12(x.min)) + "</button>").join("") + "</div>";
       if (E.sel !== null && !E.horas.slice(0, 6).some((x) => x.min === E.sel)) h += '<div class="bien">' + esc(h12(E.sel)) + "</div>"; }
@@ -244,14 +258,15 @@ async function cargarHoras() {
   E.cargandoH = false; E.horas = r && r.ok ? r.horas : []; pintar();
 }
 function enlazar() {
-  $app.querySelectorAll("[data-srv]").forEach((b) => b.onclick = () => { E.srv = b.dataset.srv; E.sel = null; E.aviso = ""; if (E.dia) cargarHoras(); else pintar(); });
-  $app.querySelectorAll("[data-pro]").forEach((b) => b.onclick = () => { E.pro = b.dataset.pro; E.sel = null; cargarHoras(); });
-  $app.querySelectorAll("[data-dia]").forEach((b) => b.onclick = () => { E.dia = b.dataset.dia; E.sel = null; E.aviso = ""; cargarHoras(); });
+  $app.querySelectorAll("[data-srv]").forEach((b) => b.onclick = () => { E.srv = b.dataset.srv; E.sel = null; E.aviso = ""; E.grupo = null; E.irA = (E.info.profesionales || []).some((p) => !p.servicios || !p.servicios.length || p.servicios.includes(E.srv)) ? "pro" : "dia"; if (E.dia) cargarHoras(); else pintar(); });
+  $app.querySelectorAll("[data-grupo]").forEach((b) => b.onclick = () => { const g = [...new Set(E.info.servicios.map((s) => s.grupo || ""))][Number(b.dataset.grupo)]; E.grupo = E.grupo === g ? null : g; if (E.grupo) E.irA = "g" + b.dataset.grupo; pintar(); });
+  $app.querySelectorAll("[data-pro]").forEach((b) => b.onclick = () => { E.pro = b.dataset.pro; E.sel = null; E.irA = "dia"; if (E.dia) cargarHoras(); else pintar(); });
+  $app.querySelectorAll("[data-dia]").forEach((b) => b.onclick = () => { E.dia = b.dataset.dia; E.sel = null; E.aviso = ""; E.irA = "horas"; cargarHoras(); });
   $app.querySelectorAll("[data-min]").forEach((b) => b.onclick = () => { E.sel = Number(b.dataset.min); E.aviso = ""; pintar(); });
   const of = document.getElementById("otraFecha"); if (of) of.onclick = abrirCalendario;
   const rl = document.getElementById("reloj"); if (rl) rl.onclick = abrirReloj;
   const cf = document.getElementById("confirmar"); if (cf) cf.onclick = confirmar;
-  $app.querySelectorAll("[data-mover]").forEach((b) => b.onclick = () => { const c = E.citas.find((x) => x.id === b.dataset.mover); if (!c) return; E.mover = c.id; E.srv = c.srv || null; E.pro = c.proId || ""; E.dia = null; E.sel = null; E.horas = null; E.pant = "agendar"; pintar(); });
+  $app.querySelectorAll("[data-mover]").forEach((b) => b.onclick = () => { const c = E.citas.find((x) => x.id === b.dataset.mover); if (!c) return; E.mover = c.id; E.srv = c.srv || null; E.grupo = null; E.pro = c.proId || ""; E.dia = null; E.sel = null; E.horas = null; E.pant = "agendar"; pintar(); });
   $app.querySelectorAll("[data-tarde]").forEach((b) => b.onclick = () => hojaConfirmar(T.tardeT, T.tardeX(E.info.negocio), T.tardeB, "#0B7A45", async () => { const r = await pedir("tarde", { id: b.dataset.tarde }); if (!r.ok) return manejar(r, "mis"); E.tardes.add(b.dataset.tarde); E.avisoMis = T.tardeOk; pintar(); }));
   $app.querySelectorAll("[data-cancelar]").forEach((b) => b.onclick = () => { const c = E.citas.find((x) => x.id === b.dataset.cancelar); hojaConfirmar(T.cancT, T.cancX(c.servicio + ", " + largo(c.fecha) + T.a + h12(c.min)), T.cancB, "#B3261E", async () => { const r = await pedir("cancelar", { id: c.id }); if (!r.ok) return manejar(r, "mis"); E.citas = E.citas.filter((x) => x.id !== c.id); E.avisoMis = T.cancOk; pintar(); }); });
   $app.querySelectorAll("[data-hablar]").forEach((b) => b.onclick = async () => { b.disabled = true; const r = await pedir("hablar", {}); if (r.motivo === "acceso") return vencido(E.info); E.avisoMis = r.ok ? T.hablarOk : T.error; if (E.pant === "info") E.avisoInfo = E.avisoMis; pintar(); });
@@ -314,7 +329,7 @@ function abrirCalendario() {
     document.getElementById("ant").onclick = () => { if (!min) { m--; if (m < 0) { m = 11; y--; } pinta(); } };
     document.getElementById("sig").onclick = () => { if (y * 12 + m < new Date().getFullYear() * 12 + new Date().getMonth() + 12) { m++; if (m > 11) { m = 0; y++; } pinta(); } };
     document.getElementById("cc").onclick = () => { $capa.innerHTML = ""; };
-    document.getElementById("ca").onclick = () => { $capa.innerHTML = ""; if (elegido) { E.dia = elegido; E.sel = null; E.aviso = ""; cargarHoras(); } };
+    document.getElementById("ca").onclick = () => { $capa.innerHTML = ""; if (elegido) { E.dia = elegido; E.sel = null; E.aviso = ""; E.irA = "horas"; cargarHoras(); } };
   };
   pinta();
 }
