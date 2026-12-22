@@ -40,7 +40,7 @@ h2{font-size:13px;font-weight:600;color:#5F6368;letter-spacing:.04em;text-transf
 .op[aria-pressed=true]{border:2px solid #0B7A45;background:#F4F8F5}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .grupo{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:62px;padding:12px 16px;border:1.5px solid #E3E5E8;border-radius:14px;background:#fff;text-align:left;width:100%}
-.grupo b{display:block;font-size:16px;font-weight:600}.grupo small{display:block;font-size:13px;color:#5F6368}.grupo small.ok{color:#0B7A45;font-weight:600}
+.grupo b{display:block;font-size:16px;font-weight:600}.grupo small{display:block;font-size:13px;color:#5F6368}.grupo small.si{color:#0B7A45;font-weight:600}
 .grupo i{font-style:normal;font-size:18px;color:#5F6368;transition:transform .2s}.grupo[aria-expanded=true]{border-color:#111}.grupo[aria-expanded=true] i{transform:rotate(180deg)}
 .dentro{display:flex;flex-direction:column;gap:8px;padding:2px 0 6px 12px;border-left:3px solid #E3E5E8;margin-left:8px}
 [data-paso]{scroll-margin-top:14px}
@@ -58,6 +58,14 @@ h2{font-size:13px;font-weight:600;color:#5F6368;letter-spacing:.04em;text-transf
 .nota{font-size:14px;color:#5F6368;margin-top:8px}
 .error{margin-top:12px;padding:12px 14px;border-radius:12px;background:#FCEEEE;color:#8C1D18;font-size:14px}
 .bien{margin-top:12px;padding:12px 14px;border-radius:12px;background:#E7F3EC;color:#0B5A33;font-size:14px}
+.sel{border:1.5px solid #0B7A45;border-radius:16px;padding:4px 14px;margin-top:14px;scroll-margin-top:12px}
+.sel .f{display:flex;align-items:center;gap:10px;min-height:52px;border-bottom:1px solid #E3E5E8}
+.sel .f:last-child{border-bottom:0}
+.sel .f>span{flex:1;min-width:0}.sel .f b{display:block;font-size:15px}.sel .f small{color:#5F6368;font-size:13px}
+.sel .f i{font-style:normal;font-weight:600;font-size:15px;white-space:nowrap}
+.sel .x{width:44px;height:44px;margin-right:-10px;border:0;border-radius:50%;background:transparent;color:#5F6368;font-size:18px}
+.mas{width:100%;min-height:48px;border:1.5px dashed #0B7A45;border-radius:14px;background:#fff;color:#0B7A45;font-weight:600;font-size:15px;margin-top:10px}
+.op:disabled{opacity:.45;cursor:default}
 .pie{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #eee;padding:12px 20px calc(16px + env(safe-area-inset-bottom))}
 .pie>div{max-width:480px;margin:0 auto}
 .resumen{font-size:14px;color:#3C4043;margin-bottom:8px}
@@ -128,14 +136,14 @@ const T = EN ? {
   noEntendi: "I didn't understand the time. Type it like this: 10:15 or 4 pm.", ocupada: "That time isn't available. Please choose another time.", primeroDia: "First choose the day.", cerradoDia: "The business is closed that day.",
   resumenVacio: "Choose day and time to continue.", confirmar: "Confirm appointment", confirmarCambio: "Confirm change", cambiando: "Changing: ", aNombre: " · booked under ",
   listo: (x) => "All set, " + x + "!", listoCambio: (x) => "All set, " + x + "! Appointment changed", agregarCal: "Add to my calendar", comoLlegar: "Get directions", verMis: "See my appointments", waConf: "You'll also get the confirmation on WhatsApp.",
-  sinCitas: "You have no upcoming appointments. Tap “Book” to get one.", cambiar: "Change", vtarde: "Running late", cancelarC: "Cancel", avisadoTarde: "Notified: you'll be up to 5 minutes late.",
-  tardeT: "Running a few minutes late", tardeX: (n) => "We'll let " + n + " know you'll be up to 5 minutes late. After 5 minutes, the business may give your slot to someone else; if you'll be later, better change the time.", tardeB: "Let them know (up to 5 min)",
+  sinCitas: "You have no upcoming appointments. Tap “Book” to get one.", cambiar: "Change", vtarde: "Running late", cancelarC: "Cancel", avisadoTarde: (m) => "Notified: you'll be up to " + m + " minutes late.",
+  tardeT: "Running a few minutes late", tardeX: (n, m) => "We'll let " + n + " know you'll be up to " + m + " minutes late. After " + m + " minutes, the business may give your slot to someone else; if you'll be later, better change the time.", tardeB: (m) => "Let them know: " + m + " min",
   tardeOk: "Done, the business can already see it.", cancT: "Cancel your appointment?", cancX: (c) => c.replace(/\.$/, "") + ". The time will be freed for someone else.", cancB: "Yes, cancel", cancOk: "Your appointment was cancelled.", volver: "Back",
   prueba: "🧪 Test mode: this is exactly what your customers see, but nothing is saved in your calendar or sent on WhatsApp.", pruebaMis: "In test mode appointments aren't saved, so this list is empty. Your customers will see theirs here, with buttons to change or cancel them.", pruebaVolver: "Close this tab to go back to the test chat: the confirmation is waiting for you there.",
   ayuda: "How does it work? Watch the video", hablar: "Talk to someone", hablarOk: "Done, we've let the business know. They'll message you on WhatsApp.", direccion: "Address", horario: "Prices: each service in “Book” shows its price and duration.",
   ocupadoTarde: "Someone just took that time. Please choose another.", maximo: (m) => "You already have " + m + " upcoming appointments. Change or cancel one to book another.", error: "Something went wrong. Please try again.", ajustada: "The business adjusted this appointment; ask them directly to change it.",
   hecho: "Created with", min: "min", a: " at ", minutos: "minutes", enPunto: "o'clock",
-  otraVez: "Again?", otraVezX: (s, p) => s + (p ? " with " + p : "") + " · tap and pick the soonest time", pronto: "⚡ As soon as possible", buscandoP: "Looking for the soonest time…", sinPronto: "No free times in the next 2 weeks. Pick a date on the calendar.",
+  otroSrv: "＋ Add another service", eligeOtro: "Choose the other service", noAgregar: "Leave it like this", total: "Total", quitar: "Remove", valTotal: "price after assessment", noJuntos: "no one does it together with the others", otraVez: "Again?", otraVezX: (s, p) => s + (p ? " with " + p : "") + " · tap and pick the soonest time", pronto: "⚡ As soon as possible", buscandoP: "Looking for the soonest time…", sinPronto: "No free times in the next 2 weeks. Pick a date on the calendar.",
   donde: "Where?", enLocal: "🏪 At the shop", aDomicilio: "🏠 Home visit", tuDir: "Your address", tuMuni: "City or town", tuRef: "Details (optional)", ejDir: "E.g.: 123 Main St", ejMuni: "E.g.: Austin", ejRef: "E.g.: Gate code, apt 302",
   vamos: (z) => "We go to: " + z + ".", costoDom: (pro, desde) => "The home-visit fee is agreed with " + (pro || "the professional") + (desde ? " (from " + desde + ")" : "") + ".", domMover: "Home visit at the same address: ",
   faltaDir: "Write your address and your city so we can get there.", noDom: "That service isn't offered as a home visit.", infoDom: (z) => "🏠 We also do home visits" + (z ? " in " + z : "") + ".",
@@ -154,14 +162,14 @@ const T = EN ? {
   noEntendi: "No entendí la hora. Escríbela así: 10:15 o 4 pm.", ocupada: "Esa hora no se encuentra disponible. Elige otra hora, por favor.", primeroDia: "Primero elige el día.", cerradoDia: "Ese día el negocio no atiende.",
   resumenVacio: "Elige día y hora para continuar.", confirmar: "Confirmar cita", confirmarCambio: "Confirmar cambio", cambiando: "Cambiando: ", aNombre: " · a nombre de ",
   listo: (x) => "¡Listo, " + x + "!", listoCambio: (x) => "¡Listo, " + x + "! Cita cambiada", agregarCal: "Agregar a mi calendario", comoLlegar: "Cómo llegar", verMis: "Ver mis citas", waConf: "También te llega la confirmación por WhatsApp.",
-  sinCitas: "No tienes citas próximas. Toca «Agendar» para pedir una.", cambiar: "Cambiar", vtarde: "Voy tarde", cancelarC: "Cancelar", avisadoTarde: "Avisado: llegas hasta 5 minutos tarde.",
-  tardeT: "Voy unos minutos tarde", tardeX: (n) => "Le avisamos a " + n + " que llegas hasta 5 minutos tarde. Pasados los 5 minutos, el negocio podría darle tu turno a otra persona; si vas a tardar más, mejor cambia la hora.", tardeB: "Avisar (hasta 5 min)",
+  sinCitas: "No tienes citas próximas. Toca «Agendar» para pedir una.", cambiar: "Cambiar", vtarde: "Voy tarde", cancelarC: "Cancelar", avisadoTarde: (m) => "Avisado: llegas hasta " + m + " minutos tarde.",
+  tardeT: "Voy unos minutos tarde", tardeX: (n, m) => "Le avisamos a " + n + " que llegas hasta " + m + " minutos tarde. Pasados los " + m + " minutos, el negocio podría darle tu turno a otra persona; si vas a tardar más, mejor cambia la hora.", tardeB: (m) => "Avisar: " + m + " min",
   tardeOk: "Listo, el negocio ya lo ve.", cancT: "¿Cancelar tu cita?", cancX: (c) => c.replace(/\.$/, "") + ". La hora queda libre para otra persona.", cancB: "Sí, cancelar", cancOk: "Tu cita quedó cancelada.", volver: "Volver",
   prueba: "🧪 Modo prueba: esto es lo mismo que ven tus clientes, pero nada se guarda en tu calendario ni se envía por WhatsApp.", pruebaMis: "En la prueba las citas no se guardan, por eso esta lista está vacía. Tus clientes verán aquí las suyas, con botones para cambiarlas o cancelarlas.", pruebaVolver: "Cierra esta pestaña para volver al chat de prueba: ahí te espera la confirmación.",
   ayuda: "¿Cómo funciona? Mira el video", hablar: "Hablar con alguien", hablarOk: "Listo, ya le avisamos al negocio. Te escriben por WhatsApp.", direccion: "Dirección", horario: "Precios: en «Agendar» cada servicio muestra su valor y duración.",
   ocupadoTarde: "Alguien acaba de tomar esa hora. Elige otra, por favor.", maximo: (m) => "Ya tienes " + m + " citas próximas. Cambia o cancela alguna para agendar otra.", error: "Algo falló. Intenta de nuevo, por favor.", ajustada: "El negocio ajustó esta cita; para cambiarla, escríbele directamente.",
   hecho: "Creado con", min: "min", a: " a las ", minutos: "minutos", enPunto: "en punto",
-  otraVez: "¿Otra vez?", otraVezX: (s, p) => s + (p ? " con " + p : "") + " · toca y te buscamos la hora más pronta", pronto: "⚡ Lo más pronto posible", buscandoP: "Buscando la hora más pronta…", sinPronto: "No hay horas libres en las próximas 2 semanas. Elige una fecha en el calendario.",
+  otroSrv: "＋ Agregar otro servicio", eligeOtro: "Elige el otro servicio", noAgregar: "Dejarlo así", total: "Total", quitar: "Quitar", valTotal: "según valoración", noJuntos: "nadie lo hace junto con los otros", otraVez: "¿Otra vez?", otraVezX: (s, p) => s + (p ? " con " + p : "") + " · toca y te buscamos la hora más pronta", pronto: "⚡ Lo más pronto posible", buscandoP: "Buscando la hora más pronta…", sinPronto: "No hay horas libres en las próximas 2 semanas. Elige una fecha en el calendario.",
   donde: "¿Dónde?", enLocal: "🏪 En el local", aDomicilio: "🏠 A domicilio", tuDir: "Tu dirección", tuMuni: "Municipio o ciudad", tuRef: "Referencias (opcional)", ejDir: "Ej.: Carrera 52 #59-398", ejMuni: "Ej.: Guarne", ejRef: "Ej.: Portería, apto 302",
   vamos: (z) => "Vamos a: " + z + ".", costoDom: (pro, desde) => "El valor del domicilio lo acuerdas con " + (pro || "el profesional") + (desde ? " (desde " + desde + ")" : "") + ".", domMover: "Domicilio en la misma dirección: ",
   faltaDir: "Escribe tu dirección y tu municipio para poder llegar.", noDom: "Ese servicio no se hace a domicilio.", infoDom: (z) => "🏠 También atendemos a domicilio" + (z ? " en " + z : "") + ".",
@@ -194,7 +202,7 @@ const icono = { atras: '<svg width="20" height="20" viewBox="0 0 24 24" fill="no
   teclado: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>',
   ok: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0B7A45" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>' };
 
-const E = { info: null, nombre: "", citas: [], tardes: new Set(), pant: "agendar", srv: null, pro: "", dia: null, horas: null, sel: null, grupo: null, irA: "", ultima: null, buscando: false, dom: false, domDir: "", domMuni: "", domRef: "", moverDom: null, mover: null, aviso: "", avisoMis: "", hecha: null, cargandoH: false };
+const E = { info: null, nombre: "", citas: [], tardes: new Set(), pant: "agendar", srv: null, agrega: false, pro: "", dia: null, horas: null, sel: null, grupo: null, irA: "", ultima: null, buscando: false, dom: false, domDir: "", domMuni: "", domRef: "", moverDom: null, mover: null, aviso: "", avisoMis: "", hecha: null, cargandoH: false };
 const leerHora = (t) => { const m = String(t).toLowerCase().replace(/\s+/g, " ").trim().match(/^(\d{1,2})(?:[:.h ](\d{2}))?\s*(a\.?\s?m\.?|p\.?\s?m\.?|am|pm)?$/); if (!m) return null;
   let h = +m[1]; const mm = m[2] ? +m[2] : 0; if (mm > 59 || h > 23) return null; if (m[3]) { const pm = m[3][0] === "p"; if (h === 12) h = pm ? 12 : 0; else if (pm) h += 12; } else if (h >= 1 && h <= 7) h += 12; return h * 60 + mm; };
 
@@ -236,29 +244,54 @@ function pintar() {
   enlazar();
 }
 async function refrescar() { const yo = await pedir("yo"); if (yo.motivo === "acceso") return vencido(E.info); if (yo.ok) { E.citas = yo.citas || []; E.tardes = new Set(yo.tarde || []); E.ultima = yo.ultima || null; if (E.pant === "mis") pintar(); } }
-const servicio = () => E.info.servicios.find((s) => s.id === E.srv);
+// Una cita puede llevar varios servicios: E.srv es «corte» o «corte+cejas». Duración y precio se suman.
+const MAX_SRV = 4;
+const partesSrv = (id) => { const l = E.info.servicios, uno = l.find((s) => s.id === id); return uno ? [uno] : String(id || "").split("+").map((x) => l.find((s) => s.id === x)); };
+const numP = (p) => { let t = String(p || "").replace(/[^\d.,]/g, ""); const d = /^\$?\d{1,3}(\.\d{3})+$/.test(t) ? null : t.match(/[.,](\d{1,2})$/); if (d) t = t.slice(0, -d[0].length); return Number(t.replace(/[.,]/g, "") + (d ? "." + d[1] : "")) || 0; };
+function sumaP(ps) {
+  if (ps.some((p) => !(numP(p) > 0))) return "";
+  const t = ps.reduce((a, p) => a + numP(p), 0), m = String(ps[0]).replace(/desde|from/ig, "").trim(), sim = (m.match(/^[^\d]*/) || [""])[0], coma = ps.some((p) => /\d,\d{3}/.test(p)), dec = Math.round(t * 100) % 100 !== 0;
+  const n = coma ? t.toLocaleString("en-US", { minimumFractionDigits: dec ? 2 : 0, maximumFractionDigits: 2 }) : String(dec ? t.toFixed(2).replace(".", ps.some((p) => /\.\d{3}/.test(p)) ? "," : ".") : t).replace(/\B(?=(\d{3})+(?!\d))/g, ps.some((p) => /\.\d{3}/.test(p)) || t < 1000 ? "." : "");
+  return (ps.some((p) => /desde|from/i.test(p)) ? T.desde : "") + sim + n;
+}
+const servicioId = (id) => { const p = partesSrv(id); if (!id || p.some((x) => !x)) return undefined; if (p.length === 1) return p[0];
+  return { id, nombre: p.map((x) => x.nombre).join(" + "), duracion: p.reduce((a, x) => a + (x.duracion || 0), 0), precio: sumaP(p.map((x) => x.precio)), partes: p }; };
+const servicio = () => servicioId(E.srv);
+const hace = (p, id) => !p.servicios || !p.servicios.length || partesSrv(id).every((s) => s && p.servicios.includes(s.id));
+// ¿Se puede sumar este servicio a los elegidos? En equipos, una misma persona debe hacerlos todos.
+const sumable = (id) => { const pros = E.info.profesionales || [], j = E.srv + "+" + id, s = servicioId(j); return !partesSrv(E.srv).some((x) => x.id === id) && s && s.duracion <= 600 && (!pros.length || pros.some((p) => hace(p, j))); };
+const domDe = (id) => !!(id && E.info.domicilio && partesSrv(id).every((s) => s && E.info.domicilio.servicios.includes(s.id)));
 function vistaAgendar() {
   const i = E.info; let h = "";
   if (E.mover) { const c = E.citas.find((x) => x.id === E.mover); if (c) h += '<div class="bien">' + esc(T.cambiando + c.servicio + " · " + Mayus(largo(c.fecha)) + " " + h12(c.min)) + "</div>"; }
-  const u = E.ultima, uS = u && !E.mover && !E.srv && i.servicios.find((x) => x.id === u.srv);
+  const u = E.ultima, uS = u && !E.mover && !E.srv && servicioId(u.srv);
   if (uS) h += '<button class="otravez" id="otraVez"><span class="ic">🔁</span><span><b>' + esc(T.otraVez) + "</b><small>" + esc(T.otraVezX(uS.nombre, u.proNombre)) + "</small></span></button>";
-  h += '<h2 data-paso="srv">' + esc(T.servicio) + '</h2><div class="lista">';
-  const boton = (s) => '<button class="op" data-srv="' + esc(s.id) + '" aria-pressed="' + (E.srv === s.id) + '"><span><b>' + esc(s.nombre) + "</b>" + (s.duracion ? "<small>" + s.duracion + " " + T.min + "</small>" : "") + '</span><span class="p">' + esc(s.precio || "") + "</span></button>";
+  h += '<h2 data-paso="srv">' + esc(E.agrega ? T.eligeOtro : T.servicio) + '</h2><div class="lista">';
+  const marcado = (s) => !!E.srv && partesSrv(E.srv).some((x) => x && x.id === s.id);
+  const boton = (s) => '<button class="op" data-srv="' + esc(s.id) + '" aria-pressed="' + marcado(s) + '"' + (E.agrega && !marcado(s) && !sumable(s.id) ? " disabled" : "") + '><span><b>' + esc(s.nombre) + "</b>" + (s.duracion ? "<small>" + s.duracion + " " + T.min + (E.agrega && !marcado(s) && !sumable(s.id) ? " · " + esc(T.noJuntos) : "") + "</small>" : "") + '</span><span class="p">' + esc(s.precio || "") + "</span></button>";
   const grupos = [...new Set(i.servicios.map((s) => s.grupo || ""))];
   if (grupos.length > 1 && !grupos.includes("") && i.servicios.length > 6) {
     // Muchos servicios: se muestran por grupos plegables (Cortes, Barba, Combos…) y solo se abre uno a la vez.
     grupos.forEach((g, k) => {
-      const ss = i.servicios.filter((x) => x.grupo === g), abierto = E.grupo === g, elegido = ss.find((x) => x.id === E.srv);
+      const ss = i.servicios.filter((x) => x.grupo === g), abierto = E.grupo === g, elegidos = ss.filter(marcado), elegido = elegidos[0];
       const precios = ss.map((x) => Number(String(x.precio || "").replace(/[^0-9]/g, ""))).filter((x) => x > 0);
       const min = precios.length ? ss.find((x) => Number(String(x.precio || "").replace(/[^0-9]/g, "")) === Math.min(...precios)).precio : "";
       h += '<button class="grupo" data-grupo="' + k + '" data-paso="g' + k + '" aria-expanded="' + abierto + '"><span><b>' + esc(g) + "</b>" +
-        (elegido && !abierto ? '<small class="ok">✓ ' + esc(elegido.nombre) + "</small>" : "<small>" + esc(T.opciones(ss.length) + (min ? " · " + T.desde + min : "")) + "</small>") + "</span><i>⌄</i></button>";
+        (elegido && !abierto ? '<small class="si">✓ ' + esc(elegidos.map((x) => x.nombre).join(", ")) + "</small>" : "<small>" + esc(T.opciones(ss.length) + (min ? " · " + T.desde + min : "")) + "</small>") + "</span><i>⌄</i></button>";
       if (abierto) h += '<div class="dentro">' + ss.map(boton).join("") + "</div>";
     });
   } else h += i.servicios.map(boton).join("");
   h += "</div>";
   if (!E.srv) return h;
-  const domOk = !!(i.domicilio && i.domicilio.servicios.includes(E.srv));
+  // Lo elegido, con su total, y «Agregar otro servicio» (solo si el asistente ya lo permite y hay otro que se pueda sumar).
+  if (E.agrega) return h + '<button class="btn2" id="dejarAsi">' + esc(T.noAgregar) + "</button>";
+  const ps = partesSrv(E.srv), tot = servicio();
+  if (i.varios && tot && i.servicios.length > 1) {
+    h += '<div class="sel" data-paso="elegidos">' + ps.map((s) => '<div class="f"><span><b>' + esc(s.nombre) + "</b><small>" + s.duracion + " " + T.min + "</small></span><i>" + esc(s.precio || "") + "</i>" + (ps.length > 1 ? '<button class="x" data-quitar="' + esc(s.id) + '" aria-label="' + esc(T.quitar + " " + s.nombre) + '">✕</button>' : "") + "</div>").join("") +
+      (ps.length > 1 ? '<div class="f" id="total"><span><b>' + esc(T.total) + "</b><small>" + tot.duracion + " " + T.min + "</small></span><i>" + esc(tot.precio || T.valTotal) + "</i></div>" : "") + "</div>";
+    if (ps.length < MAX_SRV && i.servicios.some((s) => sumable(s.id))) h += '<button class="mas" id="otroSrv">' + esc(T.otroSrv) + "</button>";
+  }
+  const domOk = domDe(E.srv);
   if (!domOk) E.dom = false;
   if (domOk && !E.moverDom) {
     h += '<h2 data-paso="donde">' + esc(T.donde) + '</h2><div class="chips"><button class="chip" data-dom="0" aria-pressed="' + !E.dom + '">' + esc(T.enLocal) + '</button><button class="chip" data-dom="1" aria-pressed="' + E.dom + '">' + esc(T.aDomicilio) + "</button></div>";
@@ -270,7 +303,7 @@ function vistaAgendar() {
         '<p class="nota">' + esc((i.domicilio.zona ? T.vamos(i.domicilio.zona) + " " : "") + T.costoDom(proN, i.domicilio.desde)) + "</p>";
     }
   } else if (E.moverDom) h += '<div class="bien">' + esc(T.domMover + E.moverDom.lugar) + "</div>";
-  const pros = (i.profesionales || []).filter((p) => (!p.servicios || !p.servicios.length || p.servicios.includes(E.srv)) && (!E.dom || i.domicilio.pros.includes(p.id)));
+  const pros = (i.profesionales || []).filter((p) => hace(p, E.srv) && (!E.dom || i.domicilio.pros.includes(p.id)));
   if (E.pro && !pros.some((p) => p.id === E.pro)) E.pro = "";
   if (pros.length) h += '<h2 data-paso="pro">' + esc(T.conQuien) + '</h2><div class="chips"><button class="chip" data-pro="" aria-pressed="' + (!E.pro) + '">' + esc(T.libre) + "</button>" + pros.map((p) => '<button class="chip" data-pro="' + esc(p.id) + '" aria-pressed="' + (E.pro === p.id) + '">' + esc(p.nombre.split(" ")[0]) + "</button>").join("") + "</div>";
   h += '<h2 data-paso="dia">' + esc(T.dia) + '</h2><button class="pronto" id="pronto"' + (E.buscando ? " disabled" : "") + ">" + esc(E.buscando ? T.buscandoP : T.pronto) + '</button><div class="dias">';
@@ -310,21 +343,28 @@ async function cargarHoras() {
   E.cargandoH = false; E.horas = r && r.ok ? r.horas : []; pintar();
 }
 function enlazar() {
-  $app.querySelectorAll("[data-srv]").forEach((b) => b.onclick = () => { E.srv = b.dataset.srv; E.sel = null; E.aviso = ""; E.grupo = null; if (!E.moverDom) E.dom = false;
-    E.irA = E.info.domicilio && E.info.domicilio.servicios.includes(E.srv) && !E.moverDom ? "donde" : (E.info.profesionales || []).some((p) => !p.servicios || !p.servicios.length || p.servicios.includes(E.srv)) ? "pro" : "dia"; if (E.dia) cargarHoras(); else pintar(); });
+  const cambioSrv = (id) => { E.srv = id; E.agrega = false; E.sel = null; E.aviso = ""; E.grupo = null; if (!E.moverDom) E.dom = false;
+    const mas = E.info.varios && E.info.servicios.length > 1;
+    E.irA = mas ? "elegidos" : domDe(id) && !E.moverDom ? "donde" : (E.info.profesionales || []).some((p) => hace(p, id)) ? "pro" : "dia"; if (E.dia) cargarHoras(); else pintar(); };
+  $app.querySelectorAll("[data-srv]").forEach((b) => b.onclick = () => { const id = b.dataset.srv;
+    if (!E.agrega) return cambioSrv(id);
+    if (sumable(id)) cambioSrv(E.srv + "+" + id); });
+  $app.querySelectorAll("[data-quitar]").forEach((b) => b.onclick = () => cambioSrv(partesSrv(E.srv).map((x) => x.id).filter((x) => x !== b.dataset.quitar).join("+")));
+  const os = document.getElementById("otroSrv"); if (os) os.onclick = () => { E.agrega = true; E.grupo = null; E.irA = "srv"; pintar(); };
+  const da = document.getElementById("dejarAsi"); if (da) da.onclick = () => { E.agrega = false; E.grupo = null; E.irA = "elegidos"; pintar(); };
   $app.querySelectorAll("[data-grupo]").forEach((b) => b.onclick = () => { const g = [...new Set(E.info.servicios.map((s) => s.grupo || ""))][Number(b.dataset.grupo)]; E.grupo = E.grupo === g ? null : g; if (E.grupo) E.irA = "g" + b.dataset.grupo; pintar(); });
   $app.querySelectorAll("[data-pro]").forEach((b) => b.onclick = () => { E.pro = b.dataset.pro; E.sel = null; E.irA = "dia"; if (E.dia) cargarHoras(); else pintar(); });
   $app.querySelectorAll("[data-dia]").forEach((b) => b.onclick = () => { E.dia = b.dataset.dia; E.sel = null; E.aviso = ""; E.irA = "horas"; cargarHoras(); });
   $app.querySelectorAll("[data-min]").forEach((b) => b.onclick = () => { E.sel = Number(b.dataset.min); E.aviso = ""; pintar(); });
   const of = document.getElementById("otraFecha"); if (of) of.onclick = abrirCalendario;
-  const ov = document.getElementById("otraVez"); if (ov) ov.onclick = () => { E.srv = E.ultima.srv; E.pro = E.ultima.pro || ""; E.grupo = null; E.sel = null; E.aviso = ""; buscarPronto(); };
+  const ov = document.getElementById("otraVez"); if (ov) ov.onclick = () => { E.agrega = false; E.srv = E.ultima.srv; E.pro = E.ultima.pro || ""; E.grupo = null; E.sel = null; E.aviso = ""; buscarPronto(); };
   const pr = document.getElementById("pronto"); if (pr) pr.onclick = buscarPronto;
   $app.querySelectorAll("[data-dom]").forEach((b) => b.onclick = () => { E.dom = b.dataset.dom === "1"; E.sel = null; E.aviso = ""; E.irA = E.dom ? "donde" : "dia"; if (E.dia) cargarHoras(); else pintar(); });
   [["dDir", "domDir"], ["dMuni", "domMuni"], ["dRef", "domRef"]].forEach(([id, k]) => { const x = document.getElementById(id); if (x) x.oninput = () => { E[k] = x.value; }; });
   const rl = document.getElementById("reloj"); if (rl) rl.onclick = abrirReloj;
   const cf = document.getElementById("confirmar"); if (cf) cf.onclick = confirmar;
-  $app.querySelectorAll("[data-mover]").forEach((b) => b.onclick = () => { const c = E.citas.find((x) => x.id === b.dataset.mover); if (!c) return; E.mover = c.id; E.srv = c.srv || null; E.grupo = null; E.pro = c.proId || ""; E.moverDom = c.dom || null; E.dom = !!c.dom; E.dia = null; E.sel = null; E.horas = null; E.pant = "agendar"; pintar(); });
-  $app.querySelectorAll("[data-tarde]").forEach((b) => b.onclick = () => hojaConfirmar(T.tardeT, T.tardeX(E.info.negocio), T.tardeB, "#0B7A45", async () => { const r = await pedir("tarde", { id: b.dataset.tarde }); if (!r.ok) return manejar(r, "mis"); E.tardes.add(b.dataset.tarde); E.avisoMis = T.tardeOk; pintar(); }));
+  $app.querySelectorAll("[data-mover]").forEach((b) => b.onclick = () => { const c = E.citas.find((x) => x.id === b.dataset.mover); if (!c) return; E.mover = c.id; E.agrega = false; E.srv = servicioId(c.srv) ? c.srv : null; E.grupo = null; E.pro = c.proId || ""; E.moverDom = c.dom || null; E.dom = !!c.dom; E.dia = null; E.sel = null; E.horas = null; E.pant = "agendar"; pintar(); });
+  $app.querySelectorAll("[data-tarde]").forEach((b) => b.onclick = () => hojaTarde(b.dataset.tarde));
   $app.querySelectorAll("[data-cancelar]").forEach((b) => b.onclick = () => { const c = E.citas.find((x) => x.id === b.dataset.cancelar); hojaConfirmar(T.cancT, T.cancX(c.servicio + ", " + largo(c.fecha) + T.a + h12(c.min)), T.cancB, "#B3261E", async () => { const r = await pedir("cancelar", { id: c.id }); if (!r.ok) return manejar(r, "mis"); E.citas = E.citas.filter((x) => x.id !== c.id); E.avisoMis = T.cancOk; pintar(); }); });
   $app.querySelectorAll("[data-hablar]").forEach((b) => b.onclick = async () => { b.disabled = true; const r = await pedir("hablar", {}); if (r.motivo === "acceso") return vencido(E.info); E.avisoMis = r.ok ? T.hablarOk : T.error; if (E.pant === "info") E.avisoInfo = E.avisoMis; pintar(); });
   const vm = document.getElementById("verMis"); if (vm) vm.onclick = () => { E.pant = "mis"; E.hecha = null; refrescar(); pintar(); };
@@ -351,7 +391,7 @@ function vistaHecha() {
 }
 // Enlace «Agregar a Google Calendar» con la hora del negocio (su zona horaria), sin descargar archivos.
 function enlaceGoogle(c) {
-  const s = E.info.servicios.find((x) => x.nombre === c.servicio), dur = (s && s.duracion) || 30;
+  const s = E.info.servicios.find((x) => x.nombre === c.servicio), dur = c.dur || (s && s.duracion) || 30;
   const f = (min) => { const d = new Date(Date.UTC(+c.fecha.slice(0, 4), +c.fecha.slice(5, 7) - 1, +c.fecha.slice(8, 10)) + min * 60000); return d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate()) + "T" + pad(d.getUTCHours()) + pad(d.getUTCMinutes()) + "00"; };
   return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(c.servicio + " — " + E.info.negocio) + "&dates=" + f(c.min) + "/" + f(c.min + dur) +
     (E.info.tz ? "&ctz=" + encodeURIComponent(E.info.tz) : "") + (c.direccion ? "&location=" + encodeURIComponent(c.direccion) : "") + "&details=" + encodeURIComponent(c.servicio + (c.pro ? " · " + c.pro : ""));
@@ -360,14 +400,14 @@ const volverWa = () => E.prueba ? '<p class="nota centro">' + esc(T.pruebaVolver
 // Enlace real (no un archivo creado en la página): el navegador interno de WhatsApp sí lo puede pasar a la app de calendario.
 const ANDROID = /Android/i.test(navigator.userAgent), INTERNO = /; wv\)/.test(navigator.userAgent) || ((navigator.userAgentData && navigator.userAgentData.brands) || []).some((b) => /WebView/i.test(b.brand));
 function enlaceCal(c) {
-  const s = E.info.servicios.find((x) => x.nombre === c.servicio), q = { f: c.fecha, m: c.min, d: (s && s.duracion) || 30, t: c.servicio + " — " + E.info.negocio, l: c.direccion || "", x: c.servicio + (c.pro ? " · " + c.pro : ""), z: E.info.tz || "", ...(INTERNO ? { w: 1 } : {}) };
+  const s = E.info.servicios.find((x) => x.nombre === c.servicio), q = { f: c.fecha, m: c.min, d: c.dur || (s && s.duracion) || 30, t: c.servicio + " — " + E.info.negocio, l: c.direccion || "", x: c.servicio + (c.pro ? " · " + c.pro : ""), z: E.info.tz || "", ...(INTERNO ? { w: 1 } : {}) };
   return API.split("/functions/v1/")[0] + "/functions/v1/calendario?" + new URLSearchParams(q);
 }
 function vistaMis() {
   let h = "";
   if (!E.citas.length) h += '<p class="nota" style="font-size:15px">' + esc(E.prueba ? T.pruebaMis : T.sinCitas) + "</p>";
   const lim = Number(E.info.limite || 0), cerca = (c) => lim > 0 && new Date(c.fecha + "T" + pad(Math.floor(c.min / 60)) + ":" + pad(c.min % 60) + ":00").getTime() - Date.now() < lim * 3600000;
-  for (const c of E.citas) h += '<div class="cita"><b>' + esc(Mayus(largo(c.fecha)) + " · " + h12(c.min)) + "</b><small>" + esc(c.servicio + (c.pro ? " · " + c.pro : "")) + "</small>" + (c.dom ? "<small>🏠 " + esc(c.dom.lugar) + "</small>" : "") + (E.tardes.has(c.id) ? '<div class="tarde">' + esc(T.avisadoTarde) + "</div>" : "") +
+  for (const c of E.citas) h += '<div class="cita"><b>' + esc(Mayus(largo(c.fecha)) + " · " + h12(c.min)) + "</b><small>" + esc(c.servicio + (c.pro ? " · " + c.pro : "")) + "</small>" + (c.dom ? "<small>🏠 " + esc(c.dom.lugar) + "</small>" : "") + (E.tardes.has(c.id) ? '<div class="tarde">' + esc(T.avisadoTarde(c.tardeMin || 5)) + "</div>" : "") +
     '<div class="acc"><button data-mover="' + esc(c.id) + '"' + (c.ajustada || cerca(c) ? " disabled" : "") + ">" + esc(T.cambiar) + '</button>' + (c.dom ? "" : '<button data-tarde="' + esc(c.id) + '"' + (E.tardes.has(c.id) ? " disabled" : "") + ">" + esc(T.vtarde) + '</button>') + '<button class="rojo" data-cancelar="' + esc(c.id) + '"' + (cerca(c) ? " disabled" : "") + ">" + esc(T.cancelarC) + "</button></div>" +
     (cerca(c) ? '<div class="lim">' + esc(T.limiteCita(lim)) + "</div>" : "") + "</div>";
   if (E.citas.length && lim) h += '<p class="nota">' + esc(T.limite(lim)) + "</p>";
@@ -380,6 +420,18 @@ function vistaInfo() {
   return (i.direccion ? '<div class="caja"><b>' + esc(T.direccion) + ":</b> " + esc(i.direccion) + "</div>" : "") + (i.mapa ? '<a class="btn2" target="_blank" rel="noopener" href="' + esc(i.mapa) + '">' + esc(T.comoLlegar) + "</a>" : "") +
     (i.limite ? '<p class="nota">' + esc(T.limite(i.limite)) + "</p>" : "") + (i.domicilio ? '<p class="nota">' + esc(T.infoDom(i.domicilio.zona) + " " + T.costoDom("", i.domicilio.desde)) + "</p>" : "") +
     (i.indicaciones && i.indicaciones.length ? '<div class="caja">' + i.indicaciones.map(esc).join("<br>") + "</div>" : "") + '<p class="nota">' + esc(T.horario) + "</p>" + '<p class="nota"><a href="/ayuda/' + (EN ? "?lang=en" : "") + '" target="_blank" rel="noopener" style="color:#0B7A45;font-weight:600">' + esc(T.ayuda) + "</a></p>" + (E.avisoInfo ? '<div class="bien">' + esc(E.avisoInfo) + "</div>" : "") + '<button class="btn2" data-hablar="1">' + esc(T.hablar) + "</button>" + volverWa();
+}
+// «Voy tarde»: 5 minutos o, si el negocio lo permite, 10 o 15.
+function hojaTarde(id) {
+  const tol = Number(E.info.tolerancia || 5), op = [5, 10, 15].filter((m) => m <= tol);
+  $capa.innerHTML = '<div class="velo" role="dialog" aria-modal="true"><div class="hoja" style="border-radius:20px"><div style="font-size:20px;font-weight:700">' + esc(T.tardeT) + '</div><p style="margin-top:10px;color:#3C4043">' + esc(T.tardeX(E.info.negocio, tol)) + "</p>" +
+    op.map((m) => '<button class="btn" data-m="' + m + '" style="margin-top:' + (m === 5 ? 16 : 10) + 'px">' + esc(T.tardeB(m)) + "</button>").join("") + '<button class="btn2" id="no">' + esc(T.volver) + "</button></div></div>";
+  document.getElementById("no").onclick = () => { $capa.innerHTML = ""; };
+  $capa.querySelectorAll("[data-m]").forEach((b) => b.onclick = async () => {
+    $capa.querySelectorAll("button").forEach((x) => { x.disabled = true; });
+    const m = Number(b.dataset.m), r = await pedir("tarde", { id, min: m }); $capa.innerHTML = "";
+    if (!r.ok) return manejar(r, "mis");
+    E.tardes.add(id); const c = E.citas.find((x) => x.id === id); if (c) c.tardeMin = m; E.avisoMis = T.tardeOk; pintar(); });
 }
 function hojaConfirmar(titulo, texto, boton, color, alSi) {
   $capa.innerHTML = '<div class="velo" role="dialog" aria-modal="true"><div class="hoja" style="border-radius:20px"><div style="font-size:20px;font-weight:700">' + esc(titulo) + '</div><p style="margin-top:10px;color:#3C4043">' + esc(texto) + '</p><button class="btn" id="si" style="margin-top:16px;background:' + color + '">' + esc(boton) + '</button><button class="btn2" id="no">' + esc(T.volver) + "</button></div></div>";
