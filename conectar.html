@@ -153,7 +153,8 @@ $('btn-precios').href='https://wa.me/573106272323?text='+encodeURIComponent(prec
 if(negocio&&ficha)$('btn-config').href='/configurar.html?n='+encodeURIComponent(negocio)+'&t='+encodeURIComponent(ficha)+(LANG==='en'?'&lang=en':'');
 // Sin código de negocio (por ejemplo, el revisor de Google) la página siempre arranca limpia.
 if(negocio&&leer(okWa)){estado('estado-wa',S.waOk+'.','ok');}else{estado('estado-wa',S.load);}
-if(negocio&&leer(okGo)){estado('estado-google',S.calOk,'ok');}
+// «Calendario conectado» se recuerda solo 30 minutos: quien vuelve después ve la página limpia y puede reconectar.
+if(negocio&&Date.now()-Number(leer(okGo)||0)<30*60*1000){estado('estado-google',S.calOk,'ok');}
 
 // ----- WhatsApp: registro integrado de Meta (coexistencia) -----
 var waba=null, numero=null, codigo=null, enviado=false, ventanaRU='';
@@ -208,7 +209,7 @@ else if(gcode){
   if(gstate!==sesion){estado('estado-google',S.gMismatch,'error');}
   else{estado('estado-google',S.saving);$('btn-google').disabled=true;
     enviar({accion:'google',code:gcode}).then(function(r){
-      if(r&&r.ok){guardar(okGo,'1');estado('estado-google',S.calOk,'ok');}
+      if(r&&r.ok){guardar(okGo,String(Date.now()));estado('estado-google',S.calOk,'ok');}
       else{estado('estado-google',(r&&r.error)||S.saveErr,'error');}
       $('btn-google').disabled=false;
     }).catch(function(){estado('estado-google',S.offline,'error');$('btn-google').disabled=false;});}
