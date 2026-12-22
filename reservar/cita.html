@@ -30,7 +30,8 @@ a.btn,a.btn2{display:flex;align-items:center;justify-content:center;text-decorat
 .cab small{display:block;font-size:13px;color:#5F6368}
 .hola{font-size:20px;font-weight:600;line-height:1.35;margin:4px 0 14px}
 .tabs{display:flex;gap:8px;padding-bottom:14px;border-bottom:1px solid #eee;margin-bottom:16px}
-.tab{flex:1;height:44px;border-radius:12px;border:1.5px solid #D0D4D9;background:#fff;font-weight:600;font-size:15px}
+.tab{flex:1 1 auto;height:44px;padding:0 6px;border-radius:12px;border:1.5px solid #D0D4D9;background:#fff;font-weight:600;font-size:clamp(13px,3.9vw,15px);white-space:nowrap}
+.prueba{background:#FFF7E0;border:1px solid #F0DDA3;color:#5C4400;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.4;margin-bottom:14px}
 .tab[aria-selected=true]{border-color:#111;background:#111;color:#fff}
 h2{font-size:13px;font-weight:600;color:#5F6368;letter-spacing:.04em;text-transform:uppercase;margin:18px 0 10px}
 .lista{display:flex;flex-direction:column;gap:10px}
@@ -130,6 +131,7 @@ const T = EN ? {
   sinCitas: "You have no upcoming appointments. Tap “Book” to get one.", cambiar: "Change", vtarde: "Running late", cancelarC: "Cancel", avisadoTarde: "Notified: you'll be up to 5 minutes late.",
   tardeT: "Running a few minutes late", tardeX: (n) => "We'll let " + n + " know you'll be up to 5 minutes late. After 5 minutes, the business may give your slot to someone else; if you'll be later, better change the time.", tardeB: "Let them know (up to 5 min)",
   tardeOk: "Done, the business can already see it.", cancT: "Cancel your appointment?", cancX: (c) => c.replace(/\.$/, "") + ". The time will be freed for someone else.", cancB: "Yes, cancel", cancOk: "Your appointment was cancelled.", volver: "Back",
+  prueba: "🧪 Test mode: this is exactly what your customers see, but nothing is saved in your calendar or sent on WhatsApp.", pruebaMis: "In test mode appointments aren't saved, so this list is empty. Your customers will see theirs here, with buttons to change or cancel them.", pruebaVolver: "Close this tab to go back to the test chat: the confirmation is waiting for you there.",
   ayuda: "How does it work? Watch the video", hablar: "Talk to someone", hablarOk: "Done, we've let the business know. They'll message you on WhatsApp.", direccion: "Address", horario: "Prices: each service in “Book” shows its price and duration.",
   ocupadoTarde: "Someone just took that time. Please choose another.", maximo: (m) => "You already have " + m + " upcoming appointments. Change or cancel one to book another.", error: "Something went wrong. Please try again.", ajustada: "The business adjusted this appointment; ask them directly to change it.",
   hecho: "Created with", min: "min", a: " at ", minutos: "minutes", enPunto: "o'clock",
@@ -137,7 +139,7 @@ const T = EN ? {
   donde: "Where?", enLocal: "🏪 At the shop", aDomicilio: "🏠 Home visit", tuDir: "Your address", tuMuni: "City or town", tuRef: "Details (optional)", ejDir: "E.g.: 123 Main St", ejMuni: "E.g.: Austin", ejRef: "E.g.: Gate code, apt 302",
   vamos: (z) => "We go to: " + z + ".", costoDom: (pro, desde) => "The home-visit fee is agreed with " + (pro || "the professional") + (desde ? " (from " + desde + ")" : "") + ".", domMover: "Home visit at the same address: ",
   faltaDir: "Write your address and your city so we can get there.", noDom: "That service isn't offered as a home visit.", infoDom: (z) => "🏠 We also do home visits" + (z ? " in " + z : "") + ".",
-  googleCal: "Add to Google Calendar", pubT: "Book in a minute", pubX: "Tap the button, say hi and you'll get your personal link to book, change or cancel. No apps or sign-ups.", pubBtn: "Book on WhatsApp", pubSrv: "Services and prices",
+  googleCal: "Add to Google Calendar", calNo: "Calendar didn't open?", calOtro: "Try this link", pubT: "Book in a minute", pubX: "Tap the button, say hi and you'll get your personal link to book, change or cancel. No apps or sign-ups.", pubBtn: "Book on WhatsApp", pubSrv: "Services and prices",
   volverWa: "Back to WhatsApp", limite: (h) => "Changes and cancellations up to " + h + (h === 1 ? " hour" : " hours") + " before the appointment.", limiteCita: (h) => "Less than " + h + (h === 1 ? " hour" : " hours") + " to go: to change it, talk to the business.",
   limiteErr: (h) => "Your appointment is in less than " + h + (h === 1 ? " hour" : " hours") + ", so it can no longer be changed or canceled here. Tap “Talk to someone”.",
 } : {
@@ -155,6 +157,7 @@ const T = EN ? {
   sinCitas: "No tienes citas próximas. Toca «Agendar» para pedir una.", cambiar: "Cambiar", vtarde: "Voy tarde", cancelarC: "Cancelar", avisadoTarde: "Avisado: llegas hasta 5 minutos tarde.",
   tardeT: "Voy unos minutos tarde", tardeX: (n) => "Le avisamos a " + n + " que llegas hasta 5 minutos tarde. Pasados los 5 minutos, el negocio podría darle tu turno a otra persona; si vas a tardar más, mejor cambia la hora.", tardeB: "Avisar (hasta 5 min)",
   tardeOk: "Listo, el negocio ya lo ve.", cancT: "¿Cancelar tu cita?", cancX: (c) => c.replace(/\.$/, "") + ". La hora queda libre para otra persona.", cancB: "Sí, cancelar", cancOk: "Tu cita quedó cancelada.", volver: "Volver",
+  prueba: "🧪 Modo prueba: esto es lo mismo que ven tus clientes, pero nada se guarda en tu calendario ni se envía por WhatsApp.", pruebaMis: "En la prueba las citas no se guardan, por eso esta lista está vacía. Tus clientes verán aquí las suyas, con botones para cambiarlas o cancelarlas.", pruebaVolver: "Cierra esta pestaña para volver al chat de prueba: ahí te espera la confirmación.",
   ayuda: "¿Cómo funciona? Mira el video", hablar: "Hablar con alguien", hablarOk: "Listo, ya le avisamos al negocio. Te escriben por WhatsApp.", direccion: "Dirección", horario: "Precios: en «Agendar» cada servicio muestra su valor y duración.",
   ocupadoTarde: "Alguien acaba de tomar esa hora. Elige otra, por favor.", maximo: (m) => "Ya tienes " + m + " citas próximas. Cambia o cancela alguna para agendar otra.", error: "Algo falló. Intenta de nuevo, por favor.", ajustada: "El negocio ajustó esta cita; para cambiarla, escríbele directamente.",
   hecho: "Creado con", min: "min", a: " a las ", minutos: "minutos", enPunto: "en punto",
@@ -162,7 +165,7 @@ const T = EN ? {
   donde: "¿Dónde?", enLocal: "🏪 En el local", aDomicilio: "🏠 A domicilio", tuDir: "Tu dirección", tuMuni: "Municipio o ciudad", tuRef: "Referencias (opcional)", ejDir: "Ej.: Carrera 52 #59-398", ejMuni: "Ej.: Guarne", ejRef: "Ej.: Portería, apto 302",
   vamos: (z) => "Vamos a: " + z + ".", costoDom: (pro, desde) => "El valor del domicilio lo acuerdas con " + (pro || "el profesional") + (desde ? " (desde " + desde + ")" : "") + ".", domMover: "Domicilio en la misma dirección: ",
   faltaDir: "Escribe tu dirección y tu municipio para poder llegar.", noDom: "Ese servicio no se hace a domicilio.", infoDom: (z) => "🏠 También atendemos a domicilio" + (z ? " en " + z : "") + ".",
-  googleCal: "Agregar a Google Calendar", pubT: "Agenda tu cita en un minuto", pubX: "Toca el botón, saluda y te llega tu enlace personal para agendar, cambiar o cancelar. Sin apps ni registros.", pubBtn: "Agendar por WhatsApp", pubSrv: "Servicios y precios",
+  googleCal: "Agregar a Google Calendar", calNo: "¿No se abrió el calendario?", calOtro: "Prueba con este enlace", pubT: "Agenda tu cita en un minuto", pubX: "Toca el botón, saluda y te llega tu enlace personal para agendar, cambiar o cancelar. Sin apps ni registros.", pubBtn: "Agendar por WhatsApp", pubSrv: "Servicios y precios",
   volverWa: "Volver a WhatsApp", limite: (h) => "Puedes cambiar o cancelar hasta " + h + (h === 1 ? " hora" : " horas") + " antes de tu cita.", limiteCita: (h) => "Faltan menos de " + h + (h === 1 ? " hora" : " horas") + ": para cambiarla, habla con el negocio.",
   limiteErr: (h) => "Tu cita es en menos de " + h + (h === 1 ? " hora" : " horas") + ", así que ya no se puede cambiar ni cancelar por aquí. Toca «Hablar con alguien».",
 };
@@ -172,7 +175,7 @@ const $app = document.getElementById("app"), $capa = document.getElementById("ca
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const API = "https://xbtzxugiyhmwgsomlnmh.supabase.co/functions/v1/" + slug + "?reserva=";
 const pedir = async (accion, cuerpo, extra = "") => {
-  const r = await fetch(API + accion + extra + (cuerpo ? "" : "&a=" + encodeURIComponent(acceso)), cuerpo ? { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ a: acceso, ...cuerpo }) } : {});
+  const r = await fetch(API + accion + extra + "&a=" + encodeURIComponent(acceso), cuerpo ? { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ a: acceso, ...cuerpo }) } : {});
   return r.json().catch(() => ({ ok: false, motivo: "red" }));
 };
 if (!/^bot-[a-z0-9-]{3,48}$/.test(slug)) { $app.innerHTML = '<p class="error">' + esc(T.vencido) + "</p>"; return; }
@@ -180,7 +183,7 @@ const publico = !acceso;
 if (!publico && !/^[A-Za-z0-9_-]{20,40}$/.test(acceso)) { $app.innerHTML = '<p class="error">' + esc(T.vencido) + "</p>"; return; }
 history.replaceState(null, "", location.pathname + location.search + location.hash);   // sin rastro del acceso en otras páginas
 const pad = (n) => (n < 10 ? "0" : "") + n;
-const h12 = (m) => { const h = Math.floor(m / 60), mm = m % 60; return EN ? ((h % 12) || 12) + ":" + pad(mm) + (h < 12 ? " am" : " pm") : ((h % 12) || 12) + ":" + pad(mm) + (h < 12 ? " a. m." : " p. m."); };
+const h12 = (m) => { const h = Math.floor(m / 60), mm = m % 60; return EN ? ((h % 12) || 12) + ":" + pad(mm) + (h < 12 ? " AM" : " PM") : ((h % 12) || 12) + ":" + pad(mm) + (h < 12 ? " a. m." : " p. m."); };
 const fd = (f) => new Date(f + "T12:00:00");
 const largo = (f) => { const d = fd(f); return EN ? T.diasL[d.getDay()] + ", " + T.mesesC[d.getMonth()] + " " + d.getDate() : T.diasL[d.getDay()] + " " + d.getDate() + " " + T.mesesC[d.getMonth()]; };
 const Mayus = (s) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -196,10 +199,10 @@ const leerHora = (t) => { const m = String(t).toLowerCase().replace(/\s+/g, " ")
   let h = +m[1]; const mm = m[2] ? +m[2] : 0; if (mm > 59 || h > 23) return null; if (m[3]) { const pm = m[3][0] === "p"; if (h === 12) h = pm ? 12 : 0; else if (pm) h += 12; } else if (h >= 1 && h <= 7) h += 12; return h * 60 + mm; };
 
 async function arrancar() {
-  const [info, yo] = await Promise.all([fetch(API + "info").then((r) => r.json()).catch(() => null), pedir("yo")]);
+  const [info, yo] = await Promise.all([fetch(API + "info&a=" + encodeURIComponent(acceso)).then((r) => r.json()).catch(() => null), pedir("yo")]);
   if (!yo || yo.motivo === "acceso") return vencido(info);
   if (!info || !info.ok) { $app.innerHTML = '<p class="error">' + esc(T.noDisp) + "</p>"; return; }
-  E.info = info; E.nombre = yo.nombre || ""; E.citas = yo.citas || []; E.tardes = new Set(yo.tarde || []); E.ultima = yo.ultima || null;
+  E.info = info; E.nombre = yo.nombre || ""; E.citas = yo.citas || []; E.tardes = new Set(yo.tarde || []); E.ultima = yo.ultima || null; E.prueba = !!yo.prueba;
   document.title = info.negocio;
   if (location.hash === "#mis") E.pant = "mis";
   if (!E.nombre) return pantallaNombre();
@@ -209,7 +212,7 @@ function vencido(info) {
   const num = info && info.numero ? info.numero : "";
   $app.innerHTML = '<div class="centro" style="padding-top:40px"><p style="font-size:17px">' + esc(T.vencido) + "</p>" + (num ? '<a class="btn" style="display:flex;align-items:center;justify-content:center;margin-top:20px;text-decoration:none" href="https://wa.me/' + esc(num) + '?text=' + encodeURIComponent(EN ? "Hi" : "Hola") + '">' + esc(T.abrirWa) + "</a>" : "") + "</div>";
 }
-const cabecera = () => '<div class="cab">' + (E.info.logo ? '<div class="logo img"><img src="' + esc(E.info.logo) + '" alt="" onerror="this.style.visibility=\'hidden\'"></div>' : '<div class="logo">' + esc((E.info.negocio || "?").split(/\s+/).map((x) => x[0]).join("").slice(0, 2).toUpperCase()) + "</div>") + '<div><b>' + esc(E.info.negocio) + "</b>" + (E.info.direccion ? "<small>" + esc(E.info.direccion) + "</small>" : "") + "</div></div>";
+const cabecera = () => (E.prueba ? '<div class="prueba">' + esc(T.prueba) + "</div>" : "") + '<div class="cab">' + (E.info.logo ? '<div class="logo img"><img src="' + esc(E.info.logo) + '" alt="" onerror="this.style.visibility=\'hidden\'"></div>' : '<div class="logo">' + esc((E.info.negocio || "?").split(/\s+/).map((x) => x[0]).join("").slice(0, 2).toUpperCase()) + "</div>") + '<div><b>' + esc(E.info.negocio) + "</b>" + (E.info.direccion ? "<small>" + esc(E.info.direccion) + "</small>" : "") + "</div></div>";
 function pantallaNombre() {
   $app.innerHTML = cabecera() + '<h1 style="margin-top:20px">' + esc(T.bienvenido) + '</h1><p style="margin-top:10px;font-size:17px;color:#3C4043">' + esc(T.pideNombre) + '</p><label for="nom">' + esc(T.tuNombre) + '</label><input type="text" id="nom" maxlength="40" autocomplete="given-name" placeholder="' + esc(T.ej) + '"><div id="err"></div><button class="btn" id="seguir" style="margin-top:16px">' + esc(T.continuar) + '</button><p class="nota">' + esc(T.noPerfil) + "</p>";
   const ir = async () => { const v = document.getElementById("nom").value.replace(/\s+/g, " ").trim(); if (v.length < 2) { document.getElementById("err").innerHTML = '<div class="error">' + esc(T.tuNombre) + "</div>"; return; }
@@ -303,7 +306,7 @@ async function buscarPronto() {
 async function cargarHoras() {
   if (!E.srv || !E.dia) return;
   E.cargandoH = true; E.horas = null; pintar();
-  const r = await fetch(API + "horas&srv=" + encodeURIComponent(E.srv) + "&fecha=" + E.dia + (E.pro ? "&pro=" + encodeURIComponent(E.pro) : "") + (E.dom ? "&dom=1" : "")).then((x) => x.json()).catch(() => null);
+  const r = await fetch(API + "horas&a=" + encodeURIComponent(acceso) + "&srv=" + encodeURIComponent(E.srv) + "&fecha=" + E.dia + (E.pro ? "&pro=" + encodeURIComponent(E.pro) : "") + (E.dom ? "&dom=1" : "")).then((x) => x.json()).catch(() => null);
   E.cargandoH = false; E.horas = r && r.ok ? r.horas : []; pintar();
 }
 function enlazar() {
@@ -324,7 +327,6 @@ function enlazar() {
   $app.querySelectorAll("[data-tarde]").forEach((b) => b.onclick = () => hojaConfirmar(T.tardeT, T.tardeX(E.info.negocio), T.tardeB, "#0B7A45", async () => { const r = await pedir("tarde", { id: b.dataset.tarde }); if (!r.ok) return manejar(r, "mis"); E.tardes.add(b.dataset.tarde); E.avisoMis = T.tardeOk; pintar(); }));
   $app.querySelectorAll("[data-cancelar]").forEach((b) => b.onclick = () => { const c = E.citas.find((x) => x.id === b.dataset.cancelar); hojaConfirmar(T.cancT, T.cancX(c.servicio + ", " + largo(c.fecha) + T.a + h12(c.min)), T.cancB, "#B3261E", async () => { const r = await pedir("cancelar", { id: c.id }); if (!r.ok) return manejar(r, "mis"); E.citas = E.citas.filter((x) => x.id !== c.id); E.avisoMis = T.cancOk; pintar(); }); });
   $app.querySelectorAll("[data-hablar]").forEach((b) => b.onclick = async () => { b.disabled = true; const r = await pedir("hablar", {}); if (r.motivo === "acceso") return vencido(E.info); E.avisoMis = r.ok ? T.hablarOk : T.error; if (E.pant === "info") E.avisoInfo = E.avisoMis; pintar(); });
-  const ag = document.getElementById("agregarCal"); if (ag) ag.onclick = agregarCalendario;
   const vm = document.getElementById("verMis"); if (vm) vm.onclick = () => { E.pant = "mis"; E.hecha = null; refrescar(); pintar(); };
 }
 async function confirmar() {
@@ -333,6 +335,8 @@ async function confirmar() {
   const b = document.getElementById("confirmar"); b.disabled = true;
   const dom = E.dom ? (E.moverDom ? { mover: true } : { dir: E.domDir, muni: E.domMuni, ref: E.domRef }) : null;
   const r = await pedir("agendar", { srv: s.id, pro: E.pro, fecha: E.dia, min: E.sel, ...(E.mover ? { mover: E.mover } : {}), ...(dom ? { dom } : {}) });
+  // Prueba del dueño o demo: la confirmación aparece en el chat de prueba (misma web, otra pestaña).
+  if (r.prueba && r.ok) try { new BroadcastChannel("fia-prueba").postMessage({ slug, mensajes: r.mensajes || [] }); } catch {}
   if (!r.ok) { E.sel = null; if (r.motivo === "ocupado") cargarHoras(); return manejar(r, "agendar"); }
   E.hecha = r.cita; E.pant = "hecha"; E.mover = null; E.moverDom = null; E.dom = false; E.srv = null; E.dia = null; E.sel = null; E.horas = null; E.nuevo = false;
   refrescar(); pintar(); window.scrollTo(0, 0);
@@ -340,7 +344,8 @@ async function confirmar() {
 function vistaHecha() {
   const c = E.hecha;
   return '<div class="ok">' + icono.ok + '</div><h1 class="centro">' + esc(c.movida ? T.listoCambio(E.nombre) : T.listo(E.nombre)) + '</h1><div class="caja">' + esc(c.servicio + (c.pro ? " · " + c.pro : "")) + "<br><b>" + esc(Mayus(c.texto)) + "</b>" + (c.valor ? "<br>" + esc(c.valor) : "") + (c.direccion ? "<br>" + (c.dom ? "🏠 " : "") + esc(c.direccion) : "") + "</div>" +
-    '<button class="btn" id="agregarCal" style="margin-top:16px">' + esc(T.agregarCal) + "</button>" + '<a class="btn2" target="_blank" rel="noopener" href="' + esc(enlaceGoogle(c)) + '">' + esc(T.googleCal) + "</a>" + (E.info.mapa && !c.dom ? '<a class="btn2" target="_blank" rel="noopener" href="' + esc(E.info.mapa) + '">' + esc(T.comoLlegar) + "</a>" : "") +
+    '<a class="btn" id="agregarCal" style="margin-top:16px;display:flex;align-items:center;justify-content:center;text-decoration:none" href="' + esc(enlaceCal(c)) + '">' + esc(T.agregarCal) + "</a>" +
+    (ANDROID ? '<p class="nota centro">' + esc(T.calNo) + ' <a target="_blank" rel="noopener" style="color:#0B7A45;font-weight:600" href="' + esc(enlaceGoogle(c)) + '">' + esc(T.calOtro) + "</a></p>" : '<a class="btn2" target="_blank" rel="noopener" href="' + esc(enlaceGoogle(c)) + '">' + esc(T.googleCal) + "</a>") + (E.info.mapa && !c.dom ? '<a class="btn2" target="_blank" rel="noopener" href="' + esc(E.info.mapa) + '">' + esc(T.comoLlegar) + "</a>" : "") +
     (c.dom ? '<p class="nota centro">' + esc(T.costoDom(c.pro, E.info.domicilio && E.info.domicilio.desde)) + "</p>" : "") +
     '<button class="btn2" id="verMis">' + esc(T.verMis) + "</button>" + volverWa() + (E.info.limite ? '<p class="nota centro">' + esc(T.limite(E.info.limite)) + "</p>" : "") + '<p class="nota centro">' + esc(T.waConf) + "</p>";
 }
@@ -351,16 +356,16 @@ function enlaceGoogle(c) {
   return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(c.servicio + " — " + E.info.negocio) + "&dates=" + f(c.min) + "/" + f(c.min + dur) +
     (E.info.tz ? "&ctz=" + encodeURIComponent(E.info.tz) : "") + (c.direccion ? "&location=" + encodeURIComponent(c.direccion) : "") + "&details=" + encodeURIComponent(c.servicio + (c.pro ? " · " + c.pro : ""));
 }
-const volverWa = () => E.info.numero ? '<a class="btn2" href="https://wa.me/' + esc(String(E.info.numero).replace(/\D/g, "")) + '">' + esc(T.volverWa) + "</a>" : "";
-function agregarCalendario() {
-  const c = E.hecha; const ini = new Date(c.fecha + "T00:00:00"); const s = E.info.servicios.find((x) => x.nombre === c.servicio); const dur = (s && s.duracion) || 30;
-  const f = (min) => { const d = new Date(ini.getTime() + min * 60000); return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + "T" + pad(d.getHours()) + pad(d.getMinutes()) + "00"; };
-  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Franco IA//Citas//ES", "BEGIN:VEVENT", "UID:" + Date.now() + "@francoia.com", "DTSTART:" + f(c.min), "DTEND:" + f(c.min + dur), "SUMMARY:" + c.servicio + " — " + E.info.negocio, "LOCATION:" + (c.direccion || ""), "BEGIN:VALARM", "TRIGGER:-PT1H", "ACTION:DISPLAY", "DESCRIPTION:" + c.servicio, "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
-  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = "cita.ics"; document.body.appendChild(a); a.click(); a.remove();
+const volverWa = () => E.prueba ? '<p class="nota centro">' + esc(T.pruebaVolver) + "</p>" : E.info.numero ? '<a class="btn2" href="https://wa.me/' + esc(String(E.info.numero).replace(/\D/g, "")) + '">' + esc(T.volverWa) + "</a>" : "";
+// Enlace real (no un archivo creado en la página): el navegador interno de WhatsApp sí lo puede pasar a la app de calendario.
+const ANDROID = /Android/i.test(navigator.userAgent), INTERNO = /; wv\)/.test(navigator.userAgent) || ((navigator.userAgentData && navigator.userAgentData.brands) || []).some((b) => /WebView/i.test(b.brand));
+function enlaceCal(c) {
+  const s = E.info.servicios.find((x) => x.nombre === c.servicio), q = { f: c.fecha, m: c.min, d: (s && s.duracion) || 30, t: c.servicio + " — " + E.info.negocio, l: c.direccion || "", x: c.servicio + (c.pro ? " · " + c.pro : ""), z: E.info.tz || "", ...(INTERNO ? { w: 1 } : {}) };
+  return API.split("/functions/v1/")[0] + "/functions/v1/calendario?" + new URLSearchParams(q);
 }
 function vistaMis() {
   let h = "";
-  if (!E.citas.length) h += '<p class="nota" style="font-size:15px">' + esc(T.sinCitas) + "</p>";
+  if (!E.citas.length) h += '<p class="nota" style="font-size:15px">' + esc(E.prueba ? T.pruebaMis : T.sinCitas) + "</p>";
   const lim = Number(E.info.limite || 0), cerca = (c) => lim > 0 && new Date(c.fecha + "T" + pad(Math.floor(c.min / 60)) + ":" + pad(c.min % 60) + ":00").getTime() - Date.now() < lim * 3600000;
   for (const c of E.citas) h += '<div class="cita"><b>' + esc(Mayus(largo(c.fecha)) + " · " + h12(c.min)) + "</b><small>" + esc(c.servicio + (c.pro ? " · " + c.pro : "")) + "</small>" + (c.dom ? "<small>🏠 " + esc(c.dom.lugar) + "</small>" : "") + (E.tardes.has(c.id) ? '<div class="tarde">' + esc(T.avisadoTarde) + "</div>" : "") +
     '<div class="acc"><button data-mover="' + esc(c.id) + '"' + (c.ajustada || cerca(c) ? " disabled" : "") + ">" + esc(T.cambiar) + '</button>' + (c.dom ? "" : '<button data-tarde="' + esc(c.id) + '"' + (E.tardes.has(c.id) ? " disabled" : "") + ">" + esc(T.vtarde) + '</button>') + '<button class="rojo" data-cancelar="' + esc(c.id) + '"' + (cerca(c) ? " disabled" : "") + ">" + esc(T.cancelarC) + "</button></div>" +

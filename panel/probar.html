@@ -349,6 +349,14 @@ header{flex:none;display:flex;align-items:center;gap:8px;padding:6px 12px 7px 6p
     if (!ms.length && !(r.avisos || []).length) agregar({ tipo: "nota", texto: L.callado });
     ocupado = false;
   }
+  // La cita se agenda en la página (otra pestaña): la confirmación llega aquí, como le llegaría al cliente por WhatsApp.
+  try {
+    new BroadcastChannel("fia-prueba").onmessage = (ev) => {
+      if (!ev.data || ev.data.slug !== slug || (!token && !DEMO)) return;
+      for (const x of ev.data.mensajes || []) agregar({ tipo: "bot", texto: String(x.texto || ""), foto: "", botones: x.botones || [], lista: null, enlace: null, hora: ahora() });
+      marcarAct();
+    };
+  } catch {}
   function empezar() {
     historial = []; guardarHist(); chat.replaceChildren(); ultimoLado = null; reiniciar = true;
     agregar({ tipo: "dia" }); agregar({ tipo: "nota", texto: DEMO ? L.notaDemo : L.nota });

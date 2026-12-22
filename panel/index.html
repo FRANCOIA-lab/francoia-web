@@ -873,14 +873,14 @@ textarea{width:100%;padding:12px 14px;border:1px solid #D2D2D7;border-radius:12p
         ? el("div", { cls: "fila ajeno" }, el("div", { cls: "txt" }, el("div", { cls: "t1" }, "🗓 " + e.titulo), el("div", { cls: "t2" }, L.todoDia)))
         : el("div", { cls: "fila cita" + (e.bot ? "" : " ajeno") + (yaPaso(e) ? " pasada" : "") },
           el("div", { cls: "hora" }, hora(e.min)),
-          el("div", { cls: "txt", style: "flex:1" }, el("div", { cls: "t1" }, e.bot ? (e.nombre || "—") : e.titulo), el("div", { cls: "t2" }, e.bot ? [e.servicio, e.pro, /\d/.test(e.valor || "") ? e.valor : "", e.duracion ? e.duracion + " " + L.min : ""].filter(Boolean).join(" · ") : hora(e.min) + " – " + hora(e.fin)),
+          el("div", { cls: "txt", style: "flex:1" }, el("div", { cls: "t1" }, e.bot ? (e.nombre || "—") : e.titulo), el("div", { cls: "t2" }, e.bot ? [e.servicio, e.pro, /\d/.test(e.valor || "") ? e.valor : "", e.duracion ? durCita(e) + " " + L.min : ""].filter(Boolean).join(" · ") : hora(e.min) + " – " + hora(e.fin)),
             e.tarde ? el("div", { cls: "t2", style: "color:#B26A00;font-weight:600" }, L.tardeB) : null,
             e.dom ? el("div", { cls: "t2", style: "color:#0A5C9E;font-weight:600" }, "🏠 " + e.dom.lugar + (e.dom.llegada ? " · " + L.llega + hora(e.dom.llegada) : "")) : null,
             e.dom && !yaPaso(e) ? el("a", { cls: "btn", href: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(e.dom.lugar), target: "_blank", rel: "noopener", style: "margin-top:6px;display:inline-flex" }, L.comoLlegar) : null),
           e.bot && !yaPaso(e) ? el("div", { cls: "acc" }, e.wa ? el("a", { cls: "btn", href: "https://wa.me/" + e.wa, target: "_blank", rel: "noopener" }, L.whatsapp) : null,
             btn(L.rtBtn, () => retrasoCita(e)),
             btn(L.ajBtn, () => ajustarCita(e)),
-            btn(L.mvBtn, () => { agSel.mover = { id: e.id, desde: e.fecha, nombre: e.nombre, servicio: e.servicio, dur: e.dom ? Math.max(0, e.duracion - 2 * (e.dom.traslado || 0)) : e.duracion, dom: !!e.dom,
+            btn(L.mvBtn, () => { agSel.mover = { id: e.id, desde: e.fecha, nombre: e.nombre, servicio: e.servicio, dur: durCita(e), dom: !!e.dom,
               cuando: fechaCorta(e.fecha) + " · " + hora(e.dom && e.dom.llegada ? e.dom.llegada : e.min) + (e.dom ? " · 🏠" : "") + (e.pro ? " · " + e.pro : "") }; vista = "agendar"; recargarVista(); }),
             conPros ? btn(L.cambiarPro, () => cambiarPro(e)) : null, btn(L.cancelar, () => cancelar(e), "mal")) : null)].filter(Boolean))
         : el("p", { cls: "vacio" }, L.sinCitas))];
@@ -903,12 +903,14 @@ textarea{width:100%;padding:12px 14px;border:1px solid #D2D2D7;border-radius:12p
       el("div", { cls: "chips", style: "margin:10px 0" }, [5, 10, 15, 20, 30].map((k) => { const b = el("button", { type: "button", cls: "chip" }, "+" + k + " " + L.min + " → " + hora(e.min + k)); b.addEventListener("click", () => correr(k, b)); return b; })),
       er, btn(L.volver, cerrarHoja, "ancho"));
   }
+  // Duración del servicio: en un domicilio el calendario también guarda el camino de ida y de vuelta.
+  const durCita = (e) => e.dom ? Math.max(0, e.duracion - 2 * (e.dom.traslado || 0)) : e.duracion;
   // Duración y valor de una cita (después de la valoración).
   function ajustarCita(e) {
-    const du = el("input", { type: "number", min: "5", max: "600", step: "5", inputmode: "numeric", value: String(e.duracion || "") });
+    const du = el("input", { type: "number", min: "5", max: "600", step: "5", inputmode: "numeric", value: String(durCita(e) || "") });
     const va = el("input", { inputmode: "decimal", autocomplete: "off", value: /\d/.test(e.valor || "") ? String(e.valor).replace(/[^\d.,]/g, "") : "" });
     const er = el("p", { cls: "error" });
-    abrirHoja(el("h2", {}, L.ajT), el("p", { cls: "msg" }, (e.nombre || "—") + " · " + e.servicio + "\n" + fechaCorta(e.fecha) + " · " + hora(e.min)), el("p", { cls: "nota" }, L.ajNota),
+    abrirHoja(el("h2", {}, L.ajT), el("p", { cls: "msg" }, (e.nombre || "—") + " · " + e.servicio + "\n" + fechaCorta(e.fecha) + " · " + hora(e.dom && e.dom.llegada ? e.dom.llegada : e.min)), el("p", { cls: "nota" }, L.ajNota),
       el("div", { cls: "dos" }, el("div", {}, el("label", {}, L.agDur), du), el("div", {}, el("label", {}, L.agValor), va)), er,
       btn(L.guardar, async (ev) => {
         er.textContent = ""; ev.target.disabled = true;
