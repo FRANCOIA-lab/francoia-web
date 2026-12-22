@@ -147,6 +147,9 @@ textarea{width:100%;padding:12px 14px;border:1px solid #D2D2D7;border-radius:12p
       mapaNota: "En Google Maps busca tu negocio, toca «Compartir» y copia el enlace. Así «Cómo llegar» lleva al punto exacto.", limT: "Cambios y cancelaciones",
       limNota: "Hasta cuándo tus clientes pueden cambiar o cancelar solos. Después, te tienen que escribir.", limOpc: ["Sin límite", "Hasta 1 hora antes", "Hasta 2 horas antes", "Hasta 3 horas antes", "Hasta 6 horas antes", "Hasta 12 horas antes", "Hasta 24 horas antes"],
       guardarLoc: "Guardar", locOk: "Guardado. Tus clientes ya lo ven.", eMuni: "Escribe el municipio o ciudad del local.", eMapa: "Ese enlace no es de Google Maps. Cópialo desde «Compartir» en Google Maps.", eLogo: "No pude subir esa imagen. Usa una foto PNG o JPG.",
+      negocioT: "Mi negocio", negNota: "Todo lo que ven tus clientes y cómo trabaja tu asistente, en un solo lugar.", volverNeg: "← Mi negocio",
+      resSrv: (n) => n + (n === 1 ? " servicio" : " servicios"), resPros: (n) => n + (n === 1 ? " profesional" : " profesionales"), resDias: (f) => "Próximo: " + f, sinDias: "Ningún día cerrado próximo",
+      resNores: (n) => n ? n + (n === 1 ? " número" : " números") : "Nadie en la lista", abrir: "Abrir", pasoMapa: "Ubicación exacta en Google Maps", pasoPagina: "Página de citas encendida",
       tardeB: "⏱ Llega 5 min tarde", pagT: "Página de citas", pagOn: "Encendida", pagOff: "Apagada", pagNota: "Encendida, el saludo de tu asistente trae el botón «Agendar mi cita» y tu enlace de reservas abre esta página. Cada cita gasta solo 2 mensajes.", encender: "Encender", apagar: "Apagar", porPagina: "por la página de citas",
       prod: "Productos", probar: "Probar", clientesT: "Clientes", tusClientes: "Tus clientes", clientesNota: "Quienes han agendado con tu asistente en el último año. Escríbeles desde tu WhatsApp: no te cuesta nada.", buscar: "Buscar por nombre o número", todosC: "Todos", noVuelven: "No vuelven hace 45+ días", sinClientes: "Todavía no hay clientes agendados por tu asistente.", ultimaVisita: "Última cita: ", citasN: " citas", citaN: " cita", invitar: "Invitar", hace: "hace ", diasN: " días", msjVolver: "Hola {n}, te extrañamos en {neg}. ¿Te agendo una cita esta semana?", pasosT: "Para empezar", pasosNota: "Completa estos pasos para sacarle todo el provecho a tu asistente.", pasoSrv: "Tus servicios y precios", pasoHor: "Tu horario de atención", pasoWa: "WhatsApp del negocio conectado", pasoGoogle: "Google Calendar conectado", pasoClave: "Crea tu contraseña del panel", pasoProbar: "Prueba tu asistente como cliente", pasoLink: "Comparte tu enlace de reservas", ocultar: "Ocultar", irA: "Ir", mesT: "Este mes", mesAntT: "Mes anterior", citasAg: "citas agendadas por tu asistente", valorEst: "valor estimado", clientesDist: "clientes distintos", masPedido: "Lo más pedido: ", sinDatosMes: "Aún no hay citas este mes.", avisosT: "Avisos de tu asistente", avisosNota: "Citas nuevas, pedidos y clientes que quieren hablar contigo te llegan al WhatsApp de tu negocio, enviados por Franco IA.", delNegocio: "WhatsApp del negocio", extrasT: "Otros números que reciben los avisos", extrasNota: "También pueden entrar a este panel. Máximo 5.", agregarNum: "Agregar número", eEsNegocio: "Ese es el WhatsApp de tu negocio: ya recibe los avisos.", resumenT: "Resumen del día", resumenNota: "Cada mañana te llega tu agenda del día (solo los días con citas).", encenderR: "Encender", apagarR: "Apagar", activo: "Activo", apagado: "Apagado", probarT: "Prueba tu asistente", abrirChat: "Abrir chat de prueba", probarN: "Se abre en otra pestaña, igual a un chat de WhatsApp. Escríbele como si fueras un cliente. Usa todo lo que tienes configurado ahora, pero es solo una prueba: no agenda en tu calendario, no guarda pedidos y no le escribe a nadie.", reiniciarSim: "Empezar de nuevo", escribe: "Escribe un mensaje", enLinea: "en línea", avisoDueno: "A ti te llegaría: ", simCallado: "El asistente no respondió: este chat quedó para que lo atiendas tú. Toca «Empezar de nuevo» para seguir probando.", tusProd: "Tus productos", prodNota: "Tus clientes los ven en «Ver productos». Si alguno toca «Lo quiero», te aviso por WhatsApp para que acuerdes el pago y la entrega.", sinProd: "Aún no tienes productos. Si vendes algo (cremas, gafas, accesorios…), agrégalo aquí.", agregarProd: "Agregar producto", editarProd: "Editar producto", nombreProd: "Nombre del producto", descProd: "Descripción corta (opcional)", fotoProd: "Foto (opcional)", elegirFoto: "Elegir foto", cambiarFoto: "Cambiar foto", quitarFoto: "Quitar foto", subiendo: "Subiendo foto…", eNombreProd: "Escribe el nombre del producto.", ePrecioProd: "Revisa el precio.", eRepProd: "Ya tienes un producto con ese nombre.", eMaxProd: "Máximo 30 productos.", eFoto: "No pude subir esa foto. Prueba con otra (JPG o PNG).", pedidos: "Pedidos recientes", sinPedidos: "Todavía no hay pedidos.", quitarProdQ: "¿Quitar este producto? Tus clientes ya no lo verán.", horarioBtn: "Horario", horarioDe: "Horario de ", igualNegocio: "Igual al del negocio", horarioPropio: "Horario propio", usaNegocio: "Trabaja en el horario del negocio.", horPropioN: "Solo se le ofrecen citas en estos días y horas (y nunca cuando el negocio está cerrado).", horProG: "Listo, guardé el horario de ", inicio: "Inicio", hoyN: "Citas hoy", semN: "Próximas en 7 días", yaPasaron: "Ya pasaron", pasoHoy1: "Hoy ya pasó {n} cita: la ves en «Citas».", pasoHoyN: "Hoy ya pasaron {n} citas: las ves en «Citas».", sinProximaX: "", deBot: "Por tu asistente", proxima: "Próxima cita", sinProxima: "No tienes más citas en los próximos 7 días.", tuAsistente: "Tu asistente", respondiendo: "Respondiendo a tus clientes", enPausa: "En pausa: no está respondiendo", proxCerrado: "Próximo día cerrado", atajos: "Atajos", verCitas: "Ver citas", cerrarUnDia: "Cerrar un día", ponerUnaPromo: "Poner una promoción", compartirRes: "Copiar mi enlace de reservas", hoyMin: "hoy", citas: "Citas", dias: "Días cerrados", promo: "Promoción", srv: "Servicios", hor: "Horario", pros: "Profesionales", cuenta: "Cuenta", on: "Encendido", off: "Pausado", hoy: "Hoy", sem: "7 días", mes: "30 días",
       sinCitas: "Sin citas.", todoDia: "Todo el día", cancelar: "Cancelar", whatsapp: "WhatsApp", cambiarPro: "Cambiar profesional", conQuien: "¿Con quién queda la cita?", avisarCliente: "Avisarle al cliente por WhatsApp",
@@ -177,6 +180,9 @@ textarea{width:100%;padding:12px 14px;border:1px solid #D2D2D7;border-radius:12p
       mapaNota: "In Google Maps, find your business, tap “Share” and copy the link. That way “Get directions” goes to the exact spot.", limT: "Changes and cancellations",
       limNota: "How late your customers can change or cancel on their own. After that, they have to message you.", limOpc: ["No limit", "Up to 1 hour before", "Up to 2 hours before", "Up to 3 hours before", "Up to 6 hours before", "Up to 12 hours before", "Up to 24 hours before"],
       guardarLoc: "Save", locOk: "Saved. Your customers can see it now.", eMuni: "Enter the city or town where the business is.", eMapa: "That link isn't from Google Maps. Copy it from “Share” in Google Maps.", eLogo: "I couldn't upload that image. Use a PNG or JPG photo.",
+      negocioT: "My business", negNota: "Everything your customers see and how your assistant works, in one place.", volverNeg: "← My business",
+      resSrv: (n) => n + (n === 1 ? " service" : " services"), resPros: (n) => n + (n === 1 ? " staff member" : " staff members"), resDias: (f) => "Next: " + f, sinDias: "No upcoming closed days",
+      resNores: (n) => n ? n + (n === 1 ? " number" : " numbers") : "Nobody on the list", abrir: "Open", pasoMapa: "Exact location on Google Maps", pasoPagina: "Booking page turned on",
       tardeB: "⏱ Running 5 min late", pagT: "Booking page", pagOn: "On", pagOff: "Off", pagNota: "When it's on, your assistant's greeting has a “Book my appointment” button and your booking link opens this page. Each appointment uses only 2 messages.", encender: "Turn on", apagar: "Turn off", porPagina: "from the booking page",
       prod: "Products", probar: "Try it", clientesT: "Customers", tusClientes: "Your customers", clientesNota: "People who booked with your assistant in the last year. Message them from your WhatsApp: it costs you nothing.", buscar: "Search by name or number", todosC: "All", noVuelven: "Not back in 45+ days", sinClientes: "No customers booked by your assistant yet.", ultimaVisita: "Last appointment: ", citasN: " appointments", citaN: " appointment", invitar: "Invite", hace: "", diasN: " days ago", msjVolver: "Hi {n}, we miss you at {neg}. Want me to book you an appointment this week?", pasosT: "Getting started", pasosNota: "Complete these steps to get the most out of your assistant.", pasoSrv: "Your services and prices", pasoHor: "Your business hours", pasoWa: "Business WhatsApp connected", pasoGoogle: "Google Calendar connected", pasoClave: "Create your panel password", pasoProbar: "Try your assistant as a customer", pasoLink: "Share your booking link", ocultar: "Hide", irA: "Go", mesT: "This month", mesAntT: "Last month", citasAg: "appointments booked by your assistant", valorEst: "estimated value", clientesDist: "different customers", masPedido: "Most requested: ", sinDatosMes: "No appointments yet this month.", avisosT: "Assistant alerts", avisosNota: "New appointments, orders and customers who want to talk to you reach your business WhatsApp, sent by Franco IA.", delNegocio: "Business WhatsApp", extrasT: "Other numbers that get the alerts", extrasNota: "They can also sign in to this panel. Up to 5.", agregarNum: "Add number", eEsNegocio: "That's your business WhatsApp: it already gets the alerts.", resumenT: "Daily summary", resumenNota: "Every morning you get your schedule for the day (only on days with appointments).", encenderR: "Turn on", apagarR: "Turn off", activo: "On", apagado: "Off", probarT: "Try your assistant", abrirChat: "Open test chat", probarN: "It opens in a new tab, just like a WhatsApp chat. Write to it as if you were a customer. It uses everything you have set up right now, but it is only a test: it does not book on your calendar, save orders or message anyone.", reiniciarSim: "Start over", escribe: "Type a message", enLinea: "online", avisoDueno: "You would get: ", simCallado: "The assistant didn't reply: this chat was left for you to answer. Tap “Start over” to keep testing.", tusProd: "Your products", prodNota: "Your customers see them under “See products”. If someone taps “I want it”, I'll let you know on WhatsApp so you can arrange payment and delivery.", sinProd: "You have no products yet. If you sell something (creams, glasses, accessories…), add it here.", agregarProd: "Add product", editarProd: "Edit product", nombreProd: "Product name", descProd: "Short description (optional)", fotoProd: "Photo (optional)", elegirFoto: "Choose photo", cambiarFoto: "Change photo", quitarFoto: "Remove photo", subiendo: "Uploading photo…", eNombreProd: "Enter the product name.", ePrecioProd: "Check the price.", eRepProd: "You already have a product with that name.", eMaxProd: "Up to 30 products.", eFoto: "I couldn't upload that photo. Try another one (JPG or PNG).", pedidos: "Recent orders", sinPedidos: "No orders yet.", quitarProdQ: "Remove this product? Your customers won't see it anymore.", horarioBtn: "Schedule", horarioDe: "Schedule for ", igualNegocio: "Same as the business", horarioPropio: "Own schedule", usaNegocio: "Works during the business hours.", horPropioN: "Appointments are only offered on these days and times (and never when the business is closed).", horProG: "Done, I saved the schedule for ", inicio: "Home", hoyN: "Today", semN: "Upcoming in 7 days", yaPasaron: "Already past", pasoHoy1: "{n} appointment already took place today: see it in “Appointments”.", pasoHoyN: "{n} appointments already took place today: see them in “Appointments”.", sinProximaX: "", deBot: "By your assistant", proxima: "Next appointment", sinProxima: "You have no more appointments in the next 7 days.", tuAsistente: "Your assistant", respondiendo: "Answering your customers", enPausa: "Paused: not answering", proxCerrado: "Next closed day", atajos: "Shortcuts", verCitas: "See appointments", cerrarUnDia: "Close a day", ponerUnaPromo: "Add a promotion", compartirRes: "Copy my booking link", hoyMin: "today", citas: "Appointments", dias: "Closed days", promo: "Promotion", srv: "Services", hor: "Hours", pros: "Staff", cuenta: "Account", on: "On", off: "Paused", hoy: "Today", sem: "7 days", mes: "30 days",
       sinCitas: "No appointments.", todoDia: "All day", cancelar: "Cancel", whatsapp: "WhatsApp", cambiarPro: "Change staff", conQuien: "Who should take this appointment?", avisarCliente: "Let the customer know on WhatsApp",
@@ -492,7 +498,9 @@ textarea{width:100%;padding:12px 14px;border:1px solid #D2D2D7;border-radius:12p
   function pintarEstado() { $("estado").classList.toggle("off", est.pausado); $("estadoTxt").textContent = est.pausado ? L.off : L.on; }
   $("estado").addEventListener("click", () => abrirHoja(el("p", { cls: "msg" }, est.pausado ? L.encenderQ : L.pausarQ),
     el("div", { cls: "botones" }, btn(est.pausado ? L.encender : L.pausar, () => menu([{ op: est.pausado ? "adm_activar" : "adm_pausar" }]), est.pausado ? "ok" : "mal"), btn(L.volver, cerrarHoja))));
-  const VISTAS = () => [["inicio", L.inicio, vInicio], ["citas", L.citas, vCitas], ["clientes", L.clientesT, vClientes], ["dias", L.dias, vDias], ["promo", L.promo, vPromo], ["srv", L.srv, vSrv], ["prod", L.prod, vProd], ["probar", L.probar, vProbar], ["hor", L.hor, vHor], ["nores", L.noResp, vNoResp], ...(est.plan === "pro" ? [["pros", L.pros, vPros]] : []), ["cuenta", L.cuenta, vCuenta]];
+  const VISTAS = () => [["inicio", L.inicio, vInicio], ["citas", L.citas, vCitas], ["clientes", L.clientesT, vClientes], ["negocio", L.negocioT, vNegocio], ["promo", L.promo, vPromo], ["prod", L.prod, vProd], ["probar", L.probar, vProbar], ["cuenta", L.cuenta, vCuenta]];
+  // Partes de «Mi negocio»: se abren desde ahí (y desde los atajos) con un botón para volver; la pestaña que se marca es «Mi negocio».
+  const SUBVISTAS = () => [["srv", L.srv, vSrv], ["hor", L.hor, vHor], ["dias", L.dias, vDias], ["nores", L.noResp, vNoResp], ...(est.plan === "pro" ? [["pros", L.pros, vPros]] : [])];
   async function recargar() {
     let r;
     try { r = await api("estado"); } catch (e) { return false; }
@@ -501,15 +509,30 @@ textarea{width:100%;padding:12px 14px;border:1px solid #D2D2D7;border-radius:12p
     document.documentElement.lang = r.idioma === "en" ? "en" : "es";
     document.title = r.negocio; $("nombre").textContent = r.negocio;
     pintarEstado(); $("salir").textContent = L.salirCorto;
-    if (!VISTAS().some(([k]) => k === vista)) vista = "inicio";
+    if (![...VISTAS(), ...SUBVISTAS()].some(([k]) => k === vista)) vista = "inicio";
     $("tabs").replaceChildren(...VISTAS().map(([k, t]) => el("button", { type: "button", role: "tab", "aria-selected": String(k === vista), "data-k": k, on: () => { vista = k; recargarVista(); } }, t)));
     $("cab").classList.remove("oculto");
     return true;
   }
   function recargarVista() {
-    [...$("tabs").children].forEach((b) => b.setAttribute("aria-selected", String(b.dataset.k === vista)));
+    const sub = SUBVISTAS().find(([k]) => k === vista);
+    [...$("tabs").children].forEach((b) => b.setAttribute("aria-selected", String(b.dataset.k === (sub ? "negocio" : vista))));
+    let volver = document.getElementById("volverNeg");
+    if (!volver) { volver = el("div", { id: "volverNeg", style: "max-width:720px;margin:10px auto 0;padding:0 16px" }); $("main").before(volver); }
+    volver.replaceChildren(sub ? btn(L.volverNeg, () => { vista = "negocio"; recargarVista(); window.scrollTo(0, 0); }) : "");
     if (vista === "agendar") return vAgendar();
-    VISTAS().find(([k]) => k === vista)[2]();
+    (sub || VISTAS().find(([k]) => k === vista))[2]();
+  }
+  // «Mi negocio»: la página de citas (encendido, logo, ubicación, regla de cambios) y un acceso a cada parte, con un resumen de una línea.
+  function vNegocio() {
+    const ir = (k) => { vista = k; recargarVista(); window.scrollTo(0, 0); };
+    const hayHorario = Object.values(est.horarioDias || {}).some((x) => (x || []).length);
+    const cerr = (est.cerrados || []).filter((c) => c.fecha >= est.hoy).sort((a, b) => (a.fecha < b.fecha ? -1 : 1))[0];
+    const partes = [[L.srv, L.resSrv((est.servicios || []).length), "srv"], [L.hor, hayHorario && typeof est.horario === "string" ? est.horario.split("\n")[0] : "", "hor"],
+      ...(est.plan === "pro" ? [[L.pros, L.resPros((est.profesionales || []).length), "pros"]] : []),
+      [L.dias, cerr ? L.resDias(fechaCorta(cerr.fecha)) : L.sinDias, "dias"], [L.noResp, L.resNores((est.excluidos || []).length), "nores"]];
+    $("main").replaceChildren(el("p", { cls: "nota", style: "margin:4px 2px 10px" }, L.negNota), tarjetaLocal() || "",
+      el("div", { cls: "card" }, partes.map(([t, r, k]) => el("div", { cls: "fila" }, el("div", { cls: "txt" }, el("div", { cls: "t1" }, t), r ? el("div", { cls: "t2" }, r) : null), btn(L.abrir, () => ir(k))))));
   }
   const hora = (m) => { const h = Math.floor(m / 60), mm = String(m % 60).padStart(2, "0"); return ((h + 11) % 12 + 1) + ":" + mm + (est.idioma === "en" ? (h < 12 ? " AM" : " PM") : (h < 12 ? " a. m." : " p. m.")); };
   const fechaCorta = (f) => new Date(f + "T12:00:00Z").toLocaleDateString(est.idioma === "en" ? "en-US" : "es-CO", { weekday: "long", day: "numeric", month: "short", timeZone: "UTC" });
@@ -536,21 +559,25 @@ textarea{width:100%;padding:12px 14px;border:1px solid #D2D2D7;border-radius:12p
     const cerr = (est.cerrados || []).filter((c) => c.fecha >= est.hoy).sort((a, b) => (a.fecha < b.fecha ? -1 : 1))[0];
     const link = "https://" + (est.enlace || "francoia.com/reservar/?b=" + est.slug);
     const estado = el("div", { cls: "card" }, el("h2", {}, L.tuAsistente),
-      el("div", { cls: "fila" }, el("div", { cls: "txt" }, el("div", { cls: "t1" }, (est.pausado ? "⏸ " : "🟢 ") + (est.pausado ? L.enPausa : L.respondiendo)))),
+      est.pausado ? el("div", { cls: "fila" }, el("div", { cls: "txt" }, el("div", { cls: "t1" }, "⏸ " + L.enPausa))) : null,
       el("div", { cls: "fila" }, el("div", { cls: "txt" }, el("div", { cls: "t1" }, est.promo ? "🎁 " + est.promo.texto : L.sinPromo), est.promo ? el("div", { cls: "t2" }, L.promoAct) : null)),
       cerr ? el("div", { cls: "fila" }, el("div", { cls: "txt" }, el("div", { cls: "t1" }, fechaCorta(cerr.fecha)), el("div", { cls: "t2" }, L.proxCerrado))) : null);
     const atajos = el("div", { cls: "card" }, el("h2", {}, L.atajos), el("div", { cls: "atajos" },
-      btn(L.agBtn, () => { agSel.mover = null; ir("agendar"); }, "pri"), btn(L.verCitas, () => ir("citas")), btn(L.cerrarUnDia, () => ir("dias")), btn(L.ponerUnaPromo, () => ir("promo")),
-      est.slug ? btn(L.compartirRes, (e) => { navigator.clipboard?.writeText(link); e.target.textContent = L.copiado; try { localStorage.setItem("fia_compartio_" + slug, "1"); } catch {} }) : null));
+      btn(L.agBtn, () => { agSel.mover = null; ir("agendar"); }, "pri"), btn(L.verCitas, () => ir("citas")), btn(L.negocioT, () => ir("negocio")),
+      est.plan === "pro" ? btn(L.pros, () => ir("pros")) : null, btn(L.prod, () => ir("prod")), btn(L.cerrarUnDia, () => ir("dias")), btn(L.ponerUnaPromo, () => ir("promo"))));
     const mesC = el("div", { cls: "card" }, el("h2", {}, L.mesT), el("p", { cls: "vacio" }, L.cargando));
     const pasos = el("div");
     const pintarPasos = (google) => {
       const LS = (k) => { try { return !!localStorage.getItem(k + slug); } catch { return false; } };
-      if (LS("fia_pasos_ok_")) { pasos.replaceChildren(); return; }
+      const lo = est.local;
       const items = [[L.pasoSrv, (est.servicios || []).length > 0, "srv"], [L.pasoHor, Object.values(est.horarioDias || {}).some((x) => (x || []).length), "hor"],
-        [L.pasoWa, !!est.numeroNegocio, null], [L.pasoGoogle, google, null], [L.pasoClave, !!est.tieneClave, "cuenta"],
+        [L.pasoWa, !!est.numeroNegocio, null], [L.pasoGoogle, google, null], ...(est.tieneClave ? [[L.pasoClave, true, "cuenta"]] : []),
+        ...(lo ? [[L.pasoPagina, !!lo.pagina, "negocio"], [L.pasoMapa, !!lo.mapa || !lo.direccion, "negocio"]] : []),
         [L.pasoProbar, LS("fia_probo_"), "probar"], [L.pasoLink, LS("fia_compartio_"), "link"]];
-      if (items.every((x) => x[1])) { pasos.replaceChildren(); return; }
+      // «Ocultar» esconde lo pendiente de ese momento; si después aparece algo nuevo por hacer, la tarjeta vuelve.
+      const pendientes = items.filter((x) => !x[1]).map((x) => x[0]);
+      let ocultos = []; try { const v = localStorage.getItem("fia_pasos_ok_" + slug); ocultos = v === "1" ? items.map((x) => x[0]).filter((t) => t !== L.pasoPagina && t !== L.pasoMapa) : JSON.parse(v || "[]"); } catch {}
+      if (!pendientes.length || pendientes.every((x) => ocultos.includes(x))) { pasos.replaceChildren(); return; }
       pasos.replaceChildren(el("div", { cls: "card destacada" }, el("h2", {}, L.pasosT + " · " + items.filter((x) => x[1]).length + "/" + items.length), el("p", { cls: "nota" }, L.pasosNota),
         items.map(([t, hecho, k]) => el("div", { cls: "fila" }, el("div", { cls: "txt" }, el("div", { cls: "t1" + (hecho ? " pasada" : "") }, (hecho ? "✅ " : "◻️ ") + t)),
           !hecho && k === "link" ? el("div", { cls: "acc" }, btn(L.copiarL, (e) => { navigator.clipboard?.writeText(link); try { localStorage.setItem("fia_compartio_" + slug, "1"); } catch {} e.target.textContent = L.copiado; setTimeout(() => pintarPasos(true), 900); }),
@@ -559,11 +586,11 @@ textarea{width:100%;padding:12px 14px;border:1px solid #D2D2D7;border-radius:12p
               if (navigator.share) { try { await navigator.share({ text: texto, url: link }); } catch (e) {} } else window.open("https://wa.me/?text=" + encodeURIComponent(texto + " " + link), "_blank", "noopener");
               pintarPasos(true); }, "pri"))
           : !hecho && k ? btn(L.irA, () => ir(k)) : null)),
-        btn(L.ocultar, () => { try { localStorage.setItem("fia_pasos_ok_" + slug, "1"); } catch {} pasos.replaceChildren(); }, "ancho")));
+        btn(L.ocultar, () => { try { localStorage.setItem("fia_pasos_ok_" + slug, JSON.stringify(pendientes)); } catch {} pasos.replaceChildren(); }, "ancho")));
     };
     pintarPasos(true);
     const insC = el("div");
-    main.replaceChildren(banner(), pasos, tarjetaAcceso(), insC, cifras, prox, mesC, enlacesCliente() || "", estado, atajos);
+    main.replaceChildren(banner(), pasos, atajos, tarjetaAcceso(), insC, cifras, prox, mesC, enlacesCliente() || "", estado);
     pintarInsistentes(insC);
     api("mes").then((m) => {
       if (vista !== "inicio" || !m) return;
@@ -1206,8 +1233,6 @@ textarea{width:100%;padding:12px 14px;border:1px solid #D2D2D7;border-radius:12p
       el("div", { cls: "card" }, el("h2", {}, L.extrasT), el("p", { cls: "nota" }, L.extrasNota),
         est.admins.filter((a) => a !== est.numeroNegocio).map((a) => el("div", { cls: "fila" }, el("div", { cls: "t1" }, "+" + a + (a === est.yo ? " · " + L.tu : "")), a === est.yo ? null : btn(L.quitar, () => admins({ quitar: a }), "mal"))),
         numA, btn(L.agregarNum, () => admins({ agregar: numA.value }), "pri ancho"), errA),
-      el("div", { cls: "card" }, el("h2", {}, L.reservas), el("p", { cls: "nota", style: "word-break:break-all" }, link), btn(L.copiar, (e) => { navigator.clipboard?.writeText(link); e.target.textContent = L.copiado; }, "ancho")),
-      tarjetaLocal(),
       tarjetaReferidos(c.referidos),
       cardLlave,
       formClave(est.tieneClave ? L.cambiarClave : L.crearClaveT, est.tieneClave ? "" : L.crearClaveN, !est.tieneClave),
