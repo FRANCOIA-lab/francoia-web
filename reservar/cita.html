@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tu cita</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Agenda tu cita">
+<meta property="og:description" content="Elige el servicio, el día y la hora en un minuto.">
+<meta property="og:image" content="https://francoia.com/og-reservar.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Crect width='10' height='10' rx='2' fill='%23000'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:#fff;color:#111;font-family:Inter,-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;line-height:1.45;-webkit-font-smoothing:antialiased}
+main{max-width:520px;margin:0 auto;padding:16px 20px 140px}
+button{font:inherit;color:inherit;cursor:pointer}
+.cab{display:flex;align-items:center;gap:12px;padding:6px 0 12px}
+.logo{width:44px;height:44px;border-radius:12px;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex:none}
+.cab b{display:block;font-size:17px;font-weight:600}
+.cab small{display:block;font-size:13px;color:#5F6368}
+.hola{font-size:20px;font-weight:600;line-height:1.35;margin:4px 0 14px}
+.tabs{display:flex;gap:8px;padding-bottom:14px;border-bottom:1px solid #eee;margin-bottom:16px}
+.tab{flex:1;height:44px;border-radius:12px;border:1.5px solid #D0D4D9;background:#fff;font-weight:600;font-size:15px}
+.tab[aria-selected=true]{border-color:#111;background:#111;color:#fff}
+h2{font-size:13px;font-weight:600;color:#5F6368;letter-spacing:.04em;text-transform:uppercase;margin:18px 0 10px}
+.lista{display:flex;flex-direction:column;gap:10px}
+.op{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:62px;padding:12px 16px;border:1.5px solid #E3E5E8;border-radius:14px;background:#fff;text-align:left;width:100%}
+.op b{display:block;font-size:16px;font-weight:600}.op small{display:block;font-size:13px;color:#5F6368}.op span.p{font-weight:600;white-space:nowrap}
+.op[aria-pressed=true]{border:2px solid #0B7A45;background:#F4F8F5}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:10px 14px;min-height:44px;border-radius:12px;border:1.5px solid #E3E5E8;background:#fff;font-size:15px}
+.chip[aria-pressed=true]{border:2px solid #0B7A45;background:#F4F8F5;font-weight:600}
+.dias{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.dia{height:62px;border-radius:14px;border:1.5px solid #E3E5E8;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.dia span{font-size:12px;color:#5F6368}.dia b{font-size:17px}
+.dia[aria-pressed=true]{border:2px solid #0B7A45;background:#F4F8F5}.dia[aria-pressed=true] span{color:#0B7A45;font-weight:600}
+.dia.otra{border-style:dashed;border-color:#9AA0A6}
+.horas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hora{height:50px;border-radius:12px;border:1.5px solid #E3E5E8;background:#fff;font-weight:600;font-size:15px}
+.hora[aria-pressed=true]{background:#0B7A45;border-color:#0B7A45;color:#fff}
+.reloj-btn{margin-top:12px;width:100%;height:52px;display:flex;align-items:center;justify-content:center;gap:10px;border:1.5px dashed #9AA0A6;border-radius:12px;background:#fff;font-weight:600;font-size:15px}
+.nota{font-size:14px;color:#5F6368;margin-top:8px}
+.error{margin-top:12px;padding:12px 14px;border-radius:12px;background:#FCEEEE;color:#8C1D18;font-size:14px}
+.bien{margin-top:12px;padding:12px 14px;border-radius:12px;background:#E7F3EC;color:#0B5A33;font-size:14px}
+.pie{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #eee;padding:12px 20px calc(16px + env(safe-area-inset-bottom))}
+.pie>div{max-width:480px;margin:0 auto}
+.resumen{font-size:14px;color:#3C4043;margin-bottom:8px}
+.btn{width:100%;min-height:54px;border:0;border-radius:14px;background:#0B7A45;color:#fff;font-weight:600;font-size:17px}
+.btn[disabled]{background:#E3E5E8;color:#5F6368;cursor:default}
+.btn2{width:100%;min-height:50px;border:1.5px solid #D0D4D9;border-radius:14px;background:#fff;font-weight:600;font-size:15px;margin-top:10px}
+.cita{padding:16px;border:1.5px solid #E3E5E8;border-radius:16px;margin-bottom:12px}
+.cita b{display:block;font-size:17px}.cita small{display:block;color:#3C4043;font-size:14px;margin-top:2px}
+.cita .acc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.cita .acc button{height:46px;border-radius:12px;border:1.5px solid #D0D4D9;background:#fff;font-weight:600;font-size:14px}
+.cita .acc .rojo{border-color:#F2B8B5;color:#B3261E}
+.tarde{color:#0B7A45;font-weight:600;font-size:13px;margin-top:6px}
+input[type=text]{width:100%;height:52px;padding:0 16px;border:1.5px solid #D0D4D9;border-radius:12px;font:inherit;font-size:17px}
+label{display:block;font-size:14px;font-weight:600;margin:14px 0 8px}
+.ok{width:64px;height:64px;border-radius:50%;background:#E7F3EC;display:flex;align-items:center;justify-content:center;margin:20px auto 12px}
+h1{font-size:28px;line-height:1.2;font-weight:700;letter-spacing:-.4px}
+.centro{text-align:center}
+.caja{padding:16px;border:1.5px solid #E3E5E8;border-radius:16px;margin-top:16px;font-size:15px;line-height:1.6}
+.velo{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
+.hoja{width:100%;max-width:360px;background:#fff;border-radius:28px;padding:20px 18px 14px}
+.hoja .t{font-size:13px;color:#5F6368}.hoja .g{font-size:28px;font-weight:600;padding:2px 0 10px;border-bottom:1px solid #E3E5E8}
+.mesnav{display:flex;justify-content:space-between;align-items:center;margin:8px 0}
+.mesnav b{font-size:15px}
+.circ{width:44px;height:44px;border:0;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+.sem,.mes{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;justify-items:center}
+.sem{font-size:12px;color:#5F6368;font-weight:600;margin-bottom:4px}
+.mes button{width:40px;height:40px;border:0;border-radius:50%;background:#fff;font-size:15px}
+.mes button.hoy{border:1.5px solid #0B7A45;color:#0B7A45}
+.mes button[aria-pressed=true]{background:#0B7A45;color:#fff;font-weight:600}
+.mes button:disabled{color:#B0B5BA;cursor:default}
+.acciones{display:flex;justify-content:flex-end;gap:4px;margin-top:8px;align-items:center}
+.txtbtn{height:44px;padding:0 14px;border:0;border-radius:22px;background:#fff;color:#0B7A45;font-weight:600;font-size:15px}
+.display{display:flex;align-items:center;gap:8px;margin:12px 0 16px}
+.seg{width:92px;height:72px;border:0;border-radius:10px;background:#F1F3F4;font-size:44px;font-weight:500}
+.seg[aria-pressed=true]{background:#DCEFE4;color:#0B5A33}
+.ampm{display:flex;flex-direction:column;margin-left:auto;border:1.5px solid #9AA0A6;border-radius:10px;overflow:hidden}
+.ampm button{height:36px;width:56px;border:0;background:#fff;font-size:13px;font-weight:600}
+.ampm button[aria-pressed=true]{background:#DCEFE4;color:#0B5A33}
+.esfera{width:256px;height:256px;border-radius:50%;background:#EEF1F0;position:relative;margin:0 auto}
+.esfera button{position:absolute;width:40px;height:40px;border:0;border-radius:50%;background:transparent;font-size:15px;font-weight:500}
+.esfera button[aria-pressed=true]{background:#0B7A45;color:#fff}
+.aguja{position:absolute;left:127px;top:28px;width:2px;height:100px;background:#0B7A45;transform-origin:1px 100px}
+.centro-p{position:absolute;left:124px;top:124px;width:8px;height:8px;border-radius:50%;background:#0B7A45}
+.oculto{display:none!important}
+footer{margin-top:36px;text-align:center;font-size:12px;color:#86868B}
+footer a{color:#86868B}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"><div class="nota" style="padding:40px 0;text-align:center" id="carga">Cargando…</div></main>
+<div id="capa"></div>
+<script>
+(() => {
+"use strict";
+const qs = new URLSearchParams(location.search);
+const EN = qs.get("lang") === "en" || (!qs.get("lang") && /^en\b/i.test(navigator.language || "") && false);
+const T = EN ? {
+  cargando: "Loading…", vencido: "This link has expired. Write “Hi” to the business on WhatsApp and you'll get a new one.", abrirWa: "Open WhatsApp", noDisp: "This page isn't available right now.",
+  bienvenido: "Welcome!", pideNombre: "To get started, what's your name? We'll remember it next time.", tuNombre: "Your name", ej: "E.g.: Laura", continuar: "Continue", noPerfil: "We don't use your WhatsApp profile name. Only this business sees your name.",
+  holaNuevo: (x) => "Hi " + x + "! What would you like to book?", holaVuelve: (x, n) => "Hi " + x + ", great to see you again at " + n + "!",
+  agendar: "Book", mis: "My appointments", info: "Info", servicio: "1 · Choose the service", conQuien: "With whom?", libre: "Whoever is free", dia: "2 · Day and time", otra: "Other", fecha: "date",
+  hoy: "Today", manana: "Tomorrow", dias: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], diasL: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], mesesC: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+  meses: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], sem: ["M", "T", "W", "T", "F", "S", "S"],
+  horasDe: (d) => "Free times · " + d, eligeDia: "Choose a day to see free times.", sinHoras: "No free times that day. Choose another day or pick a time on the clock.", cargandoH: "Checking the schedule…",
+  relojBtn: "Prefer another time? Pick it on the clock", elijaFecha: "Choose the date", eligeHora: "Choose the time", cancelar: "Cancel", aceptar: "OK", escribe: "Type the time", ejHora: "E.g.: 10:15 or 4 pm",
+  noEntendi: "I didn't understand the time. Type it like this: 10:15 or 4 pm.", ocupada: "That time isn't available. Please choose another time.", primeroDia: "First choose the day.", cerradoDia: "The business is closed that day.",
+  resumenVacio: "Choose day and time to continue.", confirmar: "Confirm appointment", confirmarCambio: "Confirm change", cambiando: "Changing: ", aNombre: " · booked under ",
+  listo: (x) => "All set, " + x + "!", listoCambio: (x) => "All set, " + x + "! Appointment changed", agregarCal: "Add to my calendar", comoLlegar: "Get directions", verMis: "See my appointments", waConf: "You'll also get the confirmation on WhatsApp.",
+  sinCitas: "You have no upcoming appointments. Tap “Book” to get one.", cambiar: "Change", vtarde: "Running late", cancelarC: "Cancel", avisadoTarde: "Notified: you'll be up to 5 minutes late.",
+  tardeT: "Running a few minutes late", tardeX: (n) => "We'll let " + n + " know you'll be up to 5 minutes late. After 5 minutes, the business may give your slot to someone else; if you'll be later, better change the time.", tardeB: "Let them know (up to 5 min)",
+  tardeOk: "Done, the business can already see it.", cancT: "Cancel your appointment?", cancX: (c) => c + ". The time will be freed for someone else.", cancB: "Yes, cancel", cancOk: "Your appointment was cancelled.", volver: "Back",
+  hablar: "Talk to someone", hablarOk: "Done, we've let the business know. They'll message you on WhatsApp.", direccion: "Address", horario: "Prices: each service in “Book” shows its price and duration.",
+  ocupadoTarde: "Someone just took that time. Please choose another.", maximo: (m) => "You already have " + m + " upcoming appointments. Change or cancel one to book another.", error: "Something went wrong. Please try again.", ajustada: "The business adjusted this appointment; ask them directly to change it.",
+  hecho: "Created with", min: "min", a: " at ", minutos: "minutes", enPunto: "o'clock",
+} : {
+  cargando: "Cargando…", vencido: "Este enlace venció. Escríbele «Hola» al negocio por WhatsApp y te llega uno nuevo.", abrirWa: "Abrir WhatsApp", noDisp: "Esta página no está disponible en este momento.",
+  bienvenido: "¡Bienvenido!", pideNombre: "Para empezar, ¿cómo te llamas? Así te reconocemos la próxima vez.", tuNombre: "Tu nombre", ej: "Ej.: Laura", continuar: "Continuar", noPerfil: "No usamos el nombre de tu perfil de WhatsApp. Tu nombre solo lo ve este negocio.",
+  holaNuevo: (x) => "¡Hola " + x + "! ¿Qué te gustaría agendar?", holaVuelve: (x, n) => "¡Hola " + x + ", qué bueno tenerte de nuevo en " + n + "!",
+  agendar: "Agendar", mis: "Mis citas", info: "Información", servicio: "1 · Elige el servicio", conQuien: "¿Con quién?", libre: "Con quien esté libre", dia: "2 · Día y hora", otra: "Otra", fecha: "fecha",
+  hoy: "Hoy", manana: "Mañana", dias: ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"], diasL: ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"], mesesC: ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"],
+  meses: ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"], sem: ["L", "M", "M", "J", "V", "S", "D"],
+  horasDe: (d) => "Horas libres · " + d, eligeDia: "Elige un día para ver las horas libres.", sinHoras: "No quedan horas libres ese día. Elige otro día o una hora en el reloj.", cargandoH: "Revisando la agenda…",
+  relojBtn: "¿Prefieres otra hora? Elígela en el reloj", elijaFecha: "Elige la fecha", eligeHora: "Elige la hora", cancelar: "Cancelar", aceptar: "Aceptar", escribe: "Escribe la hora", ejHora: "Ej.: 10:15 o 4 pm",
+  noEntendi: "No entendí la hora. Escríbela así: 10:15 o 4 pm.", ocupada: "Esa hora no se encuentra disponible. Elige otra hora, por favor.", primeroDia: "Primero elige el día.", cerradoDia: "Ese día el negocio no atiende.",
+  resumenVacio: "Elige día y hora para continuar.", confirmar: "Confirmar cita", confirmarCambio: "Confirmar cambio", cambiando: "Cambiando: ", aNombre: " · a nombre de ",
+  listo: (x) => "¡Listo, " + x + "!", listoCambio: (x) => "¡Listo, " + x + "! Cita cambiada", agregarCal: "Agregar a mi calendario", comoLlegar: "Cómo llegar", verMis: "Ver mis citas", waConf: "También te llega la confirmación por WhatsApp.",
+  sinCitas: "No tienes citas próximas. Toca «Agendar» para pedir una.", cambiar: "Cambiar", vtarde: "Voy tarde", cancelarC: "Cancelar", avisadoTarde: "Avisado: llegas hasta 5 minutos tarde.",
+  tardeT: "Voy unos minutos tarde", tardeX: (n) => "Le avisamos a " + n + " que llegas hasta 5 minutos tarde. Pasados los 5 minutos, el negocio podría darle tu turno a otra persona; si vas a tardar más, mejor cambia la hora.", tardeB: "Avisar (hasta 5 min)",
+  tardeOk: "Listo, el negocio ya lo ve.", cancT: "¿Cancelar tu cita?", cancX: (c) => c + ". La hora queda libre para otra persona.", cancB: "Sí, cancelar", cancOk: "Tu cita quedó cancelada.", volver: "Volver",
+  hablar: "Hablar con alguien", hablarOk: "Listo, ya le avisamos al negocio. Te escriben por WhatsApp.", direccion: "Dirección", horario: "Precios: en «Agendar» cada servicio muestra su valor y duración.",
+  ocupadoTarde: "Alguien acaba de tomar esa hora. Elige otra, por favor.", maximo: (m) => "Ya tienes " + m + " citas próximas. Cambia o cancela alguna para agendar otra.", error: "Algo falló. Intenta de nuevo, por favor.", ajustada: "El negocio ajustó esta cita; para cambiarla, escríbele directamente.",
+  hecho: "Creado con", min: "min", a: " a las ", minutos: "minutos", enPunto: "en punto",
+};
+document.documentElement.lang = EN ? "en" : "es";
+const slug = qs.get("b") || "", acceso = qs.get("a") || "";
+const $app = document.getElementById("app"), $capa = document.getElementById("capa");
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const API = "https://xbtzxugiyhmwgsomlnmh.supabase.co/functions/v1/" + slug + "?reserva=";
+const pedir = async (accion, cuerpo, extra = "") => {
+  const r = await fetch(API + accion + extra + (cuerpo ? "" : "&a=" + encodeURIComponent(acceso)), cuerpo ? { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ a: acceso, ...cuerpo }) } : {});
+  return r.json().catch(() => ({ ok: false, motivo: "red" }));
+};
+if (!/^bot-[a-z0-9-]{3,48}$/.test(slug) || !/^[A-Za-z0-9_-]{20,40}$/.test(acceso)) { $app.innerHTML = '<p class="error">' + esc(T.vencido) + "</p>"; return; }
+history.replaceState(null, "", location.pathname + location.search + location.hash);   // sin rastro del acceso en otras páginas
+const pad = (n) => (n < 10 ? "0" : "") + n;
+const h12 = (m) => { const h = Math.floor(m / 60), mm = m % 60; return EN ? ((h % 12) || 12) + ":" + pad(mm) + (h < 12 ? " am" : " pm") : ((h % 12) || 12) + ":" + pad(mm) + (h < 12 ? " a. m." : " p. m."); };
+const fd = (f) => new Date(f + "T12:00:00");
+const largo = (f) => { const d = fd(f); return EN ? T.diasL[d.getDay()] + ", " + T.mesesC[d.getMonth()] + " " + d.getDate() : T.diasL[d.getDay()] + " " + d.getDate() + " " + T.mesesC[d.getMonth()]; };
+const Mayus = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const fechaTxt = (d) => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+const icono = { atras: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>',
+  adelante: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>',
+  reloj: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  teclado: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>',
+  ok: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0B7A45" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>' };
+
+const E = { info: null, nombre: "", citas: [], tardes: new Set(), pant: "agendar", srv: null, pro: "", dia: null, horas: null, sel: null, mover: null, aviso: "", avisoMis: "", hecha: null, cargandoH: false };
+const leerHora = (t) => { const m = String(t).toLowerCase().replace(/\s+/g, " ").trim().match(/^(\d{1,2})(?:[:.h ](\d{2}))?\s*(a\.?\s?m\.?|p\.?\s?m\.?|am|pm)?$/); if (!m) return null;
+  let h = +m[1]; const mm = m[2] ? +m[2] : 0; if (mm > 59 || h > 23) return null; if (m[3]) { const pm = m[3][0] === "p"; if (h === 12) h = pm ? 12 : 0; else if (pm) h += 12; } else if (h >= 1 && h <= 7) h += 12; return h * 60 + mm; };
+
+async function arrancar() {
+  const [info, yo] = await Promise.all([fetch(API + "info").then((r) => r.json()).catch(() => null), pedir("yo")]);
+  if (!yo || yo.motivo === "acceso") return vencido(info);
+  if (!info || !info.ok) { $app.innerHTML = '<p class="error">' + esc(T.noDisp) + "</p>"; return; }
+  E.info = info; E.nombre = yo.nombre || ""; E.citas = yo.citas || []; E.tardes = new Set(yo.tarde || []);
+  document.title = info.negocio;
+  if (location.hash === "#mis") E.pant = "mis";
+  if (!E.nombre) return pantallaNombre();
+  pintar();
+}
+function vencido(info) {
+  const num = info && info.numero ? info.numero : "";
+  $app.innerHTML = '<div class="centro" style="padding-top:40px"><p style="font-size:17px">' + esc(T.vencido) + "</p>" + (num ? '<a class="btn" style="display:flex;align-items:center;justify-content:center;margin-top:20px;text-decoration:none" href="https://wa.me/' + esc(num) + '?text=' + encodeURIComponent(EN ? "Hi" : "Hola") + '">' + esc(T.abrirWa) + "</a>" : "") + "</div>";
+}
+const cabecera = () => '<div class="cab"><div class="logo">' + esc((E.info.negocio || "?").split(/\s+/).map((x) => x[0]).join("").slice(0, 2).toUpperCase()) + '</div><div><b>' + esc(E.info.negocio) + "</b>" + (E.info.direccion ? "<small>" + esc(E.info.direccion) + "</small>" : "") + "</div></div>";
+function pantallaNombre() {
+  $app.innerHTML = cabecera() + '<h1 style="margin-top:20px">' + esc(T.bienvenido) + '</h1><p style="margin-top:10px;font-size:17px;color:#3C4043">' + esc(T.pideNombre) + '</p><label for="nom">' + esc(T.tuNombre) + '</label><input type="text" id="nom" maxlength="40" autocomplete="given-name" placeholder="' + esc(T.ej) + '"><div id="err"></div><button class="btn" id="seguir" style="margin-top:16px">' + esc(T.continuar) + '</button><p class="nota">' + esc(T.noPerfil) + "</p>";
+  const ir = async () => { const v = document.getElementById("nom").value.replace(/\s+/g, " ").trim(); if (v.length < 2) { document.getElementById("err").innerHTML = '<div class="error">' + esc(T.tuNombre) + "</div>"; return; }
+    const r = await pedir("nombre", { nombre: v.charAt(0).toUpperCase() + v.slice(1) }); if (!r.ok) return manejar(r, "err"); E.nombre = r.nombre; E.nuevo = true; pintar(); };
+  document.getElementById("seguir").onclick = ir; document.getElementById("nom").onkeydown = (e) => { if (e.key === "Enter") ir(); };
+}
+function manejar(r, donde) {
+  if (r.motivo === "acceso") return vencido(E.info);
+  const m = r.motivo === "ocupado" ? T.ocupadoTarde : r.motivo === "maximo" ? T.maximo(r.maximo || 3) : r.motivo === "ajustada" ? T.ajustada : T.error;
+  if (donde === "agendar") { E.aviso = m; pintar(); } else if (donde === "mis") { E.avisoMis = m; pintar(); } else { const el = document.getElementById(donde); if (el) el.innerHTML = '<div class="error">' + esc(m) + "</div>"; }
+}
+function pintar() {
+  const i = E.info, hola = E.nuevo || !E.citas.length ? T.holaNuevo(E.nombre) : T.holaVuelve(E.nombre, i.negocio);
+  let h = cabecera() + '<div class="hola">' + esc(hola) + '</div><div class="tabs" role="tablist">' +
+    ["agendar", "mis", "info"].map((k) => '<button class="tab" role="tab" aria-selected="' + (E.pant === k || (k === "agendar" && E.pant === "hecha")) + '" data-tab="' + k + '">' + esc(T[k]) + "</button>").join("") + "</div>";
+  if (E.pant === "agendar") h += vistaAgendar(); else if (E.pant === "hecha") h += vistaHecha(); else if (E.pant === "mis") h += vistaMis(); else h += vistaInfo();
+  h += '<footer>' + esc(T.hecho) + ' <a href="https://francoia.com" rel="noopener">Franco IA</a></footer>';
+  $app.innerHTML = h;
+  $app.querySelectorAll("[data-tab]").forEach((b) => b.onclick = () => { E.pant = b.dataset.tab; E.aviso = ""; E.avisoMis = ""; if (E.pant === "agendar" && E.hecha) { E.hecha = null; } if (E.pant === "mis") refrescar(); pintar(); });
+  enlazar();
+}
+async function refrescar() { const yo = await pedir("yo"); if (yo.motivo === "acceso") return vencido(E.info); if (yo.ok) { E.citas = yo.citas || []; E.tardes = new Set(yo.tarde || []); if (E.pant === "mis") pintar(); } }
+const servicio = () => E.info.servicios.find((s) => s.id === E.srv);
+function vistaAgendar() {
+  const i = E.info; let h = "";
+  if (E.mover) { const c = E.citas.find((x) => x.id === E.mover); if (c) h += '<div class="bien">' + esc(T.cambiando + c.servicio + " · " + Mayus(largo(c.fecha)) + " " + h12(c.min)) + "</div>"; }
+  h += "<h2>" + esc(T.servicio) + '</h2><div class="lista">';
+  const cats = [...new Set(i.servicios.map((s) => s.categoria || ""))];
+  for (const cat of cats) {
+    if (cats.length > 1 && cat) h += '<div class="nota" style="margin:8px 0 0;font-weight:600;color:#111">' + esc(cat) + "</div>";
+    for (const s of i.servicios.filter((x) => (x.categoria || "") === cat)) h += '<button class="op" data-srv="' + esc(s.id) + '" aria-pressed="' + (E.srv === s.id) + '"><span><b>' + esc(s.nombre) + "</b>" + (s.duracion ? "<small>" + s.duracion + " " + T.min + "</small>" : "") + '</span><span class="p">' + esc(s.precio || "") + "</span></button>";
+  }
+  h += "</div>";
+  if (!E.srv) return h;
+  const pros = (i.profesionales || []).filter((p) => !p.servicios || !p.servicios.length || p.servicios.includes(E.srv));
+  if (pros.length) h += "<h2>" + esc(T.conQuien) + '</h2><div class="chips"><button class="chip" data-pro="" aria-pressed="' + (!E.pro) + '">' + esc(T.libre) + "</button>" + pros.map((p) => '<button class="chip" data-pro="' + esc(p.id) + '" aria-pressed="' + (E.pro === p.id) + '">' + esc(p.nombre.split(" ")[0]) + "</button>").join("") + "</div>";
+  h += "<h2>" + esc(T.dia) + '</h2><div class="dias">';
+  const hoy = fechaTxt(new Date()), man = fechaTxt(new Date(Date.now() + 86400000));
+  const siete = i.dias.slice(0, 7);
+  for (const d of siete) { const x = fd(d.fecha); h += '<button class="dia" data-dia="' + d.fecha + '" aria-pressed="' + (E.dia === d.fecha) + '"><span>' + esc(d.fecha === hoy ? T.hoy : d.fecha === man ? T.manana : T.dias[x.getDay()]) + "</span><b>" + x.getDate() + "</b></button>"; }
+  const fuera = E.dia && !siete.some((d) => d.fecha === E.dia);
+  h += '<button class="dia otra" id="otraFecha" aria-pressed="' + !!fuera + '"><span>' + esc(fuera ? T.dias[fd(E.dia).getDay()] : T.otra) + "</span><b>" + esc(fuera ? String(fd(E.dia).getDate()) : T.fecha) + "</b></button></div>";
+  if (E.dia) {
+    h += '<h2 style="text-transform:none;letter-spacing:0;font-size:14px;color:#111">' + esc(T.horasDe(largo(E.dia))) + "</h2>";
+    if (E.cargandoH) h += '<p class="nota">' + esc(T.cargandoH) + "</p>";
+    else if (E.horas && E.horas.length) { h += '<div class="horas">' + E.horas.slice(0, 6).map((x) => '<button class="hora" data-min="' + x.min + '" aria-pressed="' + (E.sel === x.min) + '">' + esc(h12(x.min)) + "</button>").join("") + "</div>";
+      if (E.sel !== null && !E.horas.slice(0, 6).some((x) => x.min === E.sel)) h += '<div class="bien">' + esc(h12(E.sel)) + "</div>"; }
+    else if (E.horas) h += '<p class="nota">' + esc(T.sinHoras) + "</p>" + (E.sel !== null ? '<div class="bien">' + esc(h12(E.sel)) + "</div>" : "");
+  } else h += '<p class="nota">' + esc(T.eligeDia) + "</p>";
+  h += '<button class="reloj-btn" id="reloj">' + icono.reloj + esc(T.relojBtn) + "</button>";
+  if (E.aviso) h += '<div class="error">' + esc(E.aviso) + "</div>";
+  const s = servicio(), listo = s && E.dia && E.sel !== null;
+  h += '<div style="height:120px"></div><div class="pie"><div><div class="resumen">' + esc(listo ? Mayus(largo(E.dia)) + " · " + h12(E.sel) + " · " + s.nombre + T.aNombre + E.nombre : T.resumenVacio) + '</div><button class="btn" id="confirmar"' + (listo ? "" : " disabled") + ">" + esc(E.mover ? T.confirmarCambio : T.confirmar) + "</button></div></div>";
+  return h;
+}
+async function cargarHoras() {
+  if (!E.srv || !E.dia) return;
+  E.cargandoH = true; E.horas = null; pintar();
+  const r = await fetch(API + "horas&srv=" + encodeURIComponent(E.srv) + "&fecha=" + E.dia + (E.pro ? "&pro=" + encodeURIComponent(E.pro) : "")).then((x) => x.json()).catch(() => null);
+  E.cargandoH = false; E.horas = r && r.ok ? r.horas : []; pintar();
+}
+function enlazar() {
+  $app.querySelectorAll("[data-srv]").forEach((b) => b.onclick = () => { E.srv = b.dataset.srv; E.sel = null; E.aviso = ""; if (E.dia) cargarHoras(); else pintar(); });
+  $app.querySelectorAll("[data-pro]").forEach((b) => b.onclick = () => { E.pro = b.dataset.pro; E.sel = null; cargarHoras(); });
+  $app.querySelectorAll("[data-dia]").forEach((b) => b.onclick = () => { E.dia = b.dataset.dia; E.sel = null; E.aviso = ""; cargarHoras(); });
+  $app.querySelectorAll("[data-min]").forEach((b) => b.onclick = () => { E.sel = Number(b.dataset.min); E.aviso = ""; pintar(); });
+  const of = document.getElementById("otraFecha"); if (of) of.onclick = abrirCalendario;
+  const rl = document.getElementById("reloj"); if (rl) rl.onclick = abrirReloj;
+  const cf = document.getElementById("confirmar"); if (cf) cf.onclick = confirmar;
+  $app.querySelectorAll("[data-mover]").forEach((b) => b.onclick = () => { const c = E.citas.find((x) => x.id === b.dataset.mover); if (!c) return; E.mover = c.id; E.srv = c.srv || null; E.pro = c.proId || ""; E.dia = null; E.sel = null; E.horas = null; E.pant = "agendar"; pintar(); });
+  $app.querySelectorAll("[data-tarde]").forEach((b) => b.onclick = () => hojaConfirmar(T.tardeT, T.tardeX(E.info.negocio), T.tardeB, "#0B7A45", async () => { const r = await pedir("tarde", { id: b.dataset.tarde }); if (!r.ok) return manejar(r, "mis"); E.tardes.add(b.dataset.tarde); E.avisoMis = T.tardeOk; pintar(); }));
+  $app.querySelectorAll("[data-cancelar]").forEach((b) => b.onclick = () => { const c = E.citas.find((x) => x.id === b.dataset.cancelar); hojaConfirmar(T.cancT, T.cancX(c.servicio + ", " + largo(c.fecha) + T.a + h12(c.min)), T.cancB, "#B3261E", async () => { const r = await pedir("cancelar", { id: c.id }); if (!r.ok) return manejar(r, "mis"); E.citas = E.citas.filter((x) => x.id !== c.id); E.avisoMis = T.cancOk; pintar(); }); });
+  $app.querySelectorAll("[data-hablar]").forEach((b) => b.onclick = async () => { b.disabled = true; const r = await pedir("hablar", {}); if (r.motivo === "acceso") return vencido(E.info); E.avisoMis = r.ok ? T.hablarOk : T.error; if (E.pant === "info") E.avisoInfo = E.avisoMis; pintar(); });
+  const ag = document.getElementById("agregarCal"); if (ag) ag.onclick = agregarCalendario;
+  const vm = document.getElementById("verMis"); if (vm) vm.onclick = () => { E.pant = "mis"; E.hecha = null; refrescar(); pintar(); };
+}
+async function confirmar() {
+  const s = servicio(); if (!s || !E.dia || E.sel === null) return;
+  const b = document.getElementById("confirmar"); b.disabled = true;
+  const r = await pedir("agendar", { srv: s.id, pro: E.pro, fecha: E.dia, min: E.sel, ...(E.mover ? { mover: E.mover } : {}) });
+  if (!r.ok) { E.sel = null; if (r.motivo === "ocupado") cargarHoras(); return manejar(r, "agendar"); }
+  E.hecha = r.cita; E.pant = "hecha"; E.mover = null; E.srv = null; E.dia = null; E.sel = null; E.horas = null; E.nuevo = false;
+  refrescar(); pintar(); window.scrollTo(0, 0);
+}
+function vistaHecha() {
+  const c = E.hecha;
+  return '<div class="ok">' + icono.ok + '</div><h1 class="centro">' + esc(c.movida ? T.listoCambio(E.nombre) : T.listo(E.nombre)) + '</h1><div class="caja">' + esc(c.servicio + (c.pro ? " · " + c.pro : "")) + "<br><b>" + esc(Mayus(c.texto)) + "</b>" + (c.valor ? "<br>" + esc(c.valor) : "") + (c.direccion ? "<br>" + esc(c.direccion) : "") + "</div>" +
+    '<button class="btn" id="agregarCal" style="margin-top:16px">' + esc(T.agregarCal) + "</button>" + (c.direccion ? '<a class="btn2" style="display:flex;align-items:center;justify-content:center;text-decoration:none;color:#111" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(c.direccion + ", " + E.info.negocio) + '">' + esc(T.comoLlegar) + "</a>" : "") +
+    '<button class="btn2" id="verMis">' + esc(T.verMis) + '</button><p class="nota centro">' + esc(T.waConf) + "</p>";
+}
+function agregarCalendario() {
+  const c = E.hecha; const ini = new Date(c.fecha + "T00:00:00"); const s = E.info.servicios.find((x) => x.nombre === c.servicio); const dur = (s && s.duracion) || 30;
+  const f = (min) => { const d = new Date(ini.getTime() + min * 60000); return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + "T" + pad(d.getHours()) + pad(d.getMinutes()) + "00"; };
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Franco IA//Citas//ES", "BEGIN:VEVENT", "UID:" + Date.now() + "@francoia.com", "DTSTART:" + f(c.min), "DTEND:" + f(c.min + dur), "SUMMARY:" + c.servicio + " — " + E.info.negocio, "LOCATION:" + (c.direccion || ""), "BEGIN:VALARM", "TRIGGER:-PT1H", "ACTION:DISPLAY", "DESCRIPTION:" + c.servicio, "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = "cita.ics"; document.body.appendChild(a); a.click(); a.remove();
+}
+function vistaMis() {
+  let h = "";
+  if (!E.citas.length) h += '<p class="nota" style="font-size:15px">' + esc(T.sinCitas) + "</p>";
+  for (const c of E.citas) h += '<div class="cita"><b>' + esc(Mayus(largo(c.fecha)) + " · " + h12(c.min)) + "</b><small>" + esc(c.servicio + (c.pro ? " · " + c.pro : "")) + "</small>" + (E.tardes.has(c.id) ? '<div class="tarde">' + esc(T.avisadoTarde) + "</div>" : "") +
+    '<div class="acc"><button data-mover="' + esc(c.id) + '"' + (c.ajustada ? " disabled" : "") + ">" + esc(T.cambiar) + '</button><button data-tarde="' + esc(c.id) + '"' + (E.tardes.has(c.id) ? " disabled" : "") + ">" + esc(T.vtarde) + '</button><button class="rojo" data-cancelar="' + esc(c.id) + '">' + esc(T.cancelarC) + "</button></div></div>";
+  if (E.avisoMis) h += '<div class="bien">' + esc(E.avisoMis) + "</div>";
+  h += '<button class="btn2" data-hablar="1">' + esc(T.hablar) + "</button>";
+  return h;
+}
+function vistaInfo() {
+  const i = E.info;
+  return (i.direccion ? '<div class="caja"><b>' + esc(T.direccion) + ":</b> " + esc(i.direccion) + '</div><a class="btn2" style="display:flex;align-items:center;justify-content:center;text-decoration:none;color:#111" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(i.direccion + ", " + i.negocio) + '">' + esc(T.comoLlegar) + "</a>" : "") +
+    (i.indicaciones && i.indicaciones.length ? '<div class="caja">' + i.indicaciones.map(esc).join("<br>") + "</div>" : "") + '<p class="nota">' + esc(T.horario) + "</p>" + (E.avisoInfo ? '<div class="bien">' + esc(E.avisoInfo) + "</div>" : "") + '<button class="btn2" data-hablar="1">' + esc(T.hablar) + "</button>";
+}
+function hojaConfirmar(titulo, texto, boton, color, alSi) {
+  $capa.innerHTML = '<div class="velo" role="dialog" aria-modal="true"><div class="hoja" style="border-radius:20px"><div style="font-size:20px;font-weight:700">' + esc(titulo) + '</div><p style="margin-top:10px;color:#3C4043">' + esc(texto) + '</p><button class="btn" id="si" style="margin-top:16px;background:' + color + '">' + esc(boton) + '</button><button class="btn2" id="no">' + esc(T.volver) + "</button></div></div>";
+  document.getElementById("no").onclick = () => { $capa.innerHTML = ""; };
+  document.getElementById("si").onclick = async (e) => { e.target.disabled = true; await alSi(); $capa.innerHTML = ""; };
+}
+// ---------- Calendario al estilo Google ----------
+function abrirCalendario() {
+  const abiertos = new Set(E.info.dias.map((d) => fd(d.fecha).getDay())), cerrados = new Set(E.info.cerrados || []);
+  const hoy = fechaTxt(new Date()); const base = E.dia ? fd(E.dia) : new Date(); let y = base.getFullYear(), m = base.getMonth(), elegido = E.dia;
+  const pinta = () => {
+    const primero = new Date(y, m, 1), hueco = (primero.getDay() + 6) % 7, nd = new Date(y, m + 1, 0).getDate(); let celdas = "";
+    for (let i = 0; i < hueco; i++) celdas += "<span></span>";
+    for (let d = 1; d <= nd; d++) { const f = fechaTxt(new Date(y, m, d)), off = f < hoy || !abiertos.has(new Date(y, m, d).getDay()) || cerrados.has(f);
+      celdas += '<button data-f="' + f + '"' + (off ? " disabled" : "") + ' class="' + (f === hoy ? "hoy" : "") + '" aria-pressed="' + (elegido === f) + '" aria-label="' + esc(largo(f)) + '">' + d + "</button>"; }
+    const tk = elegido ? fd(elegido) : null, min = y * 12 + m <= new Date().getFullYear() * 12 + new Date().getMonth();
+    $capa.innerHTML = '<div class="velo" role="dialog" aria-modal="true"><div class="hoja"><div class="t">' + esc(T.elijaFecha) + '</div><div class="g">' + esc(tk ? (EN ? T.dias[tk.getDay()] + ", " + T.mesesC[tk.getMonth()] + " " + tk.getDate() : T.dias[tk.getDay()].toLowerCase() + ", " + tk.getDate() + " " + T.mesesC[tk.getMonth()]) : "—") + '</div>' +
+      '<div class="mesnav"><b>' + esc(T.meses[m] + " " + y) + '</b><div style="display:flex;gap:4px"><button class="circ" id="ant" aria-label="‹"' + (min ? " disabled" : "") + ">" + icono.atras + '</button><button class="circ" id="sig" aria-label="›">' + icono.adelante + "</button></div></div>" +
+      '<div class="sem">' + T.sem.map((s) => "<span>" + s + "</span>").join("") + '</div><div class="mes">' + celdas + '</div><div class="acciones"><button class="txtbtn" id="cc">' + esc(T.cancelar) + '</button><button class="txtbtn" id="ca">' + esc(T.aceptar) + "</button></div></div></div>";
+    $capa.querySelectorAll("[data-f]").forEach((b) => b.onclick = () => { elegido = b.dataset.f; pinta(); });
+    document.getElementById("ant").onclick = () => { if (!min) { m--; if (m < 0) { m = 11; y--; } pinta(); } };
+    document.getElementById("sig").onclick = () => { if (y * 12 + m < new Date().getFullYear() * 12 + new Date().getMonth() + 12) { m++; if (m > 11) { m = 0; y++; } pinta(); } };
+    document.getElementById("cc").onclick = () => { $capa.innerHTML = ""; };
+    document.getElementById("ca").onclick = () => { $capa.innerHTML = ""; if (elegido) { E.dia = elegido; E.sel = null; E.aviso = ""; cargarHoras(); } };
+  };
+  pinta();
+}
+// ---------- Reloj al estilo Google ----------
+function abrirReloj() {
+  if (!E.srv) return;
+  const R = { modo: "h", h: 10, m: 0, pm: false, teclado: false, aviso: "", txt: "" };
+  const pinta = () => {
+    let nums = "", sel = 0;
+    for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6, x = 128 + 100 * Math.sin(a) - 20, yv = 128 - 100 * Math.cos(a) - 20, val = R.modo === "h" ? (i === 0 ? 12 : i) : i * 5, on = R.modo === "h" ? R.h === val : R.m === val; if (on) sel = i;
+      nums += '<button data-v="' + val + '" style="left:' + x.toFixed(1) + "px;top:" + yv.toFixed(1) + 'px" aria-pressed="' + on + '" aria-label="' + (R.modo === "h" ? val + " " + T.enPunto : val + " " + T.minutos) + '">' + (R.modo === "h" ? val : pad(val)) + "</button>"; }
+    $capa.innerHTML = '<div class="velo" role="dialog" aria-modal="true"><div class="hoja"><div class="t">' + esc(T.eligeHora + (E.dia ? " · " + largo(E.dia) : "")) + "</div>" +
+      (R.teclado ? '<label for="th">' + esc(T.escribe) + '</label><input type="text" id="th" placeholder="' + esc(T.ejHora) + '" value="' + esc(R.txt) + '">'
+        : '<div class="display"><button class="seg" id="mh" aria-pressed="' + (R.modo === "h") + '">' + R.h + '</button><div style="font-size:44px">:</div><button class="seg" id="mm" aria-pressed="' + (R.modo === "m") + '">' + pad(R.m) + '</button><div class="ampm"><button id="am" aria-pressed="' + !R.pm + '">' + (EN ? "AM" : "a. m.") + '</button><button id="pm" aria-pressed="' + R.pm + '">' + (EN ? "PM" : "p. m.") + "</button></div></div>" +
+          '<div class="esfera"><div class="aguja" style="transform:rotate(' + sel * 30 + 'deg)"></div><div class="centro-p"></div>' + nums + "</div>") +
+      (R.aviso ? '<div class="error">' + esc(R.aviso) + "</div>" : "") +
+      '<div class="acciones"><button class="circ" id="tg" aria-label="' + esc(R.teclado ? T.eligeHora : T.escribe) + '" style="margin-right:auto">' + (R.teclado ? icono.reloj : icono.teclado) + '</button><button class="txtbtn" id="rc">' + esc(T.cancelar) + '</button><button class="txtbtn" id="ra">' + esc(T.aceptar) + "</button></div></div></div>";
+    $capa.querySelectorAll("[data-v]").forEach((b) => b.onclick = () => { const v = Number(b.dataset.v); if (R.modo === "h") { R.h = v; R.modo = "m"; } else R.m = v; R.aviso = ""; pinta(); });
+    const g = (id, f) => { const el = document.getElementById(id); if (el) el.onclick = f; };
+    g("mh", () => { R.modo = "h"; pinta(); }); g("mm", () => { R.modo = "m"; pinta(); }); g("am", () => { R.pm = false; pinta(); }); g("pm", () => { R.pm = true; pinta(); });
+    g("tg", () => { R.teclado = !R.teclado; R.aviso = ""; pinta(); }); g("rc", () => { $capa.innerHTML = ""; });
+    const th = document.getElementById("th"); if (th) { th.oninput = () => { R.txt = th.value; }; th.focus(); }
+    g("ra", async () => {
+      if (!E.dia) { R.aviso = T.primeroDia; return pinta(); }
+      const min = R.teclado ? leerHora(R.txt) : ((R.h % 12) + (R.pm ? 12 : 0)) * 60 + R.m;
+      if (min === null) { R.aviso = T.noEntendi; return pinta(); }
+      const r = await fetch(API + "libre&a=" + encodeURIComponent(acceso) + "&srv=" + encodeURIComponent(E.srv) + "&fecha=" + E.dia + "&min=" + min + (E.pro ? "&pro=" + encodeURIComponent(E.pro) : "")).then((x) => x.json()).catch(() => null);
+      if (r && r.motivo === "acceso") { $capa.innerHTML = ""; return vencido(E.info); }
+      if (!r || !r.ok) { R.aviso = T.error; return pinta(); }
+      if (!r.libre) { R.aviso = T.ocupada; return pinta(); }
+      $capa.innerHTML = ""; E.sel = min; E.aviso = ""; pintar();
+    });
+  };
+  pinta();
+}
+arrancar().catch(() => { $app.innerHTML = '<p class="error">' + esc(T.error) + "</p>"; });
+})();
+</script>
+</body>
+</html>
