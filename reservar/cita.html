@@ -134,6 +134,9 @@ const T = EN ? {
   ocupadoTarde: "Someone just took that time. Please choose another.", maximo: (m) => "You already have " + m + " upcoming appointments. Change or cancel one to book another.", error: "Something went wrong. Please try again.", ajustada: "The business adjusted this appointment; ask them directly to change it.",
   hecho: "Created with", min: "min", a: " at ", minutos: "minutes", enPunto: "o'clock",
   otraVez: "Again?", otraVezX: (s, p) => s + (p ? " with " + p : "") + " · tap and pick the soonest time", pronto: "⚡ As soon as possible", buscandoP: "Looking for the soonest time…", sinPronto: "No free times in the next 2 weeks. Pick a date on the calendar.",
+  donde: "Where?", enLocal: "🏪 At the shop", aDomicilio: "🏠 Home visit", tuDir: "Your address", tuMuni: "City or town", tuRef: "Details (optional)", ejDir: "E.g.: 123 Main St", ejMuni: "E.g.: Austin", ejRef: "E.g.: Gate code, apt 302",
+  vamos: (z) => "We go to: " + z + ".", costoDom: (pro, desde) => "The home-visit fee is agreed with " + (pro || "the professional") + (desde ? " (from " + desde + ")" : "") + ".", domMover: "Home visit at the same address: ",
+  faltaDir: "Write your address and your city so we can get there.", noDom: "That service isn't offered as a home visit.", infoDom: (z) => "🏠 We also do home visits" + (z ? " in " + z : "") + ".",
   googleCal: "Add to Google Calendar", pubT: "Book in a minute", pubX: "Tap the button, say hi and you'll get your personal link to book, change or cancel. No apps or sign-ups.", pubBtn: "Book on WhatsApp", pubSrv: "Services and prices",
   volverWa: "Back to WhatsApp", limite: (h) => "Changes and cancellations up to " + h + (h === 1 ? " hour" : " hours") + " before the appointment.", limiteCita: (h) => "Less than " + h + (h === 1 ? " hour" : " hours") + " to go: to change it, talk to the business.",
   limiteErr: (h) => "Your appointment is in less than " + h + (h === 1 ? " hour" : " hours") + ", so it can no longer be changed or canceled here. Tap “Talk to someone”.",
@@ -156,6 +159,9 @@ const T = EN ? {
   ocupadoTarde: "Alguien acaba de tomar esa hora. Elige otra, por favor.", maximo: (m) => "Ya tienes " + m + " citas próximas. Cambia o cancela alguna para agendar otra.", error: "Algo falló. Intenta de nuevo, por favor.", ajustada: "El negocio ajustó esta cita; para cambiarla, escríbele directamente.",
   hecho: "Creado con", min: "min", a: " a las ", minutos: "minutos", enPunto: "en punto",
   otraVez: "¿Otra vez?", otraVezX: (s, p) => s + (p ? " con " + p : "") + " · toca y te buscamos la hora más pronta", pronto: "⚡ Lo más pronto posible", buscandoP: "Buscando la hora más pronta…", sinPronto: "No hay horas libres en las próximas 2 semanas. Elige una fecha en el calendario.",
+  donde: "¿Dónde?", enLocal: "🏪 En el local", aDomicilio: "🏠 A domicilio", tuDir: "Tu dirección", tuMuni: "Municipio o ciudad", tuRef: "Referencias (opcional)", ejDir: "Ej.: Carrera 52 #59-398", ejMuni: "Ej.: Guarne", ejRef: "Ej.: Portería, apto 302",
+  vamos: (z) => "Vamos a: " + z + ".", costoDom: (pro, desde) => "El valor del domicilio lo acuerdas con " + (pro || "el profesional") + (desde ? " (desde " + desde + ")" : "") + ".", domMover: "Domicilio en la misma dirección: ",
+  faltaDir: "Escribe tu dirección y tu municipio para poder llegar.", noDom: "Ese servicio no se hace a domicilio.", infoDom: (z) => "🏠 También atendemos a domicilio" + (z ? " en " + z : "") + ".",
   googleCal: "Agregar a Google Calendar", pubT: "Agenda tu cita en un minuto", pubX: "Toca el botón, saluda y te llega tu enlace personal para agendar, cambiar o cancelar. Sin apps ni registros.", pubBtn: "Agendar por WhatsApp", pubSrv: "Servicios y precios",
   volverWa: "Volver a WhatsApp", limite: (h) => "Puedes cambiar o cancelar hasta " + h + (h === 1 ? " hora" : " horas") + " antes de tu cita.", limiteCita: (h) => "Faltan menos de " + h + (h === 1 ? " hora" : " horas") + ": para cambiarla, habla con el negocio.",
   limiteErr: (h) => "Tu cita es en menos de " + h + (h === 1 ? " hora" : " horas") + ", así que ya no se puede cambiar ni cancelar por aquí. Toca «Hablar con alguien».",
@@ -185,7 +191,7 @@ const icono = { atras: '<svg width="20" height="20" viewBox="0 0 24 24" fill="no
   teclado: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>',
   ok: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0B7A45" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>' };
 
-const E = { info: null, nombre: "", citas: [], tardes: new Set(), pant: "agendar", srv: null, pro: "", dia: null, horas: null, sel: null, grupo: null, irA: "", ultima: null, buscando: false, mover: null, aviso: "", avisoMis: "", hecha: null, cargandoH: false };
+const E = { info: null, nombre: "", citas: [], tardes: new Set(), pant: "agendar", srv: null, pro: "", dia: null, horas: null, sel: null, grupo: null, irA: "", ultima: null, buscando: false, dom: false, domDir: "", domMuni: "", domRef: "", moverDom: null, mover: null, aviso: "", avisoMis: "", hecha: null, cargandoH: false };
 const leerHora = (t) => { const m = String(t).toLowerCase().replace(/\s+/g, " ").trim().match(/^(\d{1,2})(?:[:.h ](\d{2}))?\s*(a\.?\s?m\.?|p\.?\s?m\.?|am|pm)?$/); if (!m) return null;
   let h = +m[1]; const mm = m[2] ? +m[2] : 0; if (mm > 59 || h > 23) return null; if (m[3]) { const pm = m[3][0] === "p"; if (h === 12) h = pm ? 12 : 0; else if (pm) h += 12; } else if (h >= 1 && h <= 7) h += 12; return h * 60 + mm; };
 
@@ -212,7 +218,7 @@ function pantallaNombre() {
 }
 function manejar(r, donde) {
   if (r.motivo === "acceso") return vencido(E.info);
-  const m = r.motivo === "ocupado" ? T.ocupadoTarde : r.motivo === "maximo" ? T.maximo(r.maximo || 3) : r.motivo === "ajustada" ? T.ajustada : r.motivo === "limite" ? T.limiteErr(r.horas || E.info.limite) : T.error;
+  const m = r.motivo === "ocupado" ? T.ocupadoTarde : r.motivo === "maximo" ? T.maximo(r.maximo || 3) : r.motivo === "ajustada" ? T.ajustada : r.motivo === "limite" ? T.limiteErr(r.horas || E.info.limite) : r.motivo === "direccion" ? T.faltaDir : r.motivo === "domicilio" ? T.noDom : T.error;
   if (donde === "agendar") { E.aviso = m; pintar(); } else if (donde === "mis") { E.avisoMis = m; pintar(); } else { const el = document.getElementById(donde); if (el) el.innerHTML = '<div class="error">' + esc(m) + "</div>"; }
 }
 function pintar() {
@@ -249,7 +255,20 @@ function vistaAgendar() {
   } else h += i.servicios.map(boton).join("");
   h += "</div>";
   if (!E.srv) return h;
-  const pros = (i.profesionales || []).filter((p) => !p.servicios || !p.servicios.length || p.servicios.includes(E.srv));
+  const domOk = !!(i.domicilio && i.domicilio.servicios.includes(E.srv));
+  if (!domOk) E.dom = false;
+  if (domOk && !E.moverDom) {
+    h += '<h2 data-paso="donde">' + esc(T.donde) + '</h2><div class="chips"><button class="chip" data-dom="0" aria-pressed="' + !E.dom + '">' + esc(T.enLocal) + '</button><button class="chip" data-dom="1" aria-pressed="' + E.dom + '">' + esc(T.aDomicilio) + "</button></div>";
+    if (E.dom) {
+      const proN = E.pro ? ((i.profesionales || []).find((p) => p.id === E.pro) || {}).nombre : "";
+      h += '<label for="dDir">' + esc(T.tuDir) + '</label><input type="text" id="dDir" maxlength="120" autocomplete="street-address" placeholder="' + esc(T.ejDir) + '" value="' + esc(E.domDir) + '">' +
+        '<label for="dMuni">' + esc(T.tuMuni) + '</label><input type="text" id="dMuni" maxlength="60" autocomplete="address-level2" placeholder="' + esc(T.ejMuni) + '" value="' + esc(E.domMuni) + '">' +
+        '<label for="dRef">' + esc(T.tuRef) + '</label><input type="text" id="dRef" maxlength="120" placeholder="' + esc(T.ejRef) + '" value="' + esc(E.domRef) + '">' +
+        '<p class="nota">' + esc((i.domicilio.zona ? T.vamos(i.domicilio.zona) + " " : "") + T.costoDom(proN, i.domicilio.desde)) + "</p>";
+    }
+  } else if (E.moverDom) h += '<div class="bien">' + esc(T.domMover + E.moverDom.lugar) + "</div>";
+  const pros = (i.profesionales || []).filter((p) => (!p.servicios || !p.servicios.length || p.servicios.includes(E.srv)) && (!E.dom || i.domicilio.pros.includes(p.id)));
+  if (E.pro && !pros.some((p) => p.id === E.pro)) E.pro = "";
   if (pros.length) h += '<h2 data-paso="pro">' + esc(T.conQuien) + '</h2><div class="chips"><button class="chip" data-pro="" aria-pressed="' + (!E.pro) + '">' + esc(T.libre) + "</button>" + pros.map((p) => '<button class="chip" data-pro="' + esc(p.id) + '" aria-pressed="' + (E.pro === p.id) + '">' + esc(p.nombre.split(" ")[0]) + "</button>").join("") + "</div>";
   h += '<h2 data-paso="dia">' + esc(T.dia) + '</h2><button class="pronto" id="pronto"' + (E.buscando ? " disabled" : "") + ">" + esc(E.buscando ? T.buscandoP : T.pronto) + '</button><div class="dias">';
   const hoy = fechaTxt(new Date()), man = fechaTxt(new Date(Date.now() + 86400000));
@@ -267,14 +286,14 @@ function vistaAgendar() {
   h += '<button class="reloj-btn" id="reloj">' + icono.reloj + esc(T.relojBtn) + "</button>";
   if (E.aviso) h += '<div class="error">' + esc(E.aviso) + "</div>";
   const s = servicio(), listo = s && E.dia && E.sel !== null;
-  h += '<div style="height:120px"></div><div class="pie"><div><div class="resumen">' + esc(listo ? Mayus(largo(E.dia)) + " · " + h12(E.sel) + " · " + s.nombre + T.aNombre + E.nombre : T.resumenVacio) + '</div><button class="btn" id="confirmar"' + (listo ? "" : " disabled") + ">" + esc(E.mover ? T.confirmarCambio : T.confirmar) + "</button></div></div>";
+  h += '<div style="height:120px"></div><div class="pie"><div><div class="resumen">' + esc(listo ? Mayus(largo(E.dia)) + " · " + h12(E.sel) + " · " + s.nombre + (E.dom ? " · 🏠" : "") + T.aNombre + E.nombre : T.resumenVacio) + '</div><button class="btn" id="confirmar"' + (listo ? "" : " disabled") + ">" + esc(E.mover ? T.confirmarCambio : T.confirmar) + "</button></div></div>";
   return h;
 }
 // «Lo más pronto posible»: el servidor busca el primer turno libre y deja elegido ese día y esa hora.
 async function buscarPronto() {
   if (!E.srv || E.buscando) return;
   E.buscando = true; E.aviso = ""; pintar();
-  const r = await pedir("pronto", null, "&srv=" + encodeURIComponent(E.srv) + (E.pro ? "&pro=" + encodeURIComponent(E.pro) : ""));
+  const r = await pedir("pronto", null, "&srv=" + encodeURIComponent(E.srv) + (E.pro ? "&pro=" + encodeURIComponent(E.pro) : "") + (E.dom ? "&dom=1" : ""));
   E.buscando = false;
   if (r.motivo === "acceso") return vencido(E.info);
   if (!r.ok) { E.aviso = T.error; return pintar(); }
@@ -284,11 +303,12 @@ async function buscarPronto() {
 async function cargarHoras() {
   if (!E.srv || !E.dia) return;
   E.cargandoH = true; E.horas = null; pintar();
-  const r = await fetch(API + "horas&srv=" + encodeURIComponent(E.srv) + "&fecha=" + E.dia + (E.pro ? "&pro=" + encodeURIComponent(E.pro) : "")).then((x) => x.json()).catch(() => null);
+  const r = await fetch(API + "horas&srv=" + encodeURIComponent(E.srv) + "&fecha=" + E.dia + (E.pro ? "&pro=" + encodeURIComponent(E.pro) : "") + (E.dom ? "&dom=1" : "")).then((x) => x.json()).catch(() => null);
   E.cargandoH = false; E.horas = r && r.ok ? r.horas : []; pintar();
 }
 function enlazar() {
-  $app.querySelectorAll("[data-srv]").forEach((b) => b.onclick = () => { E.srv = b.dataset.srv; E.sel = null; E.aviso = ""; E.grupo = null; E.irA = (E.info.profesionales || []).some((p) => !p.servicios || !p.servicios.length || p.servicios.includes(E.srv)) ? "pro" : "dia"; if (E.dia) cargarHoras(); else pintar(); });
+  $app.querySelectorAll("[data-srv]").forEach((b) => b.onclick = () => { E.srv = b.dataset.srv; E.sel = null; E.aviso = ""; E.grupo = null; if (!E.moverDom) E.dom = false;
+    E.irA = E.info.domicilio && E.info.domicilio.servicios.includes(E.srv) && !E.moverDom ? "donde" : (E.info.profesionales || []).some((p) => !p.servicios || !p.servicios.length || p.servicios.includes(E.srv)) ? "pro" : "dia"; if (E.dia) cargarHoras(); else pintar(); });
   $app.querySelectorAll("[data-grupo]").forEach((b) => b.onclick = () => { const g = [...new Set(E.info.servicios.map((s) => s.grupo || ""))][Number(b.dataset.grupo)]; E.grupo = E.grupo === g ? null : g; if (E.grupo) E.irA = "g" + b.dataset.grupo; pintar(); });
   $app.querySelectorAll("[data-pro]").forEach((b) => b.onclick = () => { E.pro = b.dataset.pro; E.sel = null; E.irA = "dia"; if (E.dia) cargarHoras(); else pintar(); });
   $app.querySelectorAll("[data-dia]").forEach((b) => b.onclick = () => { E.dia = b.dataset.dia; E.sel = null; E.aviso = ""; E.irA = "horas"; cargarHoras(); });
@@ -296,9 +316,11 @@ function enlazar() {
   const of = document.getElementById("otraFecha"); if (of) of.onclick = abrirCalendario;
   const ov = document.getElementById("otraVez"); if (ov) ov.onclick = () => { E.srv = E.ultima.srv; E.pro = E.ultima.pro || ""; E.grupo = null; E.sel = null; E.aviso = ""; buscarPronto(); };
   const pr = document.getElementById("pronto"); if (pr) pr.onclick = buscarPronto;
+  $app.querySelectorAll("[data-dom]").forEach((b) => b.onclick = () => { E.dom = b.dataset.dom === "1"; E.sel = null; E.aviso = ""; E.irA = E.dom ? "donde" : "dia"; if (E.dia) cargarHoras(); else pintar(); });
+  [["dDir", "domDir"], ["dMuni", "domMuni"], ["dRef", "domRef"]].forEach(([id, k]) => { const x = document.getElementById(id); if (x) x.oninput = () => { E[k] = x.value; }; });
   const rl = document.getElementById("reloj"); if (rl) rl.onclick = abrirReloj;
   const cf = document.getElementById("confirmar"); if (cf) cf.onclick = confirmar;
-  $app.querySelectorAll("[data-mover]").forEach((b) => b.onclick = () => { const c = E.citas.find((x) => x.id === b.dataset.mover); if (!c) return; E.mover = c.id; E.srv = c.srv || null; E.grupo = null; E.pro = c.proId || ""; E.dia = null; E.sel = null; E.horas = null; E.pant = "agendar"; pintar(); });
+  $app.querySelectorAll("[data-mover]").forEach((b) => b.onclick = () => { const c = E.citas.find((x) => x.id === b.dataset.mover); if (!c) return; E.mover = c.id; E.srv = c.srv || null; E.grupo = null; E.pro = c.proId || ""; E.moverDom = c.dom || null; E.dom = !!c.dom; E.dia = null; E.sel = null; E.horas = null; E.pant = "agendar"; pintar(); });
   $app.querySelectorAll("[data-tarde]").forEach((b) => b.onclick = () => hojaConfirmar(T.tardeT, T.tardeX(E.info.negocio), T.tardeB, "#0B7A45", async () => { const r = await pedir("tarde", { id: b.dataset.tarde }); if (!r.ok) return manejar(r, "mis"); E.tardes.add(b.dataset.tarde); E.avisoMis = T.tardeOk; pintar(); }));
   $app.querySelectorAll("[data-cancelar]").forEach((b) => b.onclick = () => { const c = E.citas.find((x) => x.id === b.dataset.cancelar); hojaConfirmar(T.cancT, T.cancX(c.servicio + ", " + largo(c.fecha) + T.a + h12(c.min)), T.cancB, "#B3261E", async () => { const r = await pedir("cancelar", { id: c.id }); if (!r.ok) return manejar(r, "mis"); E.citas = E.citas.filter((x) => x.id !== c.id); E.avisoMis = T.cancOk; pintar(); }); });
   $app.querySelectorAll("[data-hablar]").forEach((b) => b.onclick = async () => { b.disabled = true; const r = await pedir("hablar", {}); if (r.motivo === "acceso") return vencido(E.info); E.avisoMis = r.ok ? T.hablarOk : T.error; if (E.pant === "info") E.avisoInfo = E.avisoMis; pintar(); });
@@ -307,16 +329,19 @@ function enlazar() {
 }
 async function confirmar() {
   const s = servicio(); if (!s || !E.dia || E.sel === null) return;
+  if (E.dom && !E.moverDom && (E.domDir.trim().length < 5 || E.domMuni.trim().length < 2)) { E.aviso = T.faltaDir; E.irA = "donde"; return pintar(); }
   const b = document.getElementById("confirmar"); b.disabled = true;
-  const r = await pedir("agendar", { srv: s.id, pro: E.pro, fecha: E.dia, min: E.sel, ...(E.mover ? { mover: E.mover } : {}) });
+  const dom = E.dom ? (E.moverDom ? { mover: true } : { dir: E.domDir, muni: E.domMuni, ref: E.domRef }) : null;
+  const r = await pedir("agendar", { srv: s.id, pro: E.pro, fecha: E.dia, min: E.sel, ...(E.mover ? { mover: E.mover } : {}), ...(dom ? { dom } : {}) });
   if (!r.ok) { E.sel = null; if (r.motivo === "ocupado") cargarHoras(); return manejar(r, "agendar"); }
-  E.hecha = r.cita; E.pant = "hecha"; E.mover = null; E.srv = null; E.dia = null; E.sel = null; E.horas = null; E.nuevo = false;
+  E.hecha = r.cita; E.pant = "hecha"; E.mover = null; E.moverDom = null; E.dom = false; E.srv = null; E.dia = null; E.sel = null; E.horas = null; E.nuevo = false;
   refrescar(); pintar(); window.scrollTo(0, 0);
 }
 function vistaHecha() {
   const c = E.hecha;
   return '<div class="ok">' + icono.ok + '</div><h1 class="centro">' + esc(c.movida ? T.listoCambio(E.nombre) : T.listo(E.nombre)) + '</h1><div class="caja">' + esc(c.servicio + (c.pro ? " · " + c.pro : "")) + "<br><b>" + esc(Mayus(c.texto)) + "</b>" + (c.valor ? "<br>" + esc(c.valor) : "") + (c.direccion ? "<br>" + esc(c.direccion) : "") + "</div>" +
-    '<button class="btn" id="agregarCal" style="margin-top:16px">' + esc(T.agregarCal) + "</button>" + '<a class="btn2" target="_blank" rel="noopener" href="' + esc(enlaceGoogle(c)) + '">' + esc(T.googleCal) + "</a>" + (E.info.mapa ? '<a class="btn2" target="_blank" rel="noopener" href="' + esc(E.info.mapa) + '">' + esc(T.comoLlegar) + "</a>" : "") +
+    '<button class="btn" id="agregarCal" style="margin-top:16px">' + esc(T.agregarCal) + "</button>" + '<a class="btn2" target="_blank" rel="noopener" href="' + esc(enlaceGoogle(c)) + '">' + esc(T.googleCal) + "</a>" + (E.info.mapa && !c.dom ? '<a class="btn2" target="_blank" rel="noopener" href="' + esc(E.info.mapa) + '">' + esc(T.comoLlegar) + "</a>" : "") +
+    (c.dom ? '<p class="nota centro">' + esc(T.costoDom(c.pro, E.info.domicilio && E.info.domicilio.desde)) + "</p>" : "") +
     '<button class="btn2" id="verMis">' + esc(T.verMis) + "</button>" + volverWa() + (E.info.limite ? '<p class="nota centro">' + esc(T.limite(E.info.limite)) + "</p>" : "") + '<p class="nota centro">' + esc(T.waConf) + "</p>";
 }
 // Enlace «Agregar a Google Calendar» con la hora del negocio (su zona horaria), sin descargar archivos.
@@ -337,7 +362,7 @@ function vistaMis() {
   let h = "";
   if (!E.citas.length) h += '<p class="nota" style="font-size:15px">' + esc(T.sinCitas) + "</p>";
   const lim = Number(E.info.limite || 0), cerca = (c) => lim > 0 && new Date(c.fecha + "T" + pad(Math.floor(c.min / 60)) + ":" + pad(c.min % 60) + ":00").getTime() - Date.now() < lim * 3600000;
-  for (const c of E.citas) h += '<div class="cita"><b>' + esc(Mayus(largo(c.fecha)) + " · " + h12(c.min)) + "</b><small>" + esc(c.servicio + (c.pro ? " · " + c.pro : "")) + "</small>" + (E.tardes.has(c.id) ? '<div class="tarde">' + esc(T.avisadoTarde) + "</div>" : "") +
+  for (const c of E.citas) h += '<div class="cita"><b>' + esc(Mayus(largo(c.fecha)) + " · " + h12(c.min)) + "</b><small>" + esc(c.servicio + (c.pro ? " · " + c.pro : "")) + "</small>" + (c.dom ? "<small>🏠 " + esc(c.dom.lugar) + "</small>" : "") + (E.tardes.has(c.id) ? '<div class="tarde">' + esc(T.avisadoTarde) + "</div>" : "") +
     '<div class="acc"><button data-mover="' + esc(c.id) + '"' + (c.ajustada || cerca(c) ? " disabled" : "") + ">" + esc(T.cambiar) + '</button><button data-tarde="' + esc(c.id) + '"' + (E.tardes.has(c.id) ? " disabled" : "") + ">" + esc(T.vtarde) + '</button><button class="rojo" data-cancelar="' + esc(c.id) + '"' + (cerca(c) ? " disabled" : "") + ">" + esc(T.cancelarC) + "</button></div>" +
     (cerca(c) ? '<div class="lim">' + esc(T.limiteCita(lim)) + "</div>" : "") + "</div>";
   if (E.citas.length && lim) h += '<p class="nota">' + esc(T.limite(lim)) + "</p>";
@@ -348,7 +373,7 @@ function vistaMis() {
 function vistaInfo() {
   const i = E.info;
   return (i.direccion ? '<div class="caja"><b>' + esc(T.direccion) + ":</b> " + esc(i.direccion) + "</div>" : "") + (i.mapa ? '<a class="btn2" target="_blank" rel="noopener" href="' + esc(i.mapa) + '">' + esc(T.comoLlegar) + "</a>" : "") +
-    (i.limite ? '<p class="nota">' + esc(T.limite(i.limite)) + "</p>" : "") +
+    (i.limite ? '<p class="nota">' + esc(T.limite(i.limite)) + "</p>" : "") + (i.domicilio ? '<p class="nota">' + esc(T.infoDom(i.domicilio.zona) + " " + T.costoDom("", i.domicilio.desde)) + "</p>" : "") +
     (i.indicaciones && i.indicaciones.length ? '<div class="caja">' + i.indicaciones.map(esc).join("<br>") + "</div>" : "") + '<p class="nota">' + esc(T.horario) + "</p>" + (E.avisoInfo ? '<div class="bien">' + esc(E.avisoInfo) + "</div>" : "") + '<button class="btn2" data-hablar="1">' + esc(T.hablar) + "</button>" + volverWa();
 }
 function hojaConfirmar(titulo, texto, boton, color, alSi) {
@@ -400,7 +425,7 @@ function abrirReloj() {
       if (!E.dia) { R.aviso = T.primeroDia; return pinta(); }
       const min = R.teclado ? leerHora(R.txt) : ((R.h % 12) + (R.pm ? 12 : 0)) * 60 + R.m;
       if (min === null) { R.aviso = T.noEntendi; return pinta(); }
-      const r = await fetch(API + "libre&a=" + encodeURIComponent(acceso) + "&srv=" + encodeURIComponent(E.srv) + "&fecha=" + E.dia + "&min=" + min + (E.pro ? "&pro=" + encodeURIComponent(E.pro) : "")).then((x) => x.json()).catch(() => null);
+      const r = await fetch(API + "libre&a=" + encodeURIComponent(acceso) + "&srv=" + encodeURIComponent(E.srv) + "&fecha=" + E.dia + "&min=" + min + (E.pro ? "&pro=" + encodeURIComponent(E.pro) : "") + (E.dom ? "&dom=1" : "")).then((x) => x.json()).catch(() => null);
       if (r && r.motivo === "acceso") { $capa.innerHTML = ""; return vencido(E.info); }
       if (!r || !r.ok) { R.aviso = T.error; return pinta(); }
       if (!r.libre) { R.aviso = T.ocupada; return pinta(); }
@@ -425,7 +450,7 @@ async function paginaPublica() {
   $app.innerHTML = cabecera() + '<h1 style="margin-top:14px">' + esc(T.pubT) + '</h1><p style="margin:8px 0 16px;color:#3C4043">' + esc(T.pubX) + "</p>" + wa +
     "<h2>" + esc(T.pubSrv) + '</h2><div class="lista">' + lista + "</div>" +
     (info.direccion ? '<div class="caja" style="margin-top:16px"><b>' + esc(T.direccion) + ":</b> " + esc(info.direccion) + "</div>" : "") + (info.mapa ? '<a class="btn2" target="_blank" rel="noopener" href="' + esc(info.mapa) + '">' + esc(T.comoLlegar) + "</a>" : "") +
-    (info.limite ? '<p class="nota">' + esc(T.limite(info.limite)) + "</p>" : "") + '<div style="margin-top:16px">' + wa + "</div>" +
+    (info.limite ? '<p class="nota">' + esc(T.limite(info.limite)) + "</p>" : "") + (info.domicilio ? '<p class="nota">' + esc(T.infoDom(info.domicilio.zona) + " " + T.costoDom("", info.domicilio.desde)) + "</p>" : "") + '<div style="margin-top:16px">' + wa + "</div>" +
     '<footer>' + esc(T.hecho) + ' <a href="https://francoia.com" rel="noopener">Franco IA</a></footer>';
 }
 (publico ? paginaPublica() : arrancar()).catch(() => { $app.innerHTML = '<p class="error">' + esc(T.error) + "</p>"; });

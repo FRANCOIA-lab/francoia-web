@@ -140,6 +140,8 @@ footer{background:#F5F5F7}
 <input type="text" id="direccion" maxlength="150" autocomplete="street-address">
 <label class="campo" for="municipio" data-t="muniL">Municipio o ciudad del local</label>
 <input type="text" id="municipio" maxlength="60" autocomplete="address-level2">
+<div id="mapaPrev" hidden><label class="campo" data-t="verMapaL">Así te encuentra Google Maps</label><iframe id="mapaIfr" title="Google Maps" loading="lazy" style="width:100%;height:200px;border:0;border-radius:12px;background:#F5F5F7"></iframe>
+<p class="sub" data-t="verMapaN">¿No es el punto exacto? Ábrelo en Google Maps, búscalo, toca «Compartir», copia el enlace y pégalo abajo.</p><a id="mapaAbrir" target="_blank" rel="noopener" data-t="verMapaB">Abrir en Google Maps</a></div>
 <label class="campo" for="mapa" data-t="mapaL">Enlace de Google Maps del local (opcional)</label>
 <input type="url" id="mapa" maxlength="300" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="https://maps.app.goo.gl/…">
 <p class="sub" data-t="mapaN">En Google Maps busca tu negocio, toca «Compartir» y copia el enlace. Así tus clientes llegan al punto exacto.</p>
@@ -201,7 +203,7 @@ var EN={valora:'Price after assessment (set by the professional when they see th
  festL:'Public holidays',festAbre:'Open as usual',festCierra:'Closed',festDom:'Sunday hours',
  dias:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],diasCortos:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],cerrado:'Closed',lav:'Monday to Friday',lavSub:'Tap a day to close it (for example, if you’re closed on Mondays).',porDia:'I’d rather set different hours for each day',simple:'Back to simple hours',pausa:'+ Add a break (e.g. lunch)',a:'to',
  prosT:'Your team',prosSub:'Write each professional’s name, separated by commas. If it’s just you, leave it empty.',
- citasT:'On every confirmation',dirL:'Business address (optional)',muniL:'City or town where the business is',mapaL:'Google Maps link of your business (optional)',mapaN:'In Google Maps, find your business, tap “Share” and copy the link. That way your customers arrive at the exact spot.',indL:'Something the assistant should always say (optional)',
+ citasT:'On every confirmation',dirL:'Business address (optional)',muniL:'City or town where the business is',verMapaL:'How Google Maps finds you',verMapaN:'Not the exact spot? Open it in Google Maps, find it, tap “Share”, copy the link and paste it below.',verMapaB:'Open in Google Maps',mapaL:'Google Maps link of your business (optional)',mapaN:'In Google Maps, find your business, tap “Share” and copy the link. That way your customers arrive at the exact spot.',indL:'Something the assistant should always say (optional)',
  persT:'Your personal number (recommended)',persSub:'Your assistant\'s alerts (new appointments, orders, customers who want to talk to you) reach your business WhatsApp, sent by Franco IA. We recommend adding your personal number too: with it you sign in to the panel of all your businesses with one user (if you have or will have more than one), and you also get the alerts. You can leave it empty.',
  datosT:'Your account details',datosSub:'We only use them for your account and payments; your customers never see them.',titL:'Your full name',corL:'Your email',ciuL:'Your city',
  idiomas:[['en','English'],['es','Spanish']],guardar:'Save and activate',guardando:'Saving…',offline:'No connection. Please try again.',error:'Something went wrong on our side. Please try again in a few minutes.',
@@ -450,6 +452,11 @@ llamar({accion:'leer'}).then(function(r){
   ['zona','festivos'].forEach(function(id){$(id).addEventListener('change',borrador);});
 }).catch(function(){aviso(S.offline,'',null,null);});
 
+// Vista previa del mapa (gratis, sin clave): aparece al escribir dirección y municipio.
+(function(){var t=0,ult='';function pinta(){var d=$('direccion').value.trim(),m=$('municipio').value.trim();
+  if(d.length<5||m.length<2){$('mapaPrev').hidden=true;ult='';return;}var q=d+', '+m;if(q===ult)return;ult=q;
+  $('mapaIfr').src='https://maps.google.com/maps?q='+encodeURIComponent(q)+'&z=16&output=embed';$('mapaAbrir').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);$('mapaPrev').hidden=false;}
+  ['direccion','municipio'].forEach(function(id){$(id).addEventListener('input',function(){clearTimeout(t);t=setTimeout(pinta,800);});});setTimeout(pinta,1500);})();
 // ---------- Guardar ----------
 var CAMPO={nombre:'c-negocio',f_idioma:'c-negocio',servicios:'c-servicios',horario:'c-horario',tz:'c-horario',pros:'c-pros',personal:'c-personal',titular:'c-datos',correo:'c-datos',ciudad:'c-datos',acepta:'c-datos',municipio:'c-citas',mapa:'c-citas'};
 function marcar(campo,txt){
