@@ -758,7 +758,7 @@ textarea{width:100%;padding:12px 14px;border:1px solid #D2D2D7;border-radius:12p
       cHora.replaceChildren(el("p", { cls: "vacio" }, L.cargando));
       const dv = durVal().trim() === "" ? NaN : Number(durVal());
       const durQ = mv ? (mv.dur != null ? "&dur=" + mv.dur : "") : (dv >= 5 && dv <= 600) || (dv === 0 && agSel.srv === "valoracion-fia") ? "&dur=" + dv : "";
-      let r; try { r = await api("agendar_horas", null, "&srv=" + encodeURIComponent(agSel.srv) + "&fecha=" + agSel.fecha + (agSel.pro ? "&pro=" + encodeURIComponent(agSel.pro) : "") + durQ); } catch (e) { return; }
+      let r; try { r = await api("agendar_horas", null, "&srv=" + encodeURIComponent(agSel.srv) + "&fecha=" + agSel.fecha + (agSel.pro ? "&pro=" + encodeURIComponent(agSel.pro) : "") + durQ + (mv && mv.dom ? "&dom=1" : "")); } catch (e) { return; }
       if (yo !== pedido) return;
       if (!r.ok) { cHora.replaceChildren(el("p", { cls: "nota" }, r.motivo === "google" ? L.google : L.error)); return; }
       if (!r.horas.length) { cHora.replaceChildren(el("p", { cls: "nota" }, L.agSinHoras), cMan); return; }
@@ -876,7 +876,8 @@ textarea{width:100%;padding:12px 14px;border:1px solid #D2D2D7;border-radius:12p
           e.bot && !yaPaso(e) ? el("div", { cls: "acc" }, e.wa ? el("a", { cls: "btn", href: "https://wa.me/" + e.wa, target: "_blank", rel: "noopener" }, L.whatsapp) : null,
             btn(L.rtBtn, () => retrasoCita(e)),
             btn(L.ajBtn, () => ajustarCita(e)),
-            btn(L.mvBtn, () => { agSel.mover = { id: e.id, desde: e.fecha, nombre: e.nombre, servicio: e.servicio, dur: e.duracion, cuando: fechaCorta(e.fecha) + " · " + hora(e.min) + (e.pro ? " · " + e.pro : "") }; vista = "agendar"; recargarVista(); }),
+            btn(L.mvBtn, () => { agSel.mover = { id: e.id, desde: e.fecha, nombre: e.nombre, servicio: e.servicio, dur: e.dom ? Math.max(0, e.duracion - 2 * (e.dom.traslado || 0)) : e.duracion, dom: !!e.dom,
+              cuando: fechaCorta(e.fecha) + " · " + hora(e.dom && e.dom.llegada ? e.dom.llegada : e.min) + (e.dom ? " · 🏠" : "") + (e.pro ? " · " + e.pro : "") }; vista = "agendar"; recargarVista(); }),
             conPros ? btn(L.cambiarPro, () => cambiarPro(e)) : null, btn(L.cancelar, () => cancelar(e), "mal")) : null)].filter(Boolean))
         : el("p", { cls: "vacio" }, L.sinCitas))];
     }).filter(Boolean);
@@ -887,7 +888,7 @@ textarea{width:100%;padding:12px 14px;border:1px solid #D2D2D7;border-radius:12p
     const er = el("p", { cls: "error" });
     const correr = async (k, b) => {
       er.textContent = ""; b.disabled = true;
-      let r; try { r = await api("mover", { id: e.id, desde: e.fecha, fecha: e.fecha, min: e.min + k, retraso: true }); } catch (x) { b.disabled = false; return; }
+      let r; try { r = await api("mover", { id: e.id, desde: e.fecha, fecha: e.fecha, min: (e.dom && e.dom.llegada ? e.dom.llegada : e.min) + k, retraso: true }); } catch (x) { b.disabled = false; return; }
       b.disabled = false;
       if (!r.ok) { er.textContent = r.motivo === "no_existe" ? L.mvNoExiste : r.motivo === "google" ? L.agEGoogle : L.error; return; }
       abrirHoja(el("h2", {}, L.rtOk), el("p", { cls: "msg" }, r.resumen),

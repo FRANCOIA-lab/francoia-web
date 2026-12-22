@@ -339,7 +339,7 @@ async function confirmar() {
 }
 function vistaHecha() {
   const c = E.hecha;
-  return '<div class="ok">' + icono.ok + '</div><h1 class="centro">' + esc(c.movida ? T.listoCambio(E.nombre) : T.listo(E.nombre)) + '</h1><div class="caja">' + esc(c.servicio + (c.pro ? " · " + c.pro : "")) + "<br><b>" + esc(Mayus(c.texto)) + "</b>" + (c.valor ? "<br>" + esc(c.valor) : "") + (c.direccion ? "<br>" + esc(c.direccion) : "") + "</div>" +
+  return '<div class="ok">' + icono.ok + '</div><h1 class="centro">' + esc(c.movida ? T.listoCambio(E.nombre) : T.listo(E.nombre)) + '</h1><div class="caja">' + esc(c.servicio + (c.pro ? " · " + c.pro : "")) + "<br><b>" + esc(Mayus(c.texto)) + "</b>" + (c.valor ? "<br>" + esc(c.valor) : "") + (c.direccion ? "<br>" + (c.dom ? "🏠 " : "") + esc(c.direccion) : "") + "</div>" +
     '<button class="btn" id="agregarCal" style="margin-top:16px">' + esc(T.agregarCal) + "</button>" + '<a class="btn2" target="_blank" rel="noopener" href="' + esc(enlaceGoogle(c)) + '">' + esc(T.googleCal) + "</a>" + (E.info.mapa && !c.dom ? '<a class="btn2" target="_blank" rel="noopener" href="' + esc(E.info.mapa) + '">' + esc(T.comoLlegar) + "</a>" : "") +
     (c.dom ? '<p class="nota centro">' + esc(T.costoDom(c.pro, E.info.domicilio && E.info.domicilio.desde)) + "</p>" : "") +
     '<button class="btn2" id="verMis">' + esc(T.verMis) + "</button>" + volverWa() + (E.info.limite ? '<p class="nota centro">' + esc(T.limite(E.info.limite)) + "</p>" : "") + '<p class="nota centro">' + esc(T.waConf) + "</p>";
@@ -363,7 +363,7 @@ function vistaMis() {
   if (!E.citas.length) h += '<p class="nota" style="font-size:15px">' + esc(T.sinCitas) + "</p>";
   const lim = Number(E.info.limite || 0), cerca = (c) => lim > 0 && new Date(c.fecha + "T" + pad(Math.floor(c.min / 60)) + ":" + pad(c.min % 60) + ":00").getTime() - Date.now() < lim * 3600000;
   for (const c of E.citas) h += '<div class="cita"><b>' + esc(Mayus(largo(c.fecha)) + " · " + h12(c.min)) + "</b><small>" + esc(c.servicio + (c.pro ? " · " + c.pro : "")) + "</small>" + (c.dom ? "<small>🏠 " + esc(c.dom.lugar) + "</small>" : "") + (E.tardes.has(c.id) ? '<div class="tarde">' + esc(T.avisadoTarde) + "</div>" : "") +
-    '<div class="acc"><button data-mover="' + esc(c.id) + '"' + (c.ajustada || cerca(c) ? " disabled" : "") + ">" + esc(T.cambiar) + '</button><button data-tarde="' + esc(c.id) + '"' + (E.tardes.has(c.id) ? " disabled" : "") + ">" + esc(T.vtarde) + '</button><button class="rojo" data-cancelar="' + esc(c.id) + '"' + (cerca(c) ? " disabled" : "") + ">" + esc(T.cancelarC) + "</button></div>" +
+    '<div class="acc"><button data-mover="' + esc(c.id) + '"' + (c.ajustada || cerca(c) ? " disabled" : "") + ">" + esc(T.cambiar) + '</button>' + (c.dom ? "" : '<button data-tarde="' + esc(c.id) + '"' + (E.tardes.has(c.id) ? " disabled" : "") + ">" + esc(T.vtarde) + '</button>') + '<button class="rojo" data-cancelar="' + esc(c.id) + '"' + (cerca(c) ? " disabled" : "") + ">" + esc(T.cancelarC) + "</button></div>" +
     (cerca(c) ? '<div class="lim">' + esc(T.limiteCita(lim)) + "</div>" : "") + "</div>";
   if (E.citas.length && lim) h += '<p class="nota">' + esc(T.limite(lim)) + "</p>";
   if (E.avisoMis) h += '<div class="bien">' + esc(E.avisoMis) + "</div>";
