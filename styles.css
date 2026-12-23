@@ -530,6 +530,18 @@ h1, h2, h3, p { margin: 0; }
   gap: 40px;
 }
 
+.fia-vista-fila { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.fia-vista figure { margin: 0; display: flex; flex-direction: column; gap: 18px; text-align: center; }
+.fia-vista img { width: 100%; max-width: 270px; height: auto; margin: 0 auto; border-radius: 26px; border: 6px solid #1D1D1F; background: #1D1D1F; }
+.fia-vista h3 { font-size: 20px; font-weight: 600; }
+.fia-vista figcaption p { margin-top: 6px; font-size: 16px; line-height: 1.5; color: #6E6E73; }
+@media (max-width: 760px) {
+  .fia-vista-fila { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; margin: 0 -22px; padding: 0 22px 8px; }
+  .fia-vista figure { flex: 0 0 76%; scroll-snap-align: center; }
+}
+.fia-listo { width: 100%; max-width: 560px; margin: 0 auto; background: #F5F5F7; border-radius: 28px; padding: 32px 28px; display: flex; flex-direction: column; gap: 18px; }
+.fia-listo h3 { font-size: 20px; font-weight: 600; }
+
 .fia-faq-item {
   padding: 26px 0;
   border-top: 1px solid #E8E8ED;

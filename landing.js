@@ -127,6 +127,10 @@ var html = '' +
   '<p class="fia-small">' + esc(loc.small || T.small) + '</p>' +
 '</section>' +
 
+'<section class="fia-sec fia-vista"><h2>' + esc(T.vistaT) + ' <span style="color:#6E6E73">' + esc(T.vistaT2) + '</span></h2><div class="fia-vista-fila">' +
+  T.vista.map(function (v) { return '<figure><img src="/img/' + v[0] + '-' + T.legal + '.webp" width="720" height="1280" loading="lazy" alt="' + esc(v[1] + ' ' + v[2]) + '"><figcaption><h3>' + esc(v[1]) + '</h3><p>' + esc(v[2]) + '</p></figcaption></figure>'; }).join('') +
+'</div></section>' +
+
 '<section class="fia-bg-alt"><div class="fia-sec">' +
   '<h2>' + esc(T.featuresTitle) + ' <span style="color:#6E6E73">' + esc(fill(T.featuresTitle2, { phone: phone })) + '</span></h2>' +
   '<div class="fia-grid-3">' +
@@ -140,7 +144,7 @@ var html = '' +
   '<div class="fia-step"><span class="fia-step-num">1</span><h3>' + esc(T.s1t) + '</h3><p>' + esc(T.s1p) + '</p></div>' +
   '<div class="fia-step"><span class="fia-step-num">2</span><h3>' + esc(T.s2t) + '</h3><p>' + esc(T.s2p) + '</p></div>' +
   '<div class="fia-step"><span class="fia-step-num">3</span><h3>' + esc(T.s3t) + '</h3><p>' + esc(T.s3p) + '</p></div>' +
-'</div></section>' +
+'</div><div class="fia-listo"><h3>' + esc(T.necesitasT) + '</h3><div class="fia-checklist">' + checkItems(T.necesitas) + '</div><a class="fia-link-green" href="' + waHref(waText('ayuda')) + '">' + esc(T.ayudaCta) + '</a></div></section>' +
 
 '<section id="precio" class="fia-bg-alt"><div class="fia-sec fia-sec-center">' +
   '<h2>' + esc(T.plansTitle) + '</h2>' +
