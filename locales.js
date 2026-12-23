@@ -79,7 +79,7 @@ var UI = {
     refundNote: 'Reembolso completo si lo pides dentro de los 14 días siguientes a cualquier pago.',
     faqTitle: 'Preguntas frecuentes.',
     faq: [
-      ['¿Tengo que cambiar de número?', 'No es necesario. Lo importante es que uses WhatsApp Business, ya sea en tu número personal, el de tu negocio o una línea nueva. Lo sigues manejando desde tu {phone}.'],
+      ['¿Tengo que cambiar de número?', 'No es necesario. Lo importante es que uses WhatsApp Business, ya sea en tu número personal, el de tu negocio o una línea nueva. Lo sigues manejando desde tu {phone}.', ['Cómo pasarte sin perder tus chats ›', '/ayuda/whatsapp-business/']],
       ['¿Puedo atender personalmente a un cliente?', 'Sí. Cuando respondes desde tu WhatsApp, el asistente pausa sus respuestas en esa conversación para que la atiendas tú, sin interrupciones.'],
       ['¿Necesito Facebook?', 'Solo para conectar tu WhatsApp, una vez: Meta pide entrar con el Facebook que ya usas para confirmar que el número es tuyo. Si no tienes, te acompañamos.'],
       ['¿Cambia algo en mi WhatsApp?', 'Tus chats siguen en tu celular y usas la misma aplicación. Mientras esté conectado, WhatsApp apaga las listas de difusión, los mensajes temporales, los de ver una sola vez y la ubicación en vivo, y te pide volver a vincular WhatsApp Web. El asistente no responde en grupos.'],
@@ -144,7 +144,7 @@ var UI = {
     refundNote: 'Full refund if you ask within 14 days of any payment.',
     faqTitle: 'Frequently asked questions.',
     faq: [
-      ['Do I need a new number?', 'No. All you need is WhatsApp Business — on your personal number, your business line or a new one. You keep using it on your {phone}.'],
+      ['Do I need a new number?', 'No. All you need is WhatsApp Business — on your personal number, your business line or a new one. You keep using it on your {phone}.', ['How to switch and keep your chats ›', '/ayuda/whatsapp-business/?lang=en']],
       ['Can I still answer customers myself?', 'Yes. As soon as you reply from your WhatsApp, the assistant pauses in that chat so you can take over without interruptions.'],
       ['Do I need Facebook?', 'Only once, to connect WhatsApp: Meta asks you to log in with the Facebook account you already use to confirm the number is yours. No account? We’ll walk you through it.'],
       ['Does anything change in my WhatsApp?', 'Your chats stay on your phone and you use the same app. While it’s connected, WhatsApp turns off broadcast lists, disappearing messages, view-once messages and live location, and asks you to link WhatsApp Web again. The assistant doesn’t reply in groups.'],

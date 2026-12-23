@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pasar de WhatsApp a WhatsApp Business sin perder tus chats — Franco IA</title>
+<meta name="description" content="Guía paso a paso, para Android y iPhone: copia de seguridad, instalación, mismo número y chats. How to move from WhatsApp to WhatsApp Business and keep your chats.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Franco IA">
+<meta property="og:title" content="Pasar a WhatsApp Business sin perder tus chats">
+<meta property="og:image" content="https://francoia.com/og-image.png">
+<link rel="canonical" href="https://francoia.com/ayuda/whatsapp-business/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23000'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<style>
+body{margin:0;background:#fff;color:#1D1D1F;font-family:Inter,system-ui,sans-serif}
+.cab{border-bottom:1px solid #E8E8ED}
+.cab>div{max-width:720px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.marca{display:flex;align-items:center;gap:10px;color:#1D1D1F;text-decoration:none}
+.idioma,.tel button{font:500 15px Inter,system-ui,sans-serif;border:1px solid #D2D2D7;border-radius:999px;padding:10px 18px;background:#fff;color:#1D1D1F;cursor:pointer}
+main{max-width:720px;margin:0 auto;padding:34px 22px 72px}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.1;font-weight:600;letter-spacing:-.03em;margin:0 0 12px;text-wrap:balance}
+.sub{font-size:18px;line-height:1.55;color:#6E6E73;margin:0}
+.tel{display:flex;gap:8px;margin:26px 0 6px}
+.tel button[aria-pressed=true]{background:#1D1D1F;border-color:#1D1D1F;color:#fff}
+ol{list-style:none;margin:0;padding:0;counter-reset:p}
+ol li{counter-increment:p;position:relative;padding:22px 0 22px 54px;border-bottom:1px solid #E8E8ED}
+ol li::before{content:counter(p);position:absolute;left:0;top:20px;width:36px;height:36px;border-radius:50%;background:#E8F5EC;color:#0A7D38;font-weight:700;display:flex;align-items:center;justify-content:center}
+ol b{display:block;font-size:19px;font-weight:600}
+ol p{margin:6px 0 0;font-size:16px;line-height:1.55;color:#515154}
+.ojo{margin-top:12px;padding:12px 14px;border-radius:12px;background:#FFF6E5;color:#5C4300;font-size:15px;line-height:1.5}
+h2{font-size:24px;font-weight:600;letter-spacing:-.02em;margin:44px 0 6px}
+.dato{padding:16px 0;border-bottom:1px solid #E8E8ED;font-size:16px;line-height:1.55;color:#515154}
+.dato b{display:block;color:#1D1D1F}
+.btn{display:block;text-align:center;margin-top:34px;background:#0A7D38;color:#fff;text-decoration:none;font-size:17px;font-weight:600;padding:16px;border-radius:999px}
+.fuente{font-size:13px;color:#6E6E73;margin-top:22px;line-height:1.5}
+</style>
+</head>
+<body>
+<header class="cab"><div><a class="marca" href="/"><span class="fia-logo" role="img" aria-label="Franco IA"></span><span class="fia-brand-name">FRANCO IA</span></a><button class="idioma" id="idioma" type="button"></button></div></header>
+<main id="m"></main>
+<script>
+(function () {
+  "use strict";
+  var q = new URLSearchParams(location.search), EN = q.has("lang") ? q.get("lang") === "en" : /^en\b/i.test(navigator.language || "");
+  var IOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+  var X = EN ? {
+    t: "Move to WhatsApp Business and keep your chats", s: "Same number, free, and about 15 minutes. Do it with Wi-Fi and your phone charging.",
+    pasos: function (i) { return [
+      ["Update WhatsApp", "In " + (i ? "the App Store" : "Google Play"), ""],
+      ["Back up your chats", i ? "In WhatsApp: Settings › Chats › Chat Backup › Back Up Now. It’s saved to iCloud." : "In WhatsApp: ⋮ › Settings › Chats › Chat backup › Back up. It’s saved to your Google account.", "Don’t skip this step: without a backup you could lose your history. Wait until it says it finished."],
+      ["Save your contacts to the phone", "If you saved someone only inside WhatsApp, save them in your phone’s contacts too.", ""],
+      ["Install WhatsApp Business", "It’s free. Its icon has a “B”. Don’t delete your regular WhatsApp yet.", ""],
+      ["Open it and pick your number", "Accept the terms and choose the same number you already use.", ""],
+      i ? ["Verify the number", "Type the code that arrives by SMS, if it asks for one. Then, if it offers to restore from iCloud, say yes.", ""] : ["Transfer your chats", "Tap Continue and Allow so it can bring your chats and files. If it asks for a code, it arrives by SMS.", "If you skip the permission, you’d start with no chats."],
+      ["Wait without closing the app", "Keep the screen on until it finishes. With lots of photos it can take several minutes.", ""],
+      ["Fill in your profile", "Business name, photo, category, address and hours. Decide the name carefully: once connected to Franco IA, the name and photo can’t be changed.", ""],
+      ["Check that everything is there", "Open a few old chats and a photo. Only then delete the regular WhatsApp.", ""],
+      ["Use it as usual for 7 days", "Chat with your customers as always. A freshly created account may be rejected when you connect it.", ""]]; },
+    q: "Good to know", d: [["Your customers won’t notice anything", "Same number and same chats. They’ll only see that it’s a business account."], ["Can I keep both apps?", "Yes, but each one needs its own number. The same number can’t be used in both."], ["Can I go back?", "Yes. Make a backup first, install regular WhatsApp and verify the same number."]],
+    b: "I’m ready, let’s start", w: "Hi, I already have WhatsApp Business and I want to start with Franco IA", o: "Español", f: "Based on WhatsApp’s guidance for moving to WhatsApp Business. Menus can change slightly depending on your app version. Franco IA is not part of WhatsApp." }
+  : {
+    t: "Pásate a WhatsApp Business sin perder tus chats", s: "Mismo número, gratis y en unos 15 minutos. Hazlo con wifi y el celular cargando.",
+    pasos: function (i) { return [
+      ["Actualiza WhatsApp", "En " + (i ? "App Store" : "Google Play") + ".", ""],
+      ["Haz una copia de seguridad", i ? "En WhatsApp: Configuración › Chats › Copia de seguridad › Realizar copia ahora. Se guarda en iCloud." : "En WhatsApp: ⋮ › Ajustes › Chats › Copia de seguridad › Guardar. Queda en tu cuenta de Google.", "No te saltes este paso: sin copia podrías perder tu historial. Espera a que diga que terminó."],
+      ["Guarda tus contactos en el teléfono", "Si a alguien lo guardaste solo dentro de WhatsApp, guárdalo también en los contactos del celular.", ""],
+      ["Instala WhatsApp Business", "Es gratis y su ícono tiene una «B». Todavía no borres tu WhatsApp normal.", ""],
+      ["Ábrelo y elige tu número", "Acepta las condiciones y escoge el mismo número que ya usas.", ""],
+      i ? ["Verifica el número", "Escribe el código que llega por SMS, si te lo pide. Si te ofrece restaurar desde iCloud, di que sí.", ""] : ["Pasa tus chats", "Toca Continuar y Permitir para que traiga tus chats y archivos. Si te pide un código, llega por SMS.", "Si omites ese permiso, empezarías sin chats."],
+      ["Espera sin cerrar la aplicación", "Deja la pantalla encendida hasta que termine. Con muchas fotos puede tardar varios minutos.", ""],
+      ["Completa tu perfil", "Nombre del negocio, foto, categoría, dirección y horario. Piensa bien el nombre: después de conectar Franco IA, el nombre y la foto no se pueden cambiar.", ""],
+      ["Revisa que todo esté", "Abre varios chats viejos y alguna foto. Solo entonces borra el WhatsApp normal.", ""],
+      ["Úsalo normal durante 7 días", "Habla con tus clientes como siempre. Una cuenta recién creada puede ser rechazada al conectarla.", ""]]; },
+    q: "Bueno saberlo", d: [["Tus clientes no notan nada", "Mismo número y mismos chats. Solo verán que es una cuenta de empresa."], ["¿Puedo tener las dos aplicaciones?", "Sí, pero cada una con su propio número. El mismo número no funciona en ambas."], ["¿Puedo devolverme?", "Sí. Primero haz una copia de seguridad, instala el WhatsApp normal y verifica el mismo número."]],
+    b: "Ya lo tengo, quiero empezar", w: "Hola, ya tengo WhatsApp Business y quiero empezar con Franco IA", o: "English", f: "Basado en las indicaciones de WhatsApp para pasar a WhatsApp Business. Los menús pueden cambiar un poco según tu versión. Franco IA no hace parte de WhatsApp." };
+  if (EN) { var p0 = X.pasos; X.pasos = function (i) { var r = p0(i); r[0][1] += "."; return r; }; }
+  function pintar() {
+    document.documentElement.lang = EN ? "en" : "es"; document.title = X.t + " — Franco IA";
+    document.getElementById("idioma").textContent = X.o;
+    document.getElementById("m").innerHTML = "<h1>" + X.t + '</h1><p class="sub">' + X.s + '</p><div class="tel"><button type="button" data-i="0" aria-pressed="' + !IOS + '">Android</button><button type="button" data-i="1" aria-pressed="' + IOS + '">iPhone</button></div><ol>' +
+      X.pasos(IOS).map(function (p) { return "<li><b>" + p[0] + "</b><p>" + p[1] + "</p>" + (p[2] ? '<div class="ojo">' + p[2] + "</div>" : "") + "</li>"; }).join("") + "</ol><h2>" + X.q + "</h2>" +
+      X.d.map(function (d) { return '<div class="dato"><b>' + d[0] + "</b>" + d[1] + "</div>"; }).join("") + '<a class="btn" href="https://wa.me/573106272323?text=' + encodeURIComponent(X.w) + '">' + X.b + '</a><p class="fuente">' + X.f + "</p>";
+    document.querySelectorAll("[data-i]").forEach(function (b) { b.onclick = function () { IOS = b.dataset.i === "1"; pintar(); }; });
+  }
+  document.getElementById("idioma").onclick = function () { location.search = EN ? "?lang=es" : "?lang=en"; };
+  pintar();
+})();
+</script>
+</body>
+</html>

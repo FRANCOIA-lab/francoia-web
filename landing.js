@@ -71,7 +71,7 @@ var demoHref = '/demo.html?pais=' + loc.code;
 var payChipsHtml = pay.chips.map(function (chip) { return '<span class="fia-chip">' + esc(chip) + '</span>'; }).join('');
 var payCtaHtml = pay.ctaLabel ? '<a class="fia-pay-btn" href="' + esc(pay.ctaHref) + '">' + esc(pay.ctaLabel) + '</a>' : '';
 var faqHtml = T.faq.map(function (qa) { return loc.faqOverride && loc.faqOverride[qa[0]] ? [qa[0], loc.faqOverride[qa[0]]] : qa; }).map(function (qa) {
-  return '<div class="fia-faq-item"><h3>' + esc(qa[0]) + '</h3><p>' + esc(fill(qa[1], { phone: phone, pay: loc.faqPay })) + '</p></div>';
+  return '<div class="fia-faq-item"><h3>' + esc(qa[0]) + '</h3><p>' + esc(fill(qa[1], { phone: phone, pay: loc.faqPay })) + (qa[2] ? ' <a class="fia-faq-link" href="' + qa[2][1] + '">' + esc(qa[2][0]) + '</a>' : '') + '</p></div>';
 }).join('');
 var langSwitch = loc.switchTo ? '<a class="fia-nav-link" href="/' + loc.switchTo.code + '/" data-switch="' + loc.switchTo.code + '" lang="' + (loc.switchTo.code === 'us' ? 'en' : 'es') + '">' + esc(loc.switchTo.label) + '</a>' : '';
 
