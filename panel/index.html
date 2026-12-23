@@ -144,7 +144,7 @@ textarea{width:100%;padding:12px 14px;border:1px solid #D2D2D7;border-radius:12p
   const T = {
     es: { locT: "Tu página de citas", locNota: "Así te ven tus clientes cuando agendan desde el botón de WhatsApp.", logoT: "Logo", subirLogo: "Subir logo", cambiarLogo: "Cambiar logo", quitarLogo: "Quitar",
       dirT: "Dirección del local", muniT: "Municipio o ciudad", muniPh: "Ej.: Envigado", mapaT: "Enlace de Google Maps (opcional)", mapaPh: "https://maps.app.goo.gl/…",
-      mapaNota: "En Google Maps busca tu negocio, toca «Compartir» y copia el enlace. Así «Cómo llegar» lleva al punto exacto.", tolT: "Cuando un cliente avisa que va tarde", tolN: (m) => "Puede avisar hasta " + m + " minutos", restoHoy: "Cerrar el resto de hoy", restoQ: "Tu asistente no dará más citas hoy. Las que ya tienes siguen igual.", restoSi: "Sí, cerrar hoy", restoOk: "Listo: tu asistente ya no da más citas hoy. Si quieres volver a abrir, toca «Abrir» en «Días cerrados».", agOtroSrv: "＋ Agregar otro servicio", agVarios: "Total: ", limT: "Cambios y cancelaciones",
+      mapaNota: "En Google Maps busca tu negocio, toca «Compartir» y copia el enlace. Así «Cómo llegar» lleva al punto exacto.", indT: "Lo que tus clientes deben saber (opcional)", indN: "Lo ven antes de confirmar y en la confirmación. Ej.: «Para color se separa la cita con un abono».", tolT: "Cuando un cliente avisa que va tarde", tolN: (m) => "Puede avisar hasta " + m + " minutos", restoHoy: "Cerrar el resto de hoy", restoQ: "Tu asistente no dará más citas hoy. Las que ya tienes siguen igual.", restoSi: "Sí, cerrar hoy", restoOk: "Listo: tu asistente ya no da más citas hoy. Si quieres volver a abrir, toca «Abrir» en «Días cerrados».", agOtroSrv: "＋ Agregar otro servicio", agVarios: "Total: ", limT: "Cambios y cancelaciones",
       limNota: "Hasta cuándo tus clientes pueden cambiar o cancelar solos. Después, te tienen que escribir.", limOpc: ["Sin límite", "Hasta 1 hora antes", "Hasta 2 horas antes", "Hasta 3 horas antes", "Hasta 6 horas antes", "Hasta 12 horas antes", "Hasta 24 horas antes"],
       guardarLoc: "Guardar", locOk: "Guardado. Tus clientes ya lo ven.", eMuni: "Escribe el municipio o ciudad del local.", eMapa: "Ese enlace no es de Google Maps. Cópialo desde «Compartir» en Google Maps.", eLogo: "No pude subir esa imagen. Usa una foto PNG o JPG.",
       negocioT: "Mi negocio", negNota: "Todo lo que ven tus clientes y cómo trabaja tu asistente, en un solo lugar.", volverNeg: "← Mi negocio",
@@ -186,7 +186,7 @@ textarea{width:100%;padding:12px 14px;border:1px solid #D2D2D7;border-radius:12p
       sesion: "Tu sesión terminó. Vuelve a entrar.", enlaceVencido: "Por seguridad, confirma que eres tú: entra con tu Face ID / huella o con tu contraseña.", error: "No pudimos conectar. Revisa tu internet e inténtalo de nuevo.", google: "No pude leer tu Google Calendar. Revisa que siga conectado.", cargando: "Cargando…", pausarQ: "¿Pausar el bot? No responderá a tus clientes hasta que lo enciendas.", encenderQ: "¿Encender el bot?", pausar: "Pausar", encender: "Encender", min: "min", noExiste: "Este enlace no es válido." },
     en: { locT: "Your booking page", locNota: "This is what your customers see when they book from the WhatsApp button.", logoT: "Logo", subirLogo: "Upload logo", cambiarLogo: "Change logo", quitarLogo: "Remove",
       dirT: "Business address", muniT: "City or town", muniPh: "E.g.: Austin", mapaT: "Google Maps link (optional)", mapaPh: "https://maps.app.goo.gl/…",
-      mapaNota: "In Google Maps, find your business, tap “Share” and copy the link. That way “Get directions” goes to the exact spot.", tolT: "When a customer says they're running late", tolN: (m) => "They can say up to " + m + " minutes", restoHoy: "Close the rest of today", restoQ: "Your assistant won't book anything else today. The appointments you already have stay the same.", restoSi: "Yes, close today", restoOk: "Done: your assistant won't book anything else today. To reopen, tap “Reopen” in “Closed days”.", agOtroSrv: "＋ Add another service", agVarios: "Total: ", limT: "Changes and cancellations",
+      mapaNota: "In Google Maps, find your business, tap “Share” and copy the link. That way “Get directions” goes to the exact spot.", indT: "What your customers should know (optional)", indN: "They see it before confirming and in the confirmation. E.g.: “Color services need a deposit”.", tolT: "When a customer says they're running late", tolN: (m) => "They can say up to " + m + " minutes", restoHoy: "Close the rest of today", restoQ: "Your assistant won't book anything else today. The appointments you already have stay the same.", restoSi: "Yes, close today", restoOk: "Done: your assistant won't book anything else today. To reopen, tap “Reopen” in “Closed days”.", agOtroSrv: "＋ Add another service", agVarios: "Total: ", limT: "Changes and cancellations",
       limNota: "How late your customers can change or cancel on their own. After that, they have to message you.", limOpc: ["No limit", "Up to 1 hour before", "Up to 2 hours before", "Up to 3 hours before", "Up to 6 hours before", "Up to 12 hours before", "Up to 24 hours before"],
       guardarLoc: "Save", locOk: "Saved. Your customers can see it now.", eMuni: "Enter the city or town where the business is.", eMapa: "That link isn't from Google Maps. Copy it from “Share” in Google Maps.", eLogo: "I couldn't upload that image. Use a PNG or JPG photo.",
       negocioT: "My business", negNota: "Everything your customers see and how your assistant works, in one place.", volverNeg: "← My business",
@@ -1430,6 +1430,7 @@ textarea{width:100%;padding:12px 14px;border:1px solid #D2D2D7;border-radius:12p
     [dir, muni].forEach((x) => x.addEventListener("input", () => { clearTimeout(tMapa); tMapa = setTimeout(pintarMapa, 800); }));
     const lim = el("select", {}, LIMITES.map((h, k) => el("option", { value: String(h), selected: h === lo.limite ? "selected" : null }, L.limOpc[k])));
     const tol = el("select", {}, [5, 10, 15].map((m) => el("option", { value: String(m), selected: m === lo.tolerancia ? "selected" : null }, L.tolN(m))));
+    const ind = el("textarea", { maxlength: "300", rows: "3" }); ind.value = lo.indicaciones || "";
     const entrada = el("input", { type: "file", accept: "image/*", cls: "oculto" });
     const pintarLogo = () => logoBox.replaceChildren(lo.logo ? el("img", { cls: "foto", src: lo.logo, alt: "", style: "max-height:96px;width:96px;object-fit:contain" }) : null,
       el("div", { cls: "acc", style: "margin-top:8px" }, btn(lo.logo ? L.cambiarLogo : L.subirLogo, () => entrada.click()), lo.logo ? btn(L.quitarLogo, async () => { let r; try { r = await api("logo", { quitar: true }); } catch (e) { return; } if (r.ok) { lo.logo = ""; pintarLogo(); } }, "mal") : null));
@@ -1447,7 +1448,7 @@ textarea{width:100%;padding:12px 14px;border:1px solid #D2D2D7;border-radius:12p
     pintarLogo();
     const guardar = async () => {
       msg.className = "error"; msg.textContent = "";
-      let r; try { r = await api("local", { direccion: dir.value, municipio: muni.value, mapa: mapa.value, limite: Number(lim.value), ...(lo.tolerancia ? { tolerancia: Number(tol.value) } : {}) }); } catch (e) { return; }
+      let r; try { r = await api("local", { direccion: dir.value, municipio: muni.value, mapa: mapa.value, limite: Number(lim.value), ...(lo.tolerancia ? { tolerancia: Number(tol.value) } : {}), ...(lo.indicaciones !== undefined ? { indicaciones: ind.value } : {}) }); } catch (e) { return; }
       if (!r.ok) { msg.textContent = { municipio: L.eMuni, mapa: L.eMapa }[r.motivo] || L.error; return; }
       Object.assign(lo, r.local); msg.className = "nota"; msg.textContent = L.locOk;
     };
@@ -1458,7 +1459,7 @@ textarea{width:100%;padding:12px 14px;border:1px solid #D2D2D7;border-radius:12p
     setTimeout(pintarMapa, 0);
     card.append(el("h2", {}, L.locT), el("p", { cls: "nota" }, L.locNota), filaPag, el("label", {}, L.logoT), logoBox, entrada,
       el("label", {}, L.dirT), dir, el("label", {}, L.muniT), muni, mapaBox, el("label", {}, L.mapaT), mapa, el("p", { cls: "nota" }, L.mapaNota),
-      el("label", {}, L.limT), lim, el("p", { cls: "nota" }, L.limNota), lo.tolerancia ? el("label", {}, L.tolT) : null, lo.tolerancia ? tol : null, btn(L.guardarLoc, guardar, "pri ancho"), msg);
+      el("label", {}, L.limT), lim, el("p", { cls: "nota" }, L.limNota), lo.tolerancia ? el("label", {}, L.tolT) : null, lo.tolerancia ? tol : null, ...(lo.indicaciones !== undefined ? [el("label", {}, L.indT), ind, el("p", { cls: "nota" }, L.indN)] : []), btn(L.guardarLoc, guardar, "pri ancho"), msg);
     return card;
   }
   // Tarjeta de referidos en Cuenta: el enlace para recomendar (el mismo que envía el 310 con el primer pago) y cómo va.
