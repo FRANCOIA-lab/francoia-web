@@ -236,7 +236,7 @@ textarea{width:100%;padding:12px 14px;border:1px solid #D2D2D7;border-radius:12p
   // ---------- Sesión ----------
   // El enlace del menú trae #t= (vale 24 h); con contraseña la sesión dura 30 días. Se guarda en este navegador.
   const slug = new URLSearchParams(location.search).get("b") || "";
-  const DOM_PARA_TODOS = false;   // domicilios: se abre a todos cuando Google apruebe
+  const DOM_PARA_TODOS = true;   // domicilios: abierto a todos desde el 25/12/2026 (Google aprobó y la política ya lo explica)
   const LLAVE = "fia_panel_" + slug;
   // Identificador al azar de este navegador: sirve para avisarle al dueño cuando alguien entra desde un dispositivo nuevo.
   const EQUIPO = (() => { try { let e = localStorage.getItem("fia_equipo"); if (!e || e.length < 16) { e = Array.from(crypto.getRandomValues(new Uint8Array(18)), (x) => "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"[x % 64]).join(""); localStorage.setItem("fia_equipo", e); } return e; } catch { return ""; } })();
@@ -545,7 +545,6 @@ textarea{width:100%;padding:12px 14px;border:1px solid #D2D2D7;border-radius:12p
   // Tarjeta «Domicilios»: encendido, zona, precio de referencia, desplazamiento, servicios y (Pro) quién va.
   function tarjetaDomicilio() {
     const d = est.domicilio;
-    // Mientras Google aprueba la verificación y se actualiza la política de privacidad, solo el demo ve esta tarjeta.
     if (!d || (!DOM_PARA_TODOS && !d.activo && slug !== "bot-fia-demo1")) return null;
     const card = el("div", { cls: "card" }), msg = el("p", { cls: "error" });
     let activo = d.activo;
